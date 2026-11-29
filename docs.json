@@ -1,11 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "jimmyaidoc",
+  "name": "vitraltokaidoc",
   "colors": {
-    "primary": "#EBF609",
-    "light": "#E1F86B",
-    "dark": "#8FCF03"
+    "primary": "#2509F6",
+    "light": "#8485ED",
+    "dark": "#031FCF"
   },
   "appearance": {
     "default": "dark"

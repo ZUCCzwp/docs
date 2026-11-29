@@ -6,13 +6,13 @@ description: '在可用余额过低时接收 POST 通知，并校验签名'
 当账户**可用吉米币**低于你设定的阈值，或创建任务时余额不足，ViraltokAI 会向你配置的 HTTPS 地址发送一次 `POST`。你不需要用 API Key 来接收这条请求。
 
 <Note>
-Webhook 在控制台 [充值页](https://api.viraltok.ai/recharge) 的 **余额通知** 中配置：选择 **Webhook**，填写地址和可选密钥，打开启用开关后保存。
+Webhook 地址在控制台 [充值页](https://api.viraltok.ai/recharge) 的 **余额通知** 中配置：选择 **Webhook**，填写地址，打开启用开关后保存。签名密钥在 [API 密钥](https://api.viraltok.ai/console?tab=apikeys) 页的 **Webhook 签名密钥** 中查看、复制或轮换。
 </Note>
 
 ## 你需要准备什么
 
 1. 一个公网可访问的 `http` 或 `https` URL（不能指向本机 `localhost`）。
-2. （推荐）一段密钥，用于校验 `X-Viraltok-Signature`。
+2. （推荐）在 [API 密钥](https://api.viraltok.ai/console?tab=apikeys) 页复制 **Webhook 签名密钥**，用于校验 `X-Viraltok-Signature`。
 3. 接收端在约 **10 秒**内返回 **2xx**。当前实现发送一次，不自动重试。
 
 同一用户在余额回升前，同类通知 **24 小时内最多一次**。

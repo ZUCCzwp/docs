@@ -6,13 +6,13 @@ description: 'Receive a POST when available JimiCoin is low, and verify the sign
 When **available JimiCoin** falls below the threshold you set, or a task cannot start because the balance is too low, ViraltokAI sends one `POST` to the URL you configured. You do not use an API key to receive this request.
 
 <Note>
-Configure the webhook on the [recharge page](https://api.viraltok.ai/recharge). Open **Balance alerts**, choose **Webhook**, enter the URL and an optional secret, enable alerts, then save.
+Configure the webhook URL on the [recharge page](https://api.viraltok.ai/recharge): open **Balance alerts**, choose **Webhook**, enter the URL, enable alerts, then save. Manage the signing key on the [API Keys](https://api.viraltok.ai/console?tab=apikeys) page under **Webhook signing key** (view, copy, or rotate).
 </Note>
 
 ## What you need
 
 1. A publicly reachable `http` or `https` URL (not `localhost`).
-2. A secret (recommended) so you can verify `X-Viraltok-Signature`.
+2. (Recommended) Copy the **Webhook signing key** from [API Keys](https://api.viraltok.ai/console?tab=apikeys) so you can verify `X-Viraltok-Signature`.
 3. A **2xx** response within about **10 seconds**. We send once and do not retry.
 
 For the same user, each alert type is sent **at most once every 24 hours** until the balance recovers.

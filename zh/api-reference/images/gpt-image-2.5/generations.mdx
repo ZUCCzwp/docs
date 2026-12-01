@@ -33,14 +33,14 @@ openapi: 'POST /api/v1/images/generations'
 
 | 请求 `model` | 计费型号 |
 |--------------|----------|
-| `gpt-image-2.5-flare` | `gpt-image-2.5-flare` |
-| `gpt-image-2.5-sunburst` | `gpt-image-2.5-sunburst` |
+| `gpt-image-2.5-flare` | `gpt-image-2.5-flare-sync` |
+| `gpt-image-2.5-sunburst` | `gpt-image-2.5-sunburst-sync` |
 
 ```text
 总费用 = 型号单价 × n
 ```
 
-单价以控制台 / 定价页为准。与异步 `POST /images` 的计费型号 `gpt-image-2.5-*-async` 相互独立。
+单价以控制台 / 定价页为准。与异步 `POST /images` 的计费型号（`gpt-image-2.5-flare` / `gpt-image-2.5-sunburst`）相互独立。
 
 ## 请求参数
 

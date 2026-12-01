@@ -30,7 +30,7 @@ openapi: 'POST /api/v1/images/edits'
 
 ## 计费说明
 
-与 [GPT Image 2.5 文生图](/zh/api-reference/images/gpt-image-2.5/generations) 相同：按请求 `model` 名扣费（`gpt-image-2.5-flare` / `gpt-image-2.5-sunburst`），费用 = 单价 × `n`。
+与 [GPT Image 2.5 文生图](/zh/api-reference/images/gpt-image-2.5/generations) 相同：flare 按 `gpt-image-2.5-flare-sync` 计费，sunburst 按 `gpt-image-2.5-sunburst-sync` 计费；费用 = 单价 × `n`。
 
 ## 请求参数
 

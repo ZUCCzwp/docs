@@ -35,18 +35,18 @@ For **OpenAI-compatible sync** APIs, use [GPT Image 2.6 Text-to-Image](/en/api-r
 
 Keep the request `model` as `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`. Async cost = that quality's unit price × `n`. Omit `quality` or send `auto` to use the auto price. If a quality tier is not configured, billing falls back to that model's auto price.
 
-Sync generations / edits bill `gpt-image-2.6-flare` or `gpt-image-2.6-sunburst` only. `quality` does not change the sync price. See [GPT Image 2.6 Text-to-Image](/en/api-reference/images/gpt-image-2.6/generations).
+Sync generations / edits bill `gpt-image-2.6-flare-sync` or `gpt-image-2.6-sunburst-sync`. `quality` does not change the sync price. See [GPT Image 2.6 Text-to-Image](/en/api-reference/images/gpt-image-2.6/generations).
 
 Async billing models:
 
 | `quality` | `gpt-image-2.6-flare` | `gpt-image-2.6-sunburst` |
 |-----------|------------------------|---------------------------|
-| `auto` (default) | `gpt-image-2.6-flare-async` | `gpt-image-2.6-sunburst-async` |
-| `low` | `gpt-image-2.6-flare-async-low` | `gpt-image-2.6-sunburst-async-low` |
-| `medium` | `gpt-image-2.6-flare-async-medium` | `gpt-image-2.6-sunburst-async-medium` |
-| `high` | `gpt-image-2.6-flare-async-high` | `gpt-image-2.6-sunburst-async-high` |
-| `xhigh` | `gpt-image-2.6-flare-async-xhigh` | `gpt-image-2.6-sunburst-async-xhigh` |
-| `max` | `gpt-image-2.6-flare-async-max` | `gpt-image-2.6-sunburst-async-max` |
+| `auto` (default) | `gpt-image-2.6-flare` | `gpt-image-2.6-sunburst` |
+| `low` | `gpt-image-2.6-flare-low` | `gpt-image-2.6-sunburst-low` |
+| `medium` | `gpt-image-2.6-flare-medium` | `gpt-image-2.6-sunburst-medium` |
+| `high` | `gpt-image-2.6-flare-high` | `gpt-image-2.6-sunburst-high` |
+| `xhigh` | `gpt-image-2.6-flare-xhigh` | `gpt-image-2.6-sunburst-xhigh` |
+| `max` | `gpt-image-2.6-flare-max` | `gpt-image-2.6-sunburst-max` |
 
 Unit prices follow the console / pricing page. They are independent from sync prices.
 

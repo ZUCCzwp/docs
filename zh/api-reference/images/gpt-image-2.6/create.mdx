@@ -35,18 +35,18 @@ openapi: 'POST /api/v1/images'
 
 公开请求仍使用 `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`。异步费用 = 对应画质计费型号单价 × `n`。省略 `quality` 或传 `auto` 走该型号的 auto 价。未配置某一档时，回退到同型号 auto 价。
 
-同步 generations / edits 不按画质分价，只计 `gpt-image-2.6-flare` 或 `gpt-image-2.6-sunburst`。见 [GPT Image 2.6 文生图](/zh/api-reference/images/gpt-image-2.6/generations)。
+同步 generations / edits 不按画质分价，计 `gpt-image-2.6-flare-sync` / `gpt-image-2.6-sunburst-sync`。见 [GPT Image 2.6 文生图](/zh/api-reference/images/gpt-image-2.6/generations)。
 
 异步计费型号：
 
 | `quality` | `gpt-image-2.6-flare` | `gpt-image-2.6-sunburst` |
 |-----------|------------------------|---------------------------|
-| `auto`（默认） | `gpt-image-2.6-flare-async` | `gpt-image-2.6-sunburst-async` |
-| `low` | `gpt-image-2.6-flare-async-low` | `gpt-image-2.6-sunburst-async-low` |
-| `medium` | `gpt-image-2.6-flare-async-medium` | `gpt-image-2.6-sunburst-async-medium` |
-| `high` | `gpt-image-2.6-flare-async-high` | `gpt-image-2.6-sunburst-async-high` |
-| `xhigh` | `gpt-image-2.6-flare-async-xhigh` | `gpt-image-2.6-sunburst-async-xhigh` |
-| `max` | `gpt-image-2.6-flare-async-max` | `gpt-image-2.6-sunburst-async-max` |
+| `auto`（默认） | `gpt-image-2.6-flare` | `gpt-image-2.6-sunburst` |
+| `low` | `gpt-image-2.6-flare-low` | `gpt-image-2.6-sunburst-low` |
+| `medium` | `gpt-image-2.6-flare-medium` | `gpt-image-2.6-sunburst-medium` |
+| `high` | `gpt-image-2.6-flare-high` | `gpt-image-2.6-sunburst-high` |
+| `xhigh` | `gpt-image-2.6-flare-xhigh` | `gpt-image-2.6-sunburst-xhigh` |
+| `max` | `gpt-image-2.6-flare-max` | `gpt-image-2.6-sunburst-max` |
 
 单价以控制台 / 定价页为准。与同步价格相互独立。
 

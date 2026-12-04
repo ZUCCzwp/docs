@@ -137,7 +137,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Model ID such as `gpt-image-2`, `gpt-image-1.5`, or `nano-banana`. See each model docs page."
+                    "description": "Model ID such as `gpt-image-2` or `nano-banana`. See each model docs page."
                   },
                   "prompt": {
                     "type": "string",
@@ -185,7 +185,7 @@
                   },
                   "quality": {
                     "type": "string",
-                    "description": "Image quality. gpt-image-2 / gpt-image-1.5: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
+                    "description": "Image quality. gpt-image-2: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
                     "enum": [
                       "low",
                       "medium",
@@ -196,14 +196,14 @@
                   },
                   "n": {
                     "type": "integer",
-                    "description": "Number of images. gpt-image-1.5: 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
+                    "description": "Number of images. Some models allow 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
                     "minimum": 1,
                     "maximum": 4,
                     "default": 1
                   },
                   "background": {
                     "type": "string",
-                    "description": "Background mode. gpt-image-1.5 and doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+                    "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
                     "enum": [
                       "auto",
                       "opaque",
@@ -213,7 +213,7 @@
                   },
                   "moderation": {
                     "type": "string",
-                    "description": "Moderation strength (gpt-image-1.5): auto / low.",
+                    "description": "Moderation strength: auto / low.",
                     "enum": [
                       "auto",
                       "low"
@@ -222,7 +222,7 @@
                   },
                   "output_format": {
                     "type": "string",
-                    "description": "Output format. gpt-image-1.5 and doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
+                    "description": "Output format. doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
                     "enum": [
                       "png",
                       "jpeg"
@@ -231,7 +231,7 @@
                   },
                   "mask_url": {
                     "type": "string",
-                    "description": "Inpainting mask URL (gpt-image-1.5); requires images."
+                    "description": "Inpainting mask URL; requires images."
                   },
                   "size": {
                     "type": "string",
@@ -3328,7 +3328,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Model ID such as `gpt-image-2`, `gpt-image-1.5`, or `nano-banana`. See each model docs page."
+                    "description": "Model ID such as `gpt-image-2` or `nano-banana`. See each model docs page."
                   },
                   "prompt": {
                     "type": "string",
@@ -3376,7 +3376,7 @@
                   },
                   "quality": {
                     "type": "string",
-                    "description": "Image quality. gpt-image-2 / gpt-image-1.5: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
+                    "description": "Image quality. gpt-image-2: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
                     "enum": [
                       "low",
                       "medium",
@@ -3387,14 +3387,14 @@
                   },
                   "n": {
                     "type": "integer",
-                    "description": "Number of images. gpt-image-1.5: 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
+                    "description": "Number of images. Some models allow 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
                     "minimum": 1,
                     "maximum": 4,
                     "default": 1
                   },
                   "background": {
                     "type": "string",
-                    "description": "Background mode. gpt-image-1.5 and doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+                    "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
                     "enum": [
                       "auto",
                       "opaque",
@@ -3404,7 +3404,7 @@
                   },
                   "moderation": {
                     "type": "string",
-                    "description": "Moderation strength (gpt-image-1.5): auto / low.",
+                    "description": "Moderation strength: auto / low.",
                     "enum": [
                       "auto",
                       "low"
@@ -3413,7 +3413,7 @@
                   },
                   "output_format": {
                     "type": "string",
-                    "description": "Output format. gpt-image-1.5 and doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
+                    "description": "Output format. doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
                     "enum": [
                       "png",
                       "jpeg"
@@ -3422,7 +3422,7 @@
                   },
                   "mask_url": {
                     "type": "string",
-                    "description": "Inpainting mask URL (gpt-image-1.5); requires images."
+                    "description": "Inpainting mask URL; requires images."
                   },
                   "size": {
                     "type": "string",
@@ -4463,7 +4463,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Model ID such as `gpt-image-2`, `gpt-image-1.5`, or `nano-banana`. See each model docs page."
+            "description": "Model ID such as `gpt-image-2` or `nano-banana`. See each model docs page."
           },
           "prompt": {
             "type": "string",
@@ -4511,7 +4511,7 @@
           },
           "quality": {
             "type": "string",
-            "description": "Image quality. gpt-image-2 / gpt-image-1.5: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
+            "description": "Image quality. gpt-image-2: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
             "enum": [
               "low",
               "medium",
@@ -4522,14 +4522,14 @@
           },
           "n": {
             "type": "integer",
-            "description": "Number of images. gpt-image-1.5: 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
+            "description": "Number of images. Some models allow 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
             "minimum": 1,
             "maximum": 4,
             "default": 1
           },
           "background": {
             "type": "string",
-            "description": "Background mode. gpt-image-1.5 and doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+            "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
             "enum": [
               "auto",
               "opaque",
@@ -4539,7 +4539,7 @@
           },
           "moderation": {
             "type": "string",
-            "description": "Moderation strength (gpt-image-1.5): auto / low.",
+            "description": "Moderation strength: auto / low.",
             "enum": [
               "auto",
               "low"
@@ -4548,7 +4548,7 @@
           },
           "output_format": {
             "type": "string",
-            "description": "Output format. gpt-image-1.5 and doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
+            "description": "Output format. doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
             "enum": [
               "png",
               "jpeg"
@@ -4557,7 +4557,7 @@
           },
           "mask_url": {
             "type": "string",
-            "description": "Inpainting mask URL (gpt-image-1.5); requires images."
+            "description": "Inpainting mask URL; requires images."
           },
           "size": {
             "type": "string",
@@ -6141,7 +6141,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Model name. Default: gpt-image-2. Also supports gpt-image-2.6-flare / gpt-image-2.6-sunburst (sync billed by model name; quality does not change the price; async POST /images bills by quality) and gpt-image-2.5-flare / gpt-image-2.5-sunburst (sync billed by model name; async via POST /images). gpt-image-1.5 is async-only and not supported on sync generations/edits.",
+            "description": "Model name. Default: gpt-image-2. Also supports gpt-image-2.6-flare / gpt-image-2.6-sunburst (sync billed by model name; quality does not change the price; async POST /images bills by quality) and gpt-image-2.5-flare / gpt-image-2.5-sunburst (sync billed by model name; async via POST /images).",
             "default": "gpt-image-2",
             "example": "gpt-image-2"
           },

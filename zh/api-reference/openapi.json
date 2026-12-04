@@ -137,7 +137,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型名称。如 `gpt-image-2`、`gpt-image-1.5`、`nano-banana` 等，详见各模型文档页。"
+                    "description": "模型名称。如 `gpt-image-2`、`nano-banana` 等，详见各模型文档页。"
                   },
                   "prompt": {
                     "type": "string",
@@ -185,7 +185,7 @@
                   },
                   "quality": {
                     "type": "string",
-                    "description": "画质档位。gpt-image-2 / gpt-image-1.5：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
+                    "description": "画质档位。gpt-image-2：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
                     "enum": [
                       "low",
                       "medium",
@@ -196,14 +196,14 @@
                   },
                   "n": {
                     "type": "integer",
-                    "description": "生成张数。gpt-image-1.5：1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
+                    "description": "生成张数。部分模型支持 1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
                     "minimum": 1,
                     "maximum": 4,
                     "default": 1
                   },
                   "background": {
                     "type": "string",
-                    "description": "背景模式。gpt-image-1.5 与 doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+                    "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
                     "enum": [
                       "auto",
                       "opaque",
@@ -213,7 +213,7 @@
                   },
                   "moderation": {
                     "type": "string",
-                    "description": "审核强度（gpt-image-1.5）。auto / low。",
+                    "description": "审核强度。auto / low。",
                     "enum": [
                       "auto",
                       "low"
@@ -222,7 +222,7 @@
                   },
                   "output_format": {
                     "type": "string",
-                    "description": "输出格式。gpt-image-1.5 与 doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
+                    "description": "输出格式。doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
                     "enum": [
                       "png",
                       "jpeg"
@@ -231,7 +231,7 @@
                   },
                   "mask_url": {
                     "type": "string",
-                    "description": "局部重绘遮罩图 URL（gpt-image-1.5），需同时传 images。"
+                    "description": "局部重绘遮罩图 URL，需同时传 images。"
                   },
                   "size": {
                     "type": "string",
@@ -3441,7 +3441,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型名称。如 `gpt-image-2`、`gpt-image-1.5`、`nano-banana` 等，详见各模型文档页。"
+                    "description": "模型名称。如 `gpt-image-2`、`nano-banana` 等，详见各模型文档页。"
                   },
                   "prompt": {
                     "type": "string",
@@ -3489,7 +3489,7 @@
                   },
                   "quality": {
                     "type": "string",
-                    "description": "画质档位。gpt-image-2 / gpt-image-1.5：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
+                    "description": "画质档位。gpt-image-2：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
                     "enum": [
                       "low",
                       "medium",
@@ -3500,14 +3500,14 @@
                   },
                   "n": {
                     "type": "integer",
-                    "description": "生成张数。gpt-image-1.5：1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
+                    "description": "生成张数。部分模型支持 1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
                     "minimum": 1,
                     "maximum": 4,
                     "default": 1
                   },
                   "background": {
                     "type": "string",
-                    "description": "背景模式。gpt-image-1.5 与 doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+                    "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
                     "enum": [
                       "auto",
                       "opaque",
@@ -3517,7 +3517,7 @@
                   },
                   "moderation": {
                     "type": "string",
-                    "description": "审核强度（gpt-image-1.5）。auto / low。",
+                    "description": "审核强度。auto / low。",
                     "enum": [
                       "auto",
                       "low"
@@ -3526,7 +3526,7 @@
                   },
                   "output_format": {
                     "type": "string",
-                    "description": "输出格式。gpt-image-1.5 与 doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
+                    "description": "输出格式。doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
                     "enum": [
                       "png",
                       "jpeg"
@@ -3535,7 +3535,7 @@
                   },
                   "mask_url": {
                     "type": "string",
-                    "description": "局部重绘遮罩图 URL（gpt-image-1.5），需同时传 images。"
+                    "description": "局部重绘遮罩图 URL，需同时传 images。"
                   },
                   "size": {
                     "type": "string",
@@ -4689,7 +4689,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。如 `gpt-image-2`、`gpt-image-1.5`、`nano-banana` 等，详见各模型文档页。"
+            "description": "模型名称。如 `gpt-image-2`、`nano-banana` 等，详见各模型文档页。"
           },
           "prompt": {
             "type": "string",
@@ -4737,7 +4737,7 @@
           },
           "quality": {
             "type": "string",
-            "description": "画质档位。gpt-image-2 / gpt-image-1.5：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
+            "description": "画质档位。gpt-image-2：low / medium / high / auto。异步 gpt-image-2.6 另支持 xhigh / max，且 auto / low / medium / high / xhigh / max 单价不同。同步 gpt-image-2.6 不按画质分价。",
             "enum": [
               "low",
               "medium",
@@ -4748,14 +4748,14 @@
           },
           "n": {
             "type": "integer",
-            "description": "生成张数。gpt-image-1.5：1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
+            "description": "生成张数。部分模型支持 1–4；超出范围会按边界裁剪。doubao-seedream-5-0-pro 与 doubao-seedream-5-5 必须为 1。",
             "minimum": 1,
             "maximum": 4,
             "default": 1
           },
           "background": {
             "type": "string",
-            "description": "背景模式。gpt-image-1.5 与 doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+            "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
             "enum": [
               "auto",
               "opaque",
@@ -4765,7 +4765,7 @@
           },
           "moderation": {
             "type": "string",
-            "description": "审核强度（gpt-image-1.5）。auto / low。",
+            "description": "审核强度。auto / low。",
             "enum": [
               "auto",
               "low"
@@ -4774,7 +4774,7 @@
           },
           "output_format": {
             "type": "string",
-            "description": "输出格式。gpt-image-1.5 与 doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
+            "description": "输出格式。doubao-seedream-5-5：png / jpeg。异步 gpt-image-2.6 另支持 webp / gif；gif 为动图，仅文生图，n 为 1，ratio 省略或 auto，不能传 images 或 mask_url。",
             "enum": [
               "png",
               "jpeg"
@@ -4783,7 +4783,7 @@
           },
           "mask_url": {
             "type": "string",
-            "description": "局部重绘遮罩图 URL（gpt-image-1.5），需同时传 images。"
+            "description": "局部重绘遮罩图 URL，需同时传 images。"
           },
           "size": {
             "type": "string",
@@ -6367,7 +6367,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称，默认 gpt-image-2。亦支持 gpt-image-2.6-flare / gpt-image-2.6-sunburst（同步按型号计费，quality 不改变价格；异步 POST /images 按 quality 分价）和 gpt-image-2.5-flare / gpt-image-2.5-sunburst（同步按型号计费；异步见 POST /images）。gpt-image-1.5 仅异步，同步 generations/edits 不支持。",
+            "description": "模型名称，默认 gpt-image-2。亦支持 gpt-image-2.6-flare / gpt-image-2.6-sunburst（同步按型号计费，quality 不改变价格；异步 POST /images 按 quality 分价）和 gpt-image-2.5-flare / gpt-image-2.5-sunburst（同步按型号计费；异步见 POST /images）。",
             "default": "gpt-image-2",
             "example": "gpt-image-2"
           },

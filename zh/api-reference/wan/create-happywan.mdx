@@ -1,0 +1,52 @@
+---
+title: '创建 Happy Wan 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+将 `model` 设为 `happywan`，可使用提示词、首尾帧或图像、视频、音频参考素材生成视频。提交后获取 `data.task_id`，并通过[查询视频任务](/zh/api-reference/common/query)轮询。任务完成后从 `data.result.video_url` 获取成片。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `model` | string | 是 | `happywan`。也可直接传分辨率计费型号 |
+| `prompt` | string | 是 | 1–20000 字符，可用 `@图1`、`@视频1`、`@音频1` 指代素材 |
+| `duration` | integer | 否 | 输出秒数，4–45，默认 5。延长模式下表示新增片段时长 |
+| `resolution` | string | 否 | `480p`、`720p`、`1080p`，默认 `720p` |
+| `aspect_ratio` | string | 否 | `21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`。带参考视频时可传 `adaptive`；省略时跟随参考视频，无参考视频时默认 `16:9` |
+| `images` | string[] | 否 | 最多 50 张参考图 |
+| `videos` | string[] | 否 | 最多 10 段参考视频，每段 2–45 秒，使用可匿名访问的公网 MP4 或 MOV 直链 |
+| `audios` | string[] | 否 | 最多 10 段参考音频，须搭配参考图或参考视频 |
+| `first_frame_url` | string | 否 | 首帧图片 URL |
+| `last_frame_url` | string | 否 | 尾帧图片 URL，须同时提供首帧 |
+| `omni_reference_task_type` | string | 否 | `auto`（默认）、`reference`、`edit`、`extend`。延长须提供参考视频，成片为新增片段 |
+| `generate_audio` | boolean | 否 | 是否生成同步音频 |
+| `seed` | integer | 否 | 随机种子 |
+| `watermark` | boolean | 否 | 是否添加水印 |
+
+首尾帧与参考图、视频、音频不可混用。同类素材按数组顺序从 1 开始编号。
+
+## 请求示例
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "adaptive",
+    "videos": ["https://example.com/reference.mp4"],
+    "omni_reference_task_type": "extend"
+  }'
+```
+
+## 计费
+
+计费型号为 `happywan-480p`、`happywan-720p`、`happywan-1080p`。各档位每秒单价以控制台为准。
+
+- **预扣**：请求输出秒数加上全部参考视频时长之和的四舍五入值，再乘以对应单价。参考图和音频不增加秒数。例：请求输出 5 秒，参考视频分别为 2.25 和 2.42 秒，预扣 10 秒。
+- **成功**：按实际计费秒数多退少补。查询时，`data.usage.duration` 为包含参考视频的实际计费总秒数，`data.cost` 为结算金额。
+- **失败**：生成失败退回全部预扣。参考视频时长无法读取或超出范围时，提交会被拒绝。

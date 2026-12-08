@@ -36,6 +36,7 @@ openapi: 'GET /api/v1/videos/{taskId}'
 ```
 
 `duration` 为实际计费秒数（可含小数），用于核对多退少补后的 `cost`。未完成或无用量数据时不返回 `usage`。
+对于 [Happy Wan](/zh/api-reference/wan/create-happywan)，`usage.duration` 包含参考视频的计费时间。
 
 ### 任务状态说明
 

@@ -2918,6 +2918,10 @@
                     "type": "boolean",
                     "description": "Generate audio when supported"
                   },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "Happy Wan: whether to add a watermark."
+                  },
                   "seed": {
                     "type": "integer",
                     "minimum": 0,
@@ -3242,6 +3246,20 @@
                     ]
                   }
                 },
+                "happywan": {
+                  "summary": "Create a Happy Wan video",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
                 "geminiOmni12": {
                   "summary": "Create a Gemini Omni 1.2 video",
                   "value": {
@@ -3273,6 +3291,11 @@
             "lang": "bash",
             "label": "curl",
             "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"digitalHuman\",\n  \"audio_url\": \"https://example.com/drive-audio.mp3\",\n  \"video_url\": \"https://example.com/face-video.mp4\",\n  \"model_version\": 2\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
           }
         ]
       }

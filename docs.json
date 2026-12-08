@@ -219,7 +219,8 @@
                       "en/api-reference/wan/create-prime",
                       "en/api-reference/wan/create-prime-gl"
                     ]
-                  }
+                  },
+                  "en/api-reference/wan/create-happywan"
                 ]
               },
               {
@@ -540,7 +541,8 @@
                       "zh/api-reference/wan/create-prime",
                       "zh/api-reference/wan/create-prime-gl"
                     ]
-                  }
+                  },
+                  "zh/api-reference/wan/create-happywan"
                 ]
               },
               {

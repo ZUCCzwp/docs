@@ -177,3 +177,29 @@
 - `zh/api-reference/seedance/25/create.mdx`：更新中文四档结算说明。
 - `progress.md`：追加本轮记录。
 - 回滚点为 `64cb957`。确认无后续编辑后，执行 `git restore --source=64cb957 -- en/api-reference/seedance/25/create.mdx zh/api-reference/seedance/25/create.mdx`。
+
+## 2026-12-08 - Task: 新增 Happy Wan 中英文 API 文档
+
+### What was done
+
+- 补充 Happy Wan 的统一视频接口、参数限制、延长示例和查询方法，说明参考视频预扣与按实际计费秒数结算。
+- 将中英文接口页接入导航和 LLM 索引，补充 OpenAPI 示例。
+
+### Testing
+
+- `mintlify broken-links` 和 `git diff --check` 通过。中英文 JSON 可解析，导航入口、OpenAPI 绑定和示例请求体与 MDX 一致。
+
+### Notes
+
+- `docs.json`：在中英文 Wan 导航中加入 Happy Wan 页面。
+- `en/api-reference/wan/create-happywan.mdx`：新增英文请求、示例和计费说明。
+- `zh/api-reference/wan/create-happywan.mdx`：新增中文请求、示例和计费说明。
+- `en/api-reference/openapi.json`：加入英文 Happy Wan 请求示例和水印字段。
+- `zh/api-reference/openapi.json`：加入中文 Happy Wan 请求示例和水印字段。
+- `en/api-reference/videos/create.mdx`：链接英文 Happy Wan 创建文档。
+- `zh/api-reference/videos/create.mdx`：链接中文 Happy Wan 创建文档。
+- `en/api-reference/common/query.mdx`：解释英文 Happy Wan 用量字段。
+- `zh/api-reference/common/query.mdx`：解释中文 Happy Wan 用量字段。
+- `llms.txt`：新增中英文文档索引。
+- `progress.md`：追加本轮记录。
+- 回滚点为 `d1ca7bc`，可逆向应用本轮文档提交。

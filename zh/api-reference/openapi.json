@@ -3031,6 +3031,10 @@
                     "type": "boolean",
                     "description": "是否生成音频（视模型）"
                   },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "Happy Wan：是否添加水印。"
+                  },
                   "seed": {
                     "type": "integer",
                     "minimum": 0,
@@ -3355,6 +3359,20 @@
                     ]
                   }
                 },
+                "happywan": {
+                  "summary": "创建 Happy Wan 视频",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
                 "geminiOmni12": {
                   "summary": "创建 Gemini Omni 1.2 视频",
                   "value": {
@@ -3386,6 +3404,11 @@
             "lang": "bash",
             "label": "curl",
             "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"digitalHuman\",\n  \"audio_url\": \"https://example.com/drive-audio.mp3\",\n  \"video_url\": \"https://example.com/face-video.mp4\",\n  \"model_version\": 2\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"延续@视频1的运镜，逐渐拉远展示海岸线\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
           }
         ]
       }

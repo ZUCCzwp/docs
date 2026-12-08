@@ -586,7 +586,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Model ID such as `veo_3_1_fast` or `veo_3_1_lite`. See the docs page."
+                    "description": "Model ID such as `veo_3_1_fast`, `veo_3_1_quality`, or `veo_3_1_lite`. See the docs page."
                   },
                   "prompt": {
                     "type": "string",
@@ -599,7 +599,7 @@
                       "1080p",
                       "4k"
                     ],
-                    "description": "Output resolution. Fast: 720p/1080p→veo_3_1_fast, 4k→veo_3_1_fast-4k. Lite: 720p only→veo_3_1_lite."
+                    "description": "Output resolution. Fast: 720p→veo_3_1_fast, 1080p→veo_3_1_fast-1080p, 4k→veo_3_1_fast-4k. Quality: 720p→veo_3_1_quality, 1080p→veo_3_1_quality-1080p, 4k→veo_3_1_quality-4k. Lite: 720p→veo_3_1_lite, 1080p→veo_3_1_lite-1080p, 4k→veo_3_1_lite-4k."
                   },
                   "orientation": {
                     "type": "string",
@@ -4658,7 +4658,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Model ID such as `veo_3_1_fast` or `veo_3_1_lite`. See the docs page."
+            "description": "Model ID such as `veo_3_1_fast`, `veo_3_1_quality`, or `veo_3_1_lite`. See the docs page."
           },
           "prompt": {
             "type": "string",
@@ -4671,7 +4671,7 @@
               "1080p",
               "4k"
             ],
-            "description": "Output resolution. Fast: 720p/1080p→veo_3_1_fast, 4k→veo_3_1_fast-4k. Lite: 720p only→veo_3_1_lite."
+            "description": "Output resolution. Fast: 720p→veo_3_1_fast, 1080p→veo_3_1_fast-1080p, 4k→veo_3_1_fast-4k. Quality: 720p→veo_3_1_quality, 1080p→veo_3_1_quality-1080p, 4k→veo_3_1_quality-4k. Lite: 720p→veo_3_1_lite, 1080p→veo_3_1_lite-1080p, 4k→veo_3_1_lite-4k."
           },
           "orientation": {
             "type": "string",

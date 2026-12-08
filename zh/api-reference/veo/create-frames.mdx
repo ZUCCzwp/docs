@@ -19,17 +19,36 @@ openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 
 | resolution | 计费模型 | 说明 |
 |------------|----------|------|
-| `720p` / `1080p`（默认 `720p`） | `veo_3_1_fast` | 标准分辨率，按次 |
+| `720p`（默认） | `veo_3_1_fast` | 720p 按次 |
+| `1080p` | `veo_3_1_fast-1080p` | 1080p 独立计费档，按次 |
 | `4k` | `veo_3_1_fast-4k` | 4K 独立计费档，按次 |
 
-也可直接传 `model: "veo_3_1_fast-4k"`（等价于 4K 计费）。
+也可直接传 `model: "veo_3_1_fast-1080p"` / `veo_3_1_fast-4k`（等价于对应分辨率计费）。
 
-### Veo 3.1 Lite（`veo_3_1_lite`）
+### Veo 3.1 Quality（`veo_3_1_quality`）
 
-请求 `model` 为 `veo_3_1_lite`。**仅支持 `720p`**（默认）；不支持 `1080p` / `4k`。
+请求 `model` 为 `veo_3_1_quality`。计费模型由 `resolution` 决定：
 
 | resolution | 计费模型 | 说明 |
 |------------|----------|------|
-| `720p`（默认） | `veo_3_1_lite` | 标准档，按次 |
+| `720p`（默认） | `veo_3_1_quality` | 720p 按次 |
+| `1080p` | `veo_3_1_quality-1080p` | 1080p 独立计费档，按次 |
+| `4k` | `veo_3_1_quality-4k` | 4K 独立计费档，按次 |
+
+也可直接传 `model: "veo_3_1_quality-1080p"` / `veo_3_1_quality-4k`（等价于对应分辨率计费）。
+
+支持文生视频、单张图生视频、首尾帧；不支持多张参考图模式（`images` 最多 2 张）。
+
+### Veo 3.1 Lite（`veo_3_1_lite`）
+
+请求 `model` 为 `veo_3_1_lite`。计费模型由 `resolution` 决定：
+
+| resolution | 计费模型 | 说明 |
+|------------|----------|------|
+| `720p`（默认） | `veo_3_1_lite` | 720p 按次 |
+| `1080p` | `veo_3_1_lite-1080p` | 1080p 独立计费档，按次 |
+| `4k` | `veo_3_1_lite-4k` | 4K 独立计费档，按次；仅文生，不支持参考图/首尾帧 |
+
+也可直接传 `model: "veo_3_1_lite-1080p"` / `veo_3_1_lite-4k`（等价于对应分辨率计费）。
 
 参考图与首尾帧互斥：`images[]` 与 `first_frame_url` / `last_frame_url` 不可同时使用。

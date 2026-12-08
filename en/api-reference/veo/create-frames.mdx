@@ -19,17 +19,36 @@ Request `model` is `veo_3_1_fast`. Billing follows `resolution`:
 
 | resolution | Billing model | Notes |
 |------------|---------------|-------|
-| `720p` / `1080p` (default `720p`) | `veo_3_1_fast` | Standard tiers, per task |
+| `720p` (default) | `veo_3_1_fast` | 720p, per task |
+| `1080p` | `veo_3_1_fast-1080p` | Separate 1080p catalog price, per task |
 | `4k` | `veo_3_1_fast-4k` | Separate 4K catalog price, per task |
 
-You may also pass `model: "veo_3_1_fast-4k"` directly for 4K billing.
+You may also pass `model: "veo_3_1_fast-1080p"` / `veo_3_1_fast-4k` directly for that tier.
 
-### Veo 3.1 Lite (`veo_3_1_lite`)
+### Veo 3.1 Quality (`veo_3_1_quality`)
 
-Request `model` is `veo_3_1_lite`. **`720p` only** (default); `1080p` / `4k` are not supported.
+Request `model` is `veo_3_1_quality`. Billing follows `resolution`:
 
 | resolution | Billing model | Notes |
 |------------|---------------|-------|
-| `720p` (default) | `veo_3_1_lite` | Standard, per task |
+| `720p` (default) | `veo_3_1_quality` | 720p, per task |
+| `1080p` | `veo_3_1_quality-1080p` | Separate 1080p catalog price, per task |
+| `4k` | `veo_3_1_quality-4k` | Separate 4K catalog price, per task |
+
+You may also pass `model: "veo_3_1_quality-1080p"` / `veo_3_1_quality-4k` directly for that tier.
+
+Supports text-to-video, single-image, and first/last frames. Multi-image reference mode is not supported (`images` max 2).
+
+### Veo 3.1 Lite (`veo_3_1_lite`)
+
+Request `model` is `veo_3_1_lite`. Billing follows `resolution`:
+
+| resolution | Billing model | Notes |
+|------------|---------------|-------|
+| `720p` (default) | `veo_3_1_lite` | 720p, per task |
+| `1080p` | `veo_3_1_lite-1080p` | Separate 1080p catalog price, per task |
+| `4k` | `veo_3_1_lite-4k` | Separate 4K catalog price, per task; text-to-video only (no reference/first-last frames) |
+
+You may also pass `model: "veo_3_1_lite-1080p"` / `veo_3_1_lite-4k` directly for that tier.
 
 Reference images and first/last frames are mutually exclusive: do not send `images[]` together with `first_frame_url` / `last_frame_url`.

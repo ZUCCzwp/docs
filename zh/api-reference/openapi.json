@@ -586,7 +586,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "模型名称。如 `veo_3_1_fast`、`veo_3_1_lite`，详见文档页。"
+                    "description": "模型名称。如 `veo_3_1_fast`、`veo_3_1_quality`、`veo_3_1_lite`，详见文档页。"
                   },
                   "prompt": {
                     "type": "string",
@@ -599,7 +599,7 @@
                       "1080p",
                       "4k"
                     ],
-                    "description": "视频分辨率。Fast：720p/1080p→veo_3_1_fast，4k→veo_3_1_fast-4k。Lite：仅 720p→veo_3_1_lite。"
+                    "description": "视频分辨率。Fast：720p→veo_3_1_fast，1080p→veo_3_1_fast-1080p，4k→veo_3_1_fast-4k。Quality：720p→veo_3_1_quality，1080p→veo_3_1_quality-1080p，4k→veo_3_1_quality-4k。Lite：720p→veo_3_1_lite，1080p→veo_3_1_lite-1080p，4k→veo_3_1_lite-4k。"
                   },
                   "orientation": {
                     "type": "string",
@@ -4884,7 +4884,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。如 `veo_3_1_fast`、`veo_3_1_lite`，详见文档页。"
+            "description": "模型名称。如 `veo_3_1_fast`、`veo_3_1_quality`、`veo_3_1_lite`，详见文档页。"
           },
           "prompt": {
             "type": "string",
@@ -4897,7 +4897,7 @@
               "1080p",
               "4k"
             ],
-            "description": "视频分辨率。Fast：720p/1080p→veo_3_1_fast，4k→veo_3_1_fast-4k。Lite：仅 720p→veo_3_1_lite。"
+            "description": "视频分辨率。Fast：720p→veo_3_1_fast，1080p→veo_3_1_fast-1080p，4k→veo_3_1_fast-4k。Quality：720p→veo_3_1_quality，1080p→veo_3_1_quality-1080p，4k→veo_3_1_quality-4k。Lite：720p→veo_3_1_lite，1080p→veo_3_1_lite-1080p，4k→veo_3_1_lite-4k。"
           },
           "orientation": {
             "type": "string",

@@ -12,32 +12,32 @@ Create an async **Nano Banana** image task. After submission you receive a `task
 <Note>
 This model uses the async endpoint `POST /api/v1/images`.
 Set `model` to one of:
-`nano-banana`, `nano-banana-2`, `nano-banana-2.1`, `nano-banana-pro`.
+`nano-banana`, `nano-banana-2`, `nano-banana-2.1`, `nano-banana-3`, `nano-banana-pro`.
 </Note>
 
 <Warning>
 Sync endpoints [GPT Image 2 Text-to-Image](/en/api-reference/images/generations) and [GPT Image 2 Edit Image](/en/api-reference/images/edits) do not support Nano Banana.
-`nano-banana-2` is billed by `resolution`: omitted or `1k` uses `nano-banana-2`; `0.5k`, `2k`, and `4k` use their own billing models. `nano-banana-pro` bills `4k` as `nano-banana-pro-4k`; other resolutions use `nano-banana-pro`. `nano-banana-2.1` selects output size with `resolution`: `1k`, `2k`, or `4k` (defaults to `1k` when omitted). Reference images are limited to 8.
+`nano-banana-2` is billed by `resolution`: omitted or `1k` uses `nano-banana-2`; `0.5k`, `2k`, and `4k` use their own billing models. `nano-banana-3` bills `1k`–`4k` (including omitted) on `nano-banana-3` and bills `8k` separately on `nano-banana-3-8k`. `nano-banana-pro` bills `4k` as `nano-banana-pro-4k`; other resolutions use `nano-banana-pro`. `nano-banana-2.1` selects output size with `resolution`: `1k`, `2k`, or `4k` (defaults to `1k` when omitted). Reference images are limited to 8.
 </Warning>
 
 ## Model overview
 
 | Item | Details |
 |------|---------|
-| Models | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` |
-| Billing | `nano-banana-2` is billed by resolution. `nano-banana-pro` bills `4k` separately. Cost = billing-model unit price × `n` |
+| Models | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-3` / `nano-banana-pro` |
+| Billing | `nano-banana-2` is billed by resolution. `nano-banana-3` bills `1k`–`4k` at the same price and `8k` separately. `nano-banana-pro` bills `4k` separately. Cost = billing-model unit price × `n` |
 | Modes | Text-to-image, reference-image generation (use `images`) |
-| Resolution | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. `nano-banana-2.1` and `nano-banana-pro`: `1k` / `2k` / `4k` |
+| Resolution | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. `nano-banana-2.1` and `nano-banana-pro`: `1k` / `2k` / `4k`. `nano-banana-3`: `1k` / `2k` / `4k` / `8k` |
 | Ratios | `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `2:1`, `1:2`, `3:1`, `1:3`, `21:9`, `9:21` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `model` | string | Yes | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` |
+| `model` | string | Yes | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-3` / `nano-banana-pro` |
 | `prompt` | string | Yes | Text prompt |
 | `ratio` | string | No | Aspect ratio, default `auto` |
-| `resolution` | string | No | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. Omitted resolution bills as `1k`. `nano-banana-pro`: `1k` / `2k` / `4k`, and only `4k` has its own price |
+| `resolution` | string | No | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. Omitted resolution bills as `1k`. `nano-banana-3`: `1k` / `2k` / `4k` / `8k`; `1k`–`4k` share the base price and `8k` is billed separately. `nano-banana-pro`: `1k` / `2k` / `4k`, and only `4k` has its own price |
 | `images` | string[] | No | Reference image URLs (or base64 Data URIs, depending on your client) |
 | `quality` | string | No | Ignored by Nano Banana routes (only relevant for gpt-image-2) |
 | `n` | int | No | Recommended to use `n=1` (the query result returns a single `image_url`) |
@@ -54,6 +54,13 @@ Keep the request `model` as the public model. Cost = the billing model's unit pr
 | `0.5k` | `nano-banana-2-0.5k` |
 | `2k` | `nano-banana-2-2k` |
 | `4k` | `nano-banana-2-4k` |
+
+`nano-banana-3`:
+
+| `resolution` | Billing model |
+|--------------|----------------|
+| omitted / `1k` / `2k` / `4k` | `nano-banana-3` |
+| `8k` | `nano-banana-3-8k` |
 
 `nano-banana-pro`:
 
@@ -89,6 +96,20 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -d '{
     "model": "nano-banana-2.1",
     "prompt": "A studio product photo of a glass bottle on water, soft lighting",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+### Nano Banana 3
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "A futuristic city sci-fi movie poster, soft cinematic lighting",
     "ratio": "16:9",
     "resolution": "4k"
   }'

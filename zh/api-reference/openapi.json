@@ -175,7 +175,7 @@
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
+                    "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-3：1k–4k 同价（`nano-banana-3`），8k 单独计费（`nano-banana-3-8k`）。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
                     "enum": [
                       "1k",
                       "2k",
@@ -3502,7 +3502,7 @@
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
+                    "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-3：1k–4k 同价（`nano-banana-3`），8k 单独计费（`nano-banana-3-8k`）。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
                     "enum": [
                       "1k",
                       "2k",
@@ -4750,7 +4750,7 @@
           },
           "resolution": {
             "type": "string",
-            "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
+            "description": "图片分辨率。doubao-seedream-5-0-pro：1k、2k（默认 2k），不支持 4k。doubao-seedream-5-5：1K、1.5K、2K，省略时按 2K，不支持 3K / 4K。gpt-image-2、nano-banana-2.1 等：1k、2k、4k。nano-banana-2：0.5k、1k（默认）、2k、4k，按分辨率分别计费。nano-banana-3：1k–4k 同价（`nano-banana-3`），8k 单独计费（`nano-banana-3-8k`）。nano-banana-pro 的 4k 单独计费（`nano-banana-pro-4k`）。注意：gpt-image-2 开启 4k 时仅支持以下比例：16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21。",
             "enum": [
               "1k",
               "2k",

@@ -3,13 +3,13 @@ title: 'Create a Happy Wan video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
-Set `model` to `happywan` to generate video from a prompt, first and last frames, or image, video, and audio references. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
+Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video from a prompt, first and last frames, or image, video, and audio references. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
 
 ## Request fields
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `model` | string | Yes | `happywan` or a resolution billing model |
+| `model` | string | Yes | `happywan`, `happywan-prime`, or a resolution billing model |
 | `prompt` | string | Yes | 1–20,000 characters. Use `@图1`, `@视频1`, and `@音频1` to refer to the first image, video, and audio clip |
 | `duration` | integer | No | Output duration in seconds, from 4 to 45. Default: 5. In extend mode, this is the duration of the new segment |
 | `resolution` | string | No | `480p`, `720p`, or `1080p`. Default: `720p` |
@@ -45,7 +45,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 ## Billing
 
-The billing models are `happywan-480p`, `happywan-720p`, and `happywan-1080p`. Check the console for each model's per-second rate.
+The billing models are `happywan-480p`, `happywan-720p`, `happywan-1080p`, and `happywan-prime-480p`, `happywan-prime-720p`, `happywan-prime-1080p`. Check the console for each model's per-second rate.
 
 - **Prepayment:** Add the requested output duration to the sum of all reference video durations rounded to the nearest second, then multiply by the rate. Images and audio add no seconds. For example, a 5-second request with references of 2.25 and 2.42 seconds is prepaid for 10 seconds.
 - **Success:** A refund or additional charge applies based on actual billed seconds. The query response shows total billed seconds including reference video in `data.usage.duration` and the final amount in `data.cost`.

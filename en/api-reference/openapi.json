@@ -2822,7 +2822,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create video",
-        "description": "Unified async video create. Route by body.model. Legacy /api/open-api/v1/videos and product paths remain aliases. Poll GET /api/v1/videos/{taskId}.",
+        "description": "Unified async video create.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -3346,7 +3346,7 @@
     "/api/v1/images": {
       "post": {
         "summary": "Create image",
-        "description": "Unified async image create. Route by body.model. Legacy /api/open-api/v1/images and /muse/images remain aliases. Poll GET /api/v1/images/{taskId}.",
+        "description": "Unified async image create.",
         "operationId": "createImageV1",
         "requestBody": {
           "required": true,

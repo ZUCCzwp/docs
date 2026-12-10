@@ -2935,7 +2935,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "创建视频",
-        "description": "统一异步视频创建入口，按 body.model 路由。旧 /api/open-api/v1/videos 与各产品路径仍为兼容别名。提交后用 GET /api/v1/videos/{taskId} 查询。",
+        "description": "统一异步视频创建入口。",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -3459,7 +3459,7 @@
     "/api/v1/images": {
       "post": {
         "summary": "创建图片",
-        "description": "统一异步图片创建入口，按 body.model 路由。旧 /api/open-api/v1/images 与 /muse/images 等仍为兼容别名。提交后用 GET /api/v1/images/{taskId} 查询。",
+        "description": "统一异步图片创建入口。",
         "operationId": "createImageV1",
         "requestBody": {
           "required": true,

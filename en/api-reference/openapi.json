@@ -131,8 +131,7 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
                 ],
                 "properties": {
                   "model": {
@@ -141,11 +140,11 @@
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "Text prompt for image generation"
+                    "description": "Text prompt. Required for most models; at least one of `prompt` and `images` is required. doubao-seedream-5-5 layer decomposition may omit it."
                   },
                   "ratio": {
                     "type": "string",
-                    "description": "Aspect ratio. Supported values: auto, 1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 2:1, 1:2, 3:1, 1:3, 21:9, 9:21. doubao-seedream-5-0-pro only supports 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9, auto. doubao-seedream-5-5 accepts 1K, 1.5K, 2K, an aspect ratio, or exact pixels via ratio or size; see that model's page.",
+                    "description": "Aspect ratio. Supported values: auto, 1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 2:1, 1:2, 3:1, 1:3, 21:9, 9:21. doubao-seedream-5-0-pro only supports 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9, auto. doubao-seedream-5-5 accepts 1K, 1.5K, 2K, an aspect ratio, or exact pixels via ratio or size; see that model's page. In layer decomposition, ratio and exact pixel sizes are ignored because the output follows the input image.",
                     "enum": [
                       "auto",
                       "1:1",
@@ -3355,8 +3354,7 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
                 ],
                 "properties": {
                   "model": {
@@ -3365,11 +3363,11 @@
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "Text prompt for image generation"
+                    "description": "Text prompt. Required for most models; at least one of `prompt` and `images` is required. doubao-seedream-5-5 layer decomposition may omit it."
                   },
                   "ratio": {
                     "type": "string",
-                    "description": "Aspect ratio. Supported values: auto, 1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 2:1, 1:2, 3:1, 1:3, 21:9, 9:21. doubao-seedream-5-0-pro only supports 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9, auto. doubao-seedream-5-5 accepts 1K, 1.5K, 2K, an aspect ratio, or exact pixels via ratio or size; see that model's page.",
+                    "description": "Aspect ratio. Supported values: auto, 1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 2:1, 1:2, 3:1, 1:3, 21:9, 9:21. doubao-seedream-5-0-pro only supports 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9, auto. doubao-seedream-5-5 accepts 1K, 1.5K, 2K, an aspect ratio, or exact pixels via ratio or size; see that model's page. In layer decomposition, ratio and exact pixel sizes are ignored because the output follows the input image.",
                     "enum": [
                       "auto",
                       "1:1",

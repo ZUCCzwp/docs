@@ -82,6 +82,8 @@ Image generation accepts `n` of **1** only. Layer count is `max_images`, from `2
 
 Layer decomposition accepts only `1K`, `1.5K`, `2K`, or `auto`. If both `size` and `resolution` are set, `size` wins. If only `resolution` is set, it selects the tier.
 
+Layer decomposition does not use aspect ratios or exact pixel sizes. `ratio`, `aspect_ratio`, or a non-tier `size` is ignored, and the output follows the input image.
+
 ## Reference image limits (each image)
 
 | Item | Limit |

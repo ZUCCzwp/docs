@@ -82,6 +82,8 @@ openapi: 'POST /api/v1/images'
 
 图层拆分的 `size` 只接受 `1K`、`1.5K`、`2K`、`auto`。同时传 `size` 和 `resolution` 时以 `size` 为准；只传 `resolution` 时用它作为档位。
 
+图层拆分不使用比例和精确像素。`ratio`、`aspect_ratio` 或非档位的 `size` 会被忽略，输出尺寸跟随输入图。
+
 ## 参考图限制（单张）
 
 | 项目 | 限制 |

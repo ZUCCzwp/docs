@@ -203,7 +203,7 @@
                   },
                   "background": {
                     "type": "string",
-                    "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+                    "description": "背景模式。doubao-seedream-5-5 与 nano-banana-3：auto / opaque / transparent。transparent 需搭配 png；nano-banana-3 未传 output_format 时按 png。Seedream 5.5 图层拆分时不要传 background。nano-banana-3 的透明图层可以传 background。",
                     "enum": [
                       "auto",
                       "opaque",
@@ -257,6 +257,16 @@
                   "text_recognition": {
                     "type": "boolean",
                     "description": "doubao-seedream-5-5 图层拆分时请求文字识别。查询结果返回图片地址。"
+                  },
+                  "layer": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 图层拆分。设为 true 时按图层交付，n 必须为 1。其他模型忽略该字段。"
+                  },
+                  "layer_max_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
                   },
                   "watermark": {
                     "type": "boolean",
@@ -3530,7 +3540,7 @@
                   },
                   "background": {
                     "type": "string",
-                    "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+                    "description": "背景模式。doubao-seedream-5-5 与 nano-banana-3：auto / opaque / transparent。transparent 需搭配 png；nano-banana-3 未传 output_format 时按 png。Seedream 5.5 图层拆分时不要传 background。nano-banana-3 的透明图层可以传 background。",
                     "enum": [
                       "auto",
                       "opaque",
@@ -3584,6 +3594,16 @@
                   "text_recognition": {
                     "type": "boolean",
                     "description": "doubao-seedream-5-5 图层拆分时请求文字识别。查询结果返回图片地址。"
+                  },
+                  "layer": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 图层拆分。设为 true 时按图层交付，n 必须为 1。其他模型忽略该字段。"
+                  },
+                  "layer_max_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
                   },
                   "watermark": {
                     "type": "boolean",
@@ -4778,7 +4798,7 @@
           },
           "background": {
             "type": "string",
-            "description": "背景模式。doubao-seedream-5-5：auto / opaque / transparent；transparent 需搭配 output_format=png。Seedream 5.5 图层拆分时不要传 background。",
+            "description": "背景模式。doubao-seedream-5-5 与 nano-banana-3：auto / opaque / transparent。transparent 需搭配 png；nano-banana-3 未传 output_format 时按 png。Seedream 5.5 图层拆分时不要传 background。nano-banana-3 的透明图层可以传 background。",
             "enum": [
               "auto",
               "opaque",
@@ -4832,6 +4852,16 @@
           "text_recognition": {
             "type": "boolean",
             "description": "doubao-seedream-5-5 图层拆分时请求文字识别。查询结果返回图片地址。"
+          },
+          "layer": {
+            "type": "boolean",
+            "description": "nano-banana-3 图层拆分。设为 true 时按图层交付，n 必须为 1。其他模型忽略该字段。"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
           },
           "watermark": {
             "type": "boolean",

@@ -203,7 +203,7 @@
                   },
                   "background": {
                     "type": "string",
-                    "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+                    "description": "Background mode. doubao-seedream-5-5 and nano-banana-3: auto / opaque / transparent. Use png with transparent. nano-banana-3 defaults to png when output_format is omitted. Do not send background for Seedream 5.5 layer decomposition. nano-banana-3 transparent layers may send background.",
                     "enum": [
                       "auto",
                       "opaque",
@@ -257,6 +257,16 @@
                   "text_recognition": {
                     "type": "boolean",
                     "description": "Request text recognition during doubao-seedream-5-5 layer decomposition. The query response returns image URLs."
+                  },
+                  "layer": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 layer output. Set true to return separate layers. n must be 1. Other models ignore this field."
+                  },
+                  "layer_max_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
                   },
                   "watermark": {
                     "type": "boolean",
@@ -3417,7 +3427,7 @@
                   },
                   "background": {
                     "type": "string",
-                    "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+                    "description": "Background mode. doubao-seedream-5-5 and nano-banana-3: auto / opaque / transparent. Use png with transparent. nano-banana-3 defaults to png when output_format is omitted. Do not send background for Seedream 5.5 layer decomposition. nano-banana-3 transparent layers may send background.",
                     "enum": [
                       "auto",
                       "opaque",
@@ -3471,6 +3481,16 @@
                   "text_recognition": {
                     "type": "boolean",
                     "description": "Request text recognition during doubao-seedream-5-5 layer decomposition. The query response returns image URLs."
+                  },
+                  "layer": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 layer output. Set true to return separate layers. n must be 1. Other models ignore this field."
+                  },
+                  "layer_max_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
                   },
                   "watermark": {
                     "type": "boolean",
@@ -4552,7 +4572,7 @@
           },
           "background": {
             "type": "string",
-            "description": "Background mode. doubao-seedream-5-5: auto / opaque / transparent. Use png with transparent. Do not send background for Seedream 5.5 layer decomposition.",
+            "description": "Background mode. doubao-seedream-5-5 and nano-banana-3: auto / opaque / transparent. Use png with transparent. nano-banana-3 defaults to png when output_format is omitted. Do not send background for Seedream 5.5 layer decomposition. nano-banana-3 transparent layers may send background.",
             "enum": [
               "auto",
               "opaque",
@@ -4606,6 +4626,16 @@
           "text_recognition": {
             "type": "boolean",
             "description": "Request text recognition during doubao-seedream-5-5 layer decomposition. The query response returns image URLs."
+          },
+          "layer": {
+            "type": "boolean",
+            "description": "nano-banana-3 layer output. Set true to return separate layers. n must be 1. Other models ignore this field."
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
           },
           "watermark": {
             "type": "boolean",

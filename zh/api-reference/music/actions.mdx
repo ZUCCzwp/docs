@@ -1,11 +1,11 @@
 ---
 title: 'Suno 音乐操作'
-openapi: 'POST /api/v1/musics/generations/{action}'
+openapi: 'POST /api/v1/audios/{action}'
 ---
 
 对已有歌曲或素材执行 Suno 音乐操作，例如续写、风格翻唱、分轨、母带、加人声或伴奏、段落替换、混搭、歌词时间轴、生成 MV 等。提交成功后返回 `task_id`，请使用 [查询音乐任务](/zh/api-reference/music/query) 轮询。
 
-接口路径：`POST /api/v1/musics/generations/{action}`，把 `action` 替换为下表中的操作名。`generation` 也可在此调用，与 [音乐生成](/zh/api-reference/music/create) 等价。
+接口路径：`POST /api/v1/audios/{action}`，把 `action` 替换为下表中的操作名。`generation` 也可在此调用，与 [音乐生成](/zh/api-reference/music/create) 等价。
 
 ## 引用已有歌曲
 
@@ -18,7 +18,7 @@ openapi: 'POST /api/v1/musics/generations/{action}'
 
 | 操作（`action`） | 说明 | 必填字段 |
 |------|------|------|
-| `generation` | 生成音乐（与 `POST /api/v1/musics/generations` 等价） | — |
+| `generation` | 生成音乐（与 `POST /api/v1/audios` 等价） | — |
 | `lyrics` | 生成歌词 | `prompt` |
 | `inspo` | 灵感生成 | `audio_urls` |
 | `sounds` | 音效生成 | `prompt` |
@@ -82,7 +82,7 @@ openapi: 'POST /api/v1/musics/generations/{action}'
 ### 1. 续写一首歌
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/extend' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -93,7 +93,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
 ### 2. 混搭两首歌
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/mashup' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -104,7 +104,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
 ### 3. 分轨提取
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/stems' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -115,7 +115,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
 ### 4. 生成歌词
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/lyrics' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/lyrics' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{

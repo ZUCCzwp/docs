@@ -1,6 +1,6 @@
 ---
 title: 'Suno music generation'
-openapi: 'POST /api/v1/musics/generations'
+openapi: 'POST /api/v1/audios'
 ---
 
 Create an async **Suno AI music** generation task from a lyrics or description and style tags. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) until the task is finished.
@@ -10,7 +10,7 @@ When the task completes, read the audio from `result.audio_url`. If the task als
 - Extend, cover, stems, mastering, add vocals or instrumentals, aligned lyrics, music video, and other operations: [Music actions](/en/api-reference/music/actions)
 
 <Note>
-Endpoint: `POST /api/v1/musics/generations`. The request body does **not** need an `action` field. Do not send music requests to `POST /api/v1/images` or `POST /api/v1/videos`.
+Endpoint: `POST /api/v1/audios`. The request body does **not** need an `action` field. Do not send music requests to `POST /api/v1/images` or `POST /api/v1/videos`.
 </Note>
 
 ## Model overview
@@ -18,10 +18,10 @@ Endpoint: `POST /api/v1/musics/generations`. The request body does **not** need 
 | Item | Description |
 |------|-------------|
 | Model | `suno` (default; `model` is optional) |
-| Endpoint | `POST /api/v1/musics/generations` |
+| Endpoint | `POST /api/v1/audios` |
 | Billing | See the billing reference below |
 | Mode | Generate a full song from text; `max_mode: true` uses the Max billing tier |
-| Result | Async task. Poll `GET /api/v1/musics/tasks/{taskId}` |
+| Result | Async task. Poll `GET /api/v1/audios/{task_id}` |
 
 ## Billing reference
 
@@ -59,7 +59,7 @@ Other fields in the request body are passed through to the music generation serv
 ### 1. Generate a song
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -71,7 +71,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
 ### 2. Max mode
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -84,7 +84,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
 ### 3. Use a custom model
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{

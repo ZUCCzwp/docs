@@ -1,6 +1,6 @@
 ---
 title: '查询音乐任务'
-openapi: 'GET /api/v1/musics/tasks/{taskId}'
+openapi: 'GET /api/v1/audios/{id}'
 ---
 
 查询 Suno 音乐任务的状态和结果，适用于 [音乐生成](/zh/api-reference/music/create) 与 [音乐操作](/zh/api-reference/music/actions) 创建的任务。
@@ -17,7 +17,7 @@ openapi: 'GET /api/v1/musics/tasks/{taskId}'
 ## 示例
 
 ```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/musics/tasks/task_xxx' \
+curl -X GET 'https://api.viraltok.ai/api/v1/audios/task_xxx' \
   -H 'Authorization: Bearer sk_xxx'
 ```
 

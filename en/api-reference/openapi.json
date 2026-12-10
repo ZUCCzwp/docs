@@ -4488,16 +4488,16 @@
         }
       }
     },
-    "/api/v1/musics/generations": {
+    "/api/v1/audios": {
       "post": {
         "summary": "Create Suno music generation task",
-        "description": "Create an async Suno AI music generation task. Poll GET /api/v1/musics/tasks/{taskId} for the result.",
+        "description": "Create an async Suno AI music generation task. Poll GET /api/v1/audios/{task_id} for the result.",
         "operationId": "createMusicGenerationsV1",
         "x-codeSamples": [
           {
             "lang": "bash",
             "label": "Generate a song",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"a warm acoustic ballad about a rainy city night\",\n    \"tags\": \"acoustic, ballad, soft vocal\"\n  }'"
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"a warm acoustic ballad about a rainy city night\",\n    \"tags\": \"acoustic, ballad, soft vocal\"\n  }'"
           }
         ],
         "requestBody": {
@@ -4541,10 +4541,10 @@
         }
       }
     },
-    "/api/v1/musics/generations/{action}": {
+    "/api/v1/audios/{action}": {
       "post": {
         "summary": "Run a Suno music action",
-        "description": "Run a music operation on an existing song or source audio (extend, cover, stems, mastering, and more). Pass task_id for single-song operations, or task_ids for mashup. Poll GET /api/v1/musics/tasks/{taskId} for the result.",
+        "description": "Run a music operation on an existing song or source audio (extend, cover, stems, mastering, and more). Pass task_id for single-song operations, or task_ids for mashup. Poll GET /api/v1/audios/{task_id} for the result.",
         "operationId": "createMusicActionV1",
         "parameters": [
           {
@@ -4597,7 +4597,7 @@
           {
             "lang": "bash",
             "label": "Extend a song",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\"\n  }'"
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios/extend' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\"\n  }'"
           }
         ],
         "requestBody": {
@@ -4640,52 +4640,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoGenerationResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/musics/tasks/{taskId}": {
-      "get": {
-        "summary": "Query Suno music task",
-        "description": "Query the status and result of a music task, including audio_url.",
-        "operationId": "queryMusicTaskV1",
-        "parameters": [
-          {
-            "name": "taskId",
-            "in": "path",
-            "required": true,
-            "description": "Task ID to query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "description": "Result language code, passed through to the music result query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "x-codeSamples": [
-          {
-            "lang": "bash",
-            "label": "Query Suno music task",
-            "source": "curl -X GET 'https://api.viraltok.ai/api/v1/musics/tasks/task_xxx' \\\n  -H 'Authorization: Bearer <your-api-key>'"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Task status and result",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VideoQueryResponse"
                 }
               }
             }

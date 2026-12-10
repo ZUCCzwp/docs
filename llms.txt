@@ -166,11 +166,11 @@
 
 ### Suno Music
 
-- [Suno Music Generation](https://docs.viraltok.ai/en/api-reference/music/create.md): Create a Suno AI music task from lyrics or description and tags; poll GET /api/v1/musics/tasks/{taskId}.
-- [Suno Music Actions](https://docs.viraltok.ai/en/api-reference/music/actions.md): Extend, cover, stems, mastering, mashup and 34 operations via POST /api/v1/musics/generations/{action}.
-- [Query Music Task](https://docs.viraltok.ai/en/api-reference/music/query.md): Poll Suno music task status and audio_url via GET /api/v1/musics/tasks/{taskId}.
-- [Suno 音乐生成](https://docs.viraltok.ai/zh/api-reference/music/create.md): 创建 Suno AI 音乐任务，轮询 GET /api/v1/musics/tasks/{taskId}。
-- [Suno 音乐操作](https://docs.viraltok.ai/zh/api-reference/music/actions.md): 续写、翻唱、分轨、母带、混搭等 34 个操作，接口 POST /api/v1/musics/generations/{action}。
+- [Suno Music Generation](https://docs.viraltok.ai/en/api-reference/music/create.md): Create a Suno AI music task from lyrics or description and tags; poll GET /api/v1/audios/{task_id}.
+- [Suno Music Actions](https://docs.viraltok.ai/en/api-reference/music/actions.md): Extend, cover, stems, mastering, mashup and 34 operations via POST /api/v1/audios/{action}.
+- [Query Music Task](https://docs.viraltok.ai/en/api-reference/music/query.md): Poll Suno music task status and audio_url via GET /api/v1/audios/{task_id}.
+- [Suno 音乐生成](https://docs.viraltok.ai/zh/api-reference/music/create.md): 创建 Suno AI 音乐任务，轮询 GET /api/v1/audios/{task_id}。
+- [Suno 音乐操作](https://docs.viraltok.ai/zh/api-reference/music/actions.md): 续写、翻唱、分轨、母带、混搭等 34 个操作，接口 POST /api/v1/audios/{action}。
 - [查询音乐任务](https://docs.viraltok.ai/zh/api-reference/music/query.md): 查询 Suno 音乐任务状态与 audio_url。
 
 ### Tools

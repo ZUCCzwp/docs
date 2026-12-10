@@ -1,6 +1,6 @@
 ---
 title: 'Suno 音乐生成'
-openapi: 'POST /api/v1/musics/generations'
+openapi: 'POST /api/v1/audios'
 ---
 
 创建 **Suno AI 音乐**异步生成任务（歌词或描述 + 风格标签，生成完整歌曲）。提交成功后返回 `task_id`，请使用 [查询音乐任务](/zh/api-reference/music/query) 轮询状态。
@@ -10,7 +10,7 @@ openapi: 'POST /api/v1/musics/generations'
 - 续写、翻唱、分轨、母带、加人声/伴奏、歌词时间轴、MV 等其他操作：[音乐操作接口](/zh/api-reference/music/actions)
 
 <Note>
-接口路径：`POST /api/v1/musics/generations`。请求体**不需要**传 `action`，也不要把音乐请求发到 `POST /api/v1/images` 或 `POST /api/v1/videos`。
+接口路径：`POST /api/v1/audios`。请求体**不需要**传 `action`，也不要把音乐请求发到 `POST /api/v1/images` 或 `POST /api/v1/videos`。
 </Note>
 
 ## 模型说明
@@ -18,10 +18,10 @@ openapi: 'POST /api/v1/musics/generations'
 | 项目 | 说明 |
 |------|------|
 | 模型名 | `suno`（默认，可不传 `model`） |
-| 接口 | `POST /api/v1/musics/generations` |
+| 接口 | `POST /api/v1/audios` |
 | 计费 | 见下方计费参考 |
 | 模式 | 文本生成完整歌曲；`max_mode: true` 为 Max 档 |
-| 结果 | 异步任务，轮询 `GET /api/v1/musics/tasks/{taskId}` |
+| 结果 | 异步任务，轮询 `GET /api/v1/audios/{task_id}` |
 
 ## 计费参考
 
@@ -59,7 +59,7 @@ openapi: 'POST /api/v1/musics/generations'
 ### 1. 生成一首歌
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -71,7 +71,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
 ### 2. Max 模式
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -84,7 +84,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
 ### 3. 使用自定义模型
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{

@@ -1,11 +1,11 @@
 ---
 title: 'Suno music actions'
-openapi: 'POST /api/v1/musics/generations/{action}'
+openapi: 'POST /api/v1/audios/{action}'
 ---
 
 Run a Suno music operation on an existing song or source audio, such as extend, style cover, stem extraction, mastering, adding vocals or instrumentals, replacing a section, mashup, aligned lyrics, or music video. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) for the result.
 
-Endpoint: `POST /api/v1/musics/generations/{action}`. Replace `action` with a name from the table below. `generation` also works here and is equivalent to [Music generation](/en/api-reference/music/create).
+Endpoint: `POST /api/v1/audios/{action}`. Replace `action` with a name from the table below. `generation` also works here and is equivalent to [Music generation](/en/api-reference/music/create).
 
 ## Reference an existing song
 
@@ -18,7 +18,7 @@ For operations that act on a song, pass the **`task_id` of the original music ta
 
 | Operation (`action`) | Description | Required fields |
 |----------------------|-------------|-----------------|
-| `generation` | Generate music (same as `POST /api/v1/musics/generations`) | None |
+| `generation` | Generate music (same as `POST /api/v1/audios`) | None |
 | `lyrics` | Generate lyrics | `prompt` |
 | `inspo` | Inspiration generation | `audio_urls` |
 | `sounds` | Sound effect generation | `prompt` |
@@ -82,7 +82,7 @@ Other fields in the request body are passed through to the music generation serv
 ### 1. Extend a song
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/extend' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -93,7 +93,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
 ### 2. Mashup two songs
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/mashup' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -104,7 +104,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
 ### 3. Extract stems
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/stems' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -115,7 +115,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
 ### 4. Generate lyrics
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/lyrics' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios/lyrics' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{

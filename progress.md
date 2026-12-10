@@ -203,3 +203,26 @@
 - `llms.txt`：新增中英文文档索引。
 - `progress.md`：追加本轮记录。
 - 回滚点为 `d1ca7bc`，可逆向应用本轮文档提交。
+
+## 2026-12-10 - Task: 新增 Suno 音乐 API 中英文文档
+
+### What was done
+
+- 新增中英文 Suno 音乐文档：音乐生成（`POST /api/v1/musics/generations`）、音乐操作（`POST /api/v1/musics/generations/{action}`，34 个操作）、查询音乐任务（`GET /api/v1/musics/tasks/{taskId}`）。
+- 计费参考只列计费模型名与覆盖范围，单价以控制台为准。
+- `openapi.json`（中英文）新增 3 条路径与 `MusicGenerationRequest`、`MusicActionRequest` 两个 schema。
+- `docs.json`（中英文）在工具接口 tab 的 SoundClone 之后新增 Suno 音乐分组。
+- `llms.txt` 新增 Suno Music 段，中英文条目同步。
+
+### Testing
+
+- 解析 `docs.json` 与中英文 `openapi.json`；三个 MDX 的 `openapi:` 绑定均存在于对应 spec；页面内相对链接与导航路径均指向已存在的文件。
+- 检查新增页面与索引无上游渠道、内部路由或供应商名称。
+- `git diff --check` 通过；`openapi.json` 改动仅为新增，无删改。
+- 未运行 Mintlify 构建或预览。
+
+### Notes
+
+- 状态值与代码一致：`queued`、`in_progress`、`completed`、`failed`。
+- 已知代码问题：Suno 仅返回音频（无视频和图片）时，任务会一直停在 `in_progress`，不会变为 `completed`。文档描述的是目标行为，代码修复前不应发布。
+- 回滚方式：删除 `zh/api-reference/music/`、`en/api-reference/music/`，并还原 `docs.json`、`llms.txt`、两个 `openapi.json` 中本次新增的内容。

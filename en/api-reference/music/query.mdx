@@ -1,0 +1,62 @@
+---
+title: 'Query music task'
+openapi: 'GET /api/v1/musics/tasks/{taskId}'
+---
+
+Query the status and result of a Suno music task. Use it for tasks created by [Music generation](/en/api-reference/music/create) and [Music actions](/en/api-reference/music/actions).
+
+Poll every 10 seconds until `status` is `completed` or `failed`.
+
+## Request parameters
+
+| Location | Field | Type | Required | Description |
+|----------|-------|------|----------|-------------|
+| Path | `taskId` | string | Yes | The `task_id` returned by the create endpoint |
+| Query | `language` | string | No | Result language code, passed through to the music result query (for example, the lyrics language) |
+
+## Example
+
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/musics/tasks/task_xxx' \
+  -H 'Authorization: Bearer sk_xxx'
+```
+
+## Response
+
+| Field | Description |
+|-------|-------------|
+| `data.task_id` | Task ID |
+| `data.status` | `queued`, `in_progress`, `completed`, or `failed` |
+| `data.progress` | Progress from 0 to 100 |
+| `data.result.audio_url` | Generated audio URL (returned after success) |
+| `data.result.video_url` | Music video URL, if any |
+| `data.result.image_url` | Cover image URL, if any |
+| `data.result.action` | Operation name for this task, such as `extend` or `stems` |
+| `data.result.suno_result` | Raw result object, such as lyrics or stem list. Fields vary by operation |
+| `data.error_message` | Failure reason |
+| `data.cost` | Amount charged for this task in Jimi coins |
+| `data.completed_at` | Completion time (Unix seconds) |
+
+```json
+{
+  "code": "20000",
+  "msg": "ok",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "progress": 100,
+    "model": "suno",
+    "created_at": 1765380000,
+    "completed_at": 1765380150,
+    "result": {
+      "audio_url": "https://example.com/song.mp3",
+      "action": "generation"
+    },
+    "cost": 0.0533
+  }
+}
+```
+
+<Tip>
+`result.audio_url` is returned only after the task finishes. Read it after polling returns `completed`.
+</Tip>

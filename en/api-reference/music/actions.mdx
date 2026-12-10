@@ -1,0 +1,133 @@
+---
+title: 'Suno music actions'
+openapi: 'POST /api/v1/musics/generations/{action}'
+---
+
+Run a Suno music operation on an existing song or source audio, such as extend, style cover, stem extraction, mastering, adding vocals or instrumentals, replacing a section, mashup, aligned lyrics, or music video. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) for the result.
+
+Endpoint: `POST /api/v1/musics/generations/{action}`. Replace `action` with a name from the table below. `generation` also works here and is equivalent to [Music generation](/en/api-reference/music/create).
+
+## Reference an existing song
+
+For operations that act on a song, pass the **`task_id` of the original music task** in the request body. The original task must be a Suno music task created by your account through this API.
+
+- Single-song operations: pass `task_id`.
+- Mashup (`mashup`): pass `task_ids` with exactly two original task IDs.
+
+## Operations
+
+| Operation (`action`) | Description | Required fields |
+|----------------------|-------------|-----------------|
+| `generation` | Generate music (same as `POST /api/v1/musics/generations`) | None |
+| `lyrics` | Generate lyrics | `prompt` |
+| `inspo` | Inspiration generation | `audio_urls` |
+| `sounds` | Sound effect generation | `prompt` |
+| `upsample_tags` | Tag enhancement | `tags` |
+| `upload` | Upload audio | `audioFilePath` |
+| `upload_cover` | Upload audio and cover | `audio_url` |
+| `upload_extend` | Upload audio and extend | `audio_url` |
+| `create_model` | Create custom model | `audio_urls` |
+| `extend` | Extend | `task_id` |
+| `cover_song` | Style cover | `task_id` |
+| `remaster` | Mastering | `task_id` |
+| `stems` | Stem extraction | `task_id` |
+| `stems_all` | Full stem extraction | `task_id` |
+| `add_vocals` | Add vocals | `task_id` |
+| `add_instrumental` | Add instrumental | `task_id` |
+| `add_stem` | Add stem | `task_id` |
+| `vox` | Vox extraction (deprecated) | `task_id` |
+| `create_voice` | Create voice | `audio_url` |
+| `persona` | Create Persona | `task_id`, `name` |
+| `replace_music` | Replace section | `task_id` |
+| `remove_section` | Remove section | `task_id` |
+| `crop` | Crop audio | `task_id` |
+| `fade_in` | Fade in | `task_id` |
+| `fade_out` | Fade out | `task_id` |
+| `adjust_speed` | Adjust speed | `task_id` |
+| `concat` | Concatenate full song | `task_id` |
+| `mashup` | Generate mashup | `task_ids` (2 items) |
+| `sample` | Sample to song | `task_id` |
+| `midi` | Generate MIDI | `task_id` |
+| `aligned_lyrics` | Aligned lyrics timeline | `task_id` |
+| `bpm` | BPM analysis | `task_id` |
+| `generate_mp4` | Generate music video (MV) | `task_id` |
+| `download` | Download audio file | `task_id` |
+
+<Note>
+If `action` is not in the table above, the API returns an error for an unsupported operation. Billing depends on the operation type. See [Music generation · Billing reference](/en/api-reference/music/create#billing-reference).
+</Note>
+
+## Request parameters
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `task_id` | string | Depends on the operation | Original music task ID |
+| `task_ids` | string[] | Required for mashup | Two original music task IDs |
+| `audio_url` | string | Depends on the operation | Audio URL |
+| `audio_urls` | string[] | Depends on the operation | List of audio URLs |
+| `audioFilePath` | string | Required for upload | Path of the audio to upload |
+| `prompt` | string | Depends on the operation | Lyrics or description |
+| `tags` | string | Required for tag enhancement | Style tags |
+| `name` | string | Required for Persona | Persona name |
+| `model` | string | No | Defaults to `suno` |
+| `max_mode` | bool | No | When `true`, billed at the Max tier (for generation-type operations) |
+| `custom_model_id` | string | No | Use a custom model you created |
+
+<Tip>
+Other fields in the request body are passed through to the music generation service unchanged. The request body must be a JSON object.
+</Tip>
+
+## Examples
+
+### 1. Extend a song
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_id": "task_xxx"
+  }'
+```
+
+### 2. Mashup two songs
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_ids": ["task_aaa", "task_bbb"]
+  }'
+```
+
+### 3. Extract stems
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_id": "task_xxx"
+  }'
+```
+
+### 4. Generate lyrics
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/lyrics' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a song about a morning walk by the sea"
+  }'
+```
+
+## Response
+
+The response matches music generation. It returns `data.task_id`, `data.status`, and `data.cost`. Use `task_id` to query the result.
+
+## Next steps
+
+- Poll [Query music task](/en/api-reference/music/query) for the result.
+- Billing reference: [Music generation · Billing reference](/en/api-reference/music/create#billing-reference).

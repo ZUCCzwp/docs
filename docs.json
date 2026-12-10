@@ -331,6 +331,14 @@
                   "en/api-reference/sound-clone/clone-create",
                   "en/api-reference/sound-clone/audio-create"
                 ]
+              },
+              {
+                "group": "Suno Music",
+                "pages": [
+                  "en/api-reference/music/create",
+                  "en/api-reference/music/actions",
+                  "en/api-reference/music/query"
+                ]
               }
             ]
           }
@@ -653,6 +661,14 @@
                 "pages": [
                   "zh/api-reference/sound-clone/clone-create",
                   "zh/api-reference/sound-clone/audio-create"
+                ]
+              },
+              {
+                "group": "Suno 音乐",
+                "pages": [
+                  "zh/api-reference/music/create",
+                  "zh/api-reference/music/actions",
+                  "zh/api-reference/music/query"
                 ]
               }
             ]

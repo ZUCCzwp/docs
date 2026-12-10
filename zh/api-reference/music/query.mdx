@@ -1,0 +1,62 @@
+---
+title: '查询音乐任务'
+openapi: 'GET /api/v1/musics/tasks/{taskId}'
+---
+
+查询 Suno 音乐任务的状态和结果，适用于 [音乐生成](/zh/api-reference/music/create) 与 [音乐操作](/zh/api-reference/music/actions) 创建的任务。
+
+建议每 10 秒查询一次，直到 `status` 为 `completed` 或 `failed`。
+
+## 请求参数
+
+| 位置 | 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|------|
+| 路径 | `taskId` | string | 是 | 创建接口返回的 `task_id` |
+| 查询串 | `language` | string | 否 | 结果语言代码，透传给音乐结果查询（如歌词语言） |
+
+## 示例
+
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/musics/tasks/task_xxx' \
+  -H 'Authorization: Bearer sk_xxx'
+```
+
+## 响应
+
+| 字段 | 说明 |
+|------|------|
+| `data.task_id` | 任务 ID |
+| `data.status` | `queued`（排队）、`in_progress`（处理中）、`completed`（已完成）、`failed`（失败） |
+| `data.progress` | 进度，0–100 |
+| `data.result.audio_url` | 生成的音频 URL（成功后返回） |
+| `data.result.video_url` | 音乐视频 URL（如有） |
+| `data.result.image_url` | 封面图 URL（如有） |
+| `data.result.action` | 本次任务的操作名，如 `extend`、`stems` |
+| `data.result.suno_result` | 原始结果对象，如歌词、分轨列表等，字段随操作不同而不同 |
+| `data.error_message` | 失败原因 |
+| `data.cost` | 本次任务扣费金额（吉米币） |
+| `data.completed_at` | 完成时间（Unix 秒） |
+
+```json
+{
+  "code": "20000",
+  "msg": "ok",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "progress": 100,
+    "model": "suno",
+    "created_at": 1765380000,
+    "completed_at": 1765380150,
+    "result": {
+      "audio_url": "https://example.com/song.mp3",
+      "action": "generation"
+    },
+    "cost": 0.0533
+  }
+}
+```
+
+<Tip>
+`result.audio_url` 仅在任务完成后返回，请在轮询到 `completed` 后再读取。
+</Tip>

@@ -1,0 +1,117 @@
+---
+title: 'Suno music generation'
+openapi: 'POST /api/v1/musics/generations'
+---
+
+Create an async **Suno AI music** generation task from a lyrics or description and style tags. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) until the task is finished.
+
+When the task completes, read the audio from `result.audio_url`. If the task also returns a video or cover image, they appear in `result.video_url` and `result.image_url`.
+
+- Extend, cover, stems, mastering, add vocals or instrumentals, aligned lyrics, music video, and other operations: [Music actions](/en/api-reference/music/actions)
+
+<Note>
+Endpoint: `POST /api/v1/musics/generations`. The request body does **not** need an `action` field. Do not send music requests to `POST /api/v1/images` or `POST /api/v1/videos`.
+</Note>
+
+## Model overview
+
+| Item | Description |
+|------|-------------|
+| Model | `suno` (default; `model` is optional) |
+| Endpoint | `POST /api/v1/musics/generations` |
+| Billing | See the billing reference below |
+| Mode | Generate a full song from text; `max_mode: true` uses the Max billing tier |
+| Result | Async task. Poll `GET /api/v1/musics/tasks/{taskId}` |
+
+## Billing reference
+
+Unit prices are shown in the console. Each task is billed with the model that matches its operation type and `max_mode`.
+
+| Billing model | Covers |
+|---------------|--------|
+| `suno` | Generate, extend, cover, upload-based edits, add vocals / instrumental / stem, replace section, mashup, sample to song, mastering, MIDI |
+| `suno-max` | The generation-type operations above with `max_mode: true` |
+| `suno-stems` | Stem extraction (`stems`) |
+| `suno-stems_all` | Full stem extraction (`stems_all`) |
+| `suno-inspo` | Inspiration generation (`inspo`) |
+| `suno-inspo-max` | Inspiration generation (`inspo`) with `max_mode: true` |
+| `suno-create_model` | Create custom model (`create_model`) |
+| `suno-tool` | Lightweight tools: lyrics, sound effects, tag enhancement, audio upload, Vox extraction, voice creation, Persona, remove section, crop, fade in, fade out, speed adjustment, concatenation, aligned lyrics, BPM analysis, music video, audio download |
+
+If the console has a price for a specific operation (for example `suno-extend`), that price takes precedence.
+
+## Request parameters
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `prompt` | string | No | Lyrics or a creative description |
+| `tags` | string | No | Style tags, for example `pop, upbeat, female vocal` |
+| `model` | string | No | Defaults to `suno` |
+| `max_mode` | bool | No | When `true`, billed at the Max tier |
+| `custom_model_id` | string | No | Generate with a custom model you created |
+
+<Tip>
+Other fields in the request body are passed through to the music generation service unchanged. The request body must be a JSON object.
+</Tip>
+
+## Examples
+
+### 1. Generate a song
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a warm acoustic ballad about a rainy city night",
+    "tags": "acoustic, ballad, soft vocal"
+  }'
+```
+
+### 2. Max mode
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "upbeat synthwave instrumental for a product trailer",
+    "tags": "synthwave, instrumental, energetic",
+    "max_mode": true
+  }'
+```
+
+### 3. Use a custom model
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a bright pop chorus about summer road trips",
+    "custom_model_id": "your-custom-model-id"
+  }'
+```
+
+## Response
+
+A successful request returns the task information. Use `data.task_id` to query the result. `data.cost` is the amount charged for this task in Jimi coins.
+
+```json
+{
+  "code": "20000",
+  "msg": "ok",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "queued",
+    "model": "suno",
+    "created_at": 1765380000,
+    "cost": 0.0533
+  }
+}
+```
+
+## Next steps
+
+- Poll [Query music task](/en/api-reference/music/query) with `task_id` until `status` is `completed`.
+- To work on an existing song, use [Music actions](/en/api-reference/music/actions) and pass the original task's `task_id`.

@@ -1,0 +1,133 @@
+---
+title: 'Suno 音乐操作'
+openapi: 'POST /api/v1/musics/generations/{action}'
+---
+
+对已有歌曲或素材执行 Suno 音乐操作，例如续写、风格翻唱、分轨、母带、加人声或伴奏、段落替换、混搭、歌词时间轴、生成 MV 等。提交成功后返回 `task_id`，请使用 [查询音乐任务](/zh/api-reference/music/query) 轮询。
+
+接口路径：`POST /api/v1/musics/generations/{action}`，把 `action` 替换为下表中的操作名。`generation` 也可在此调用，与 [音乐生成](/zh/api-reference/music/create) 等价。
+
+## 引用已有歌曲
+
+凡是需要“原曲”的操作，请在请求体里传入**原音乐任务的 `task_id`**。该任务必须是当前账号下通过本 API 创建的 Suno 音乐任务。
+
+- 单曲操作：传 `task_id`。
+- 混搭（`mashup`）：传 `task_ids`，恰好两个原任务 ID。
+
+## 操作列表
+
+| 操作（`action`） | 说明 | 必填字段 |
+|------|------|------|
+| `generation` | 生成音乐（与 `POST /api/v1/musics/generations` 等价） | — |
+| `lyrics` | 生成歌词 | `prompt` |
+| `inspo` | 灵感生成 | `audio_urls` |
+| `sounds` | 音效生成 | `prompt` |
+| `upsample_tags` | 标签增强 | `tags` |
+| `upload` | 上传音频 | `audioFilePath` |
+| `upload_cover` | 上传音频并翻唱 | `audio_url` |
+| `upload_extend` | 上传音频并延伸 | `audio_url` |
+| `create_model` | 创建自定义模型 | `audio_urls` |
+| `extend` | 续写延长 | `task_id` |
+| `cover_song` | 风格翻唱 | `task_id` |
+| `remaster` | 母带优化 | `task_id` |
+| `stems` | 分轨提取 | `task_id` |
+| `stems_all` | 全量分轨 | `task_id` |
+| `add_vocals` | 添加人声 | `task_id` |
+| `add_instrumental` | 添加伴奏 | `task_id` |
+| `add_stem` | 添加音轨 | `task_id` |
+| `vox` | 提取 Vox（已弃用） | `task_id` |
+| `create_voice` | 创建语音 | `audio_url` |
+| `persona` | 创建 Persona | `task_id`、`name` |
+| `replace_music` | 段落替换 | `task_id` |
+| `remove_section` | 删除片段 | `task_id` |
+| `crop` | 裁剪音频 | `task_id` |
+| `fade_in` | 淡入 | `task_id` |
+| `fade_out` | 淡出 | `task_id` |
+| `adjust_speed` | 调整速度 | `task_id` |
+| `concat` | 完整歌曲合成 / 拼接 | `task_id` |
+| `mashup` | 生成混搭 | `task_ids`（2 个） |
+| `sample` | 样本转歌曲 | `task_id` |
+| `midi` | 生成 MIDI | `task_id` |
+| `aligned_lyrics` | 歌词时间轴 | `task_id` |
+| `bpm` | BPM 分析 | `task_id` |
+| `generate_mp4` | 生成音乐视频（MV） | `task_id` |
+| `download` | 下载音频文件 | `task_id` |
+
+<Note>
+`action` 不在上表中时，接口返回不支持该操作的错误。计费按操作类型选择计费模型，详见 [音乐生成 · 计费参考](/zh/api-reference/music/create#计费参考)。
+</Note>
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `task_id` | string | 视操作而定 | 原音乐任务 ID |
+| `task_ids` | string[] | 混搭必填 | 两个原音乐任务 ID |
+| `audio_url` | string | 视操作而定 | 音频 URL |
+| `audio_urls` | string[] | 视操作而定 | 音频 URL 列表 |
+| `audioFilePath` | string | 上传音频必填 | 待上传音频的地址 |
+| `prompt` | string | 视操作而定 | 歌词或描述 |
+| `tags` | string | 标签增强必填 | 风格标签 |
+| `name` | string | Persona 必填 | Persona 名称 |
+| `model` | string | 否 | 默认 `suno` |
+| `max_mode` | bool | 否 | 为 `true` 时按 Max 档计费（适用于生成类操作） |
+| `custom_model_id` | string | 否 | 使用已创建的自定义模型 |
+
+<Tip>
+除上表字段外，请求体中的其他字段会原样传给音乐生成能力。请求体为 JSON 对象。
+</Tip>
+
+## 示例
+
+### 1. 续写一首歌
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/extend' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_id": "task_xxx"
+  }'
+```
+
+### 2. 混搭两首歌
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/mashup' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_ids": ["task_aaa", "task_bbb"]
+  }'
+```
+
+### 3. 分轨提取
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/stems' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_id": "task_xxx"
+  }'
+```
+
+### 4. 生成歌词
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/musics/generations/lyrics' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a song about a morning walk by the sea"
+  }'
+```
+
+## 响应
+
+与音乐生成相同，返回 `data.task_id`、`data.status`、`data.cost`。使用 `task_id` 查询结果。
+
+## 下一步
+
+- 使用 [查询音乐任务](/zh/api-reference/music/query) 轮询结果。
+- 计费参考：[音乐生成 · 计费参考](/zh/api-reference/music/create#计费参考)。

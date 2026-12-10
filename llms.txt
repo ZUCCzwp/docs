@@ -164,6 +164,15 @@
 - [提交试听任务](https://docs.viraltok.ai/zh/api-reference/sound-clone/clone-create.md): 提交声音克隆试听任务。
 - [提交音频生成任务](https://docs.viraltok.ai/zh/api-reference/sound-clone/audio-create.md): 使用 modelId 生成正式音频，每次按字符 + 音色（按次）计费。
 
+### Suno Music
+
+- [Suno Music Generation](https://docs.viraltok.ai/en/api-reference/music/create.md): Create a Suno AI music task from lyrics or description and tags; poll GET /api/v1/musics/tasks/{taskId}.
+- [Suno Music Actions](https://docs.viraltok.ai/en/api-reference/music/actions.md): Extend, cover, stems, mastering, mashup and 34 operations via POST /api/v1/musics/generations/{action}.
+- [Query Music Task](https://docs.viraltok.ai/en/api-reference/music/query.md): Poll Suno music task status and audio_url via GET /api/v1/musics/tasks/{taskId}.
+- [Suno 音乐生成](https://docs.viraltok.ai/zh/api-reference/music/create.md): 创建 Suno AI 音乐任务，轮询 GET /api/v1/musics/tasks/{taskId}。
+- [Suno 音乐操作](https://docs.viraltok.ai/zh/api-reference/music/actions.md): 续写、翻唱、分轨、母带、混搭等 34 个操作，接口 POST /api/v1/musics/generations/{action}。
+- [查询音乐任务](https://docs.viraltok.ai/zh/api-reference/music/query.md): 查询 Suno 音乐任务状态与 audio_url。
+
 ### Tools
 
 - [Create Video Super-Resolution](https://docs.viraltok.ai/en/api-reference/super-resolution/create.md): Enhance a public video to higher resolution/FPS; poll common video query.

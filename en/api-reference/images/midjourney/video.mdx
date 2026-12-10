@@ -1,31 +1,71 @@
 ---
 title: 'Create Midjourney image-to-video'
+openapi: 'POST /api/v1/midjourney/generations/video'
 ---
+
 <Note>
 **Compatibility note**: Legacy `/api/open-api/v1/midjourney/...` still works and matches `/api/v1/midjourney/...`.
 </Note>
 
-
-Create a Midjourney **image-to-video** task (~5s). Text-only video is not supported; a first frame is required.
+Create an async Midjourney **image-to-video** task (~5s). Text-only video is not supported; provide either a first-frame image (`images`) or a completed Imagine `task_id`.
 
 <Note>
-`POST /api/v1/midjourney/generations/video`
+Endpoint: `POST /api/v1/midjourney/generations/video`.
 
 Poll [Query video task](/en/api-reference/common/query) (`GET /api/v1/videos/{taskId}`) for `result.video_url` / `result.video_urls`.
 </Note>
 
-Billing: `midjourney-video` (480p) or `midjourney-video-720p` × `batch_size` (`1` / `2` / `4`).
+## Billing
 
-Pass either `images` (first frame) or `task_id` (a completed Imagine task), not both.
+| Resolution | Billing model | `video_type` | Notes |
+|------------|---------------|--------------|-------|
+| 480p (default) | `midjourney-video` | `vid_1.1_i2v_480` | Unit price × `batch_size` |
+| 720p | `midjourney-video-720p` | `vid_1.1_i2v_720` | Unit price × `batch_size` |
+
+`batch_size` allows `1`, `2`, or `4` (default `1`). Failed tasks are refunded.
+
+## Request fields
+
+| Field | Type | Required | Description |
+|------|------|------|------|
+| `images` | string[] | conditional | First-frame image URL (1 image); mutually exclusive with `task_id` |
+| `task_id` | string | conditional | Completed Imagine task ID; mutually exclusive with `images` |
+| `prompt` | string | no | Motion prompt (required if `task_id` is not provided) |
+| `index` | int | no | Slot `1`–`4` when using `task_id` |
+| `video_type` | string | no | Default `vid_1.1_i2v_480`; use `vid_1.1_i2v_720` for 720p |
+| `motion` | string | no | `low` / `high` (default `high`) |
+| `batch_size` | int | no | `1` / `2` / `4` |
+| `end_url` | string | no | End-frame URL to enable start+end frame mode |
+| `animate_mode` | string | no | `manual` (default) / `auto` (requires `task_id` + `index`) |
+
+## Examples
+
+### 1. First-frame image-to-video (720p)
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "prompt": "the cat slowly turns its head to the camera",
+    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
     "images": ["https://example.com/cat.png"],
+    "motion": "high",
     "batch_size": 1,
     "video_type": "vid_1.1_i2v_720"
+  }'
+```
+
+### 2. Reuse a completed Imagine task
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "task_id": "task_xxx",
+    "index": 1,
+    "animate_mode": "auto",
+    "batch_size": 1,
+    "video_type": "vid_1.1_i2v_480"
   }'
 ```

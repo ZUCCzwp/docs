@@ -4460,14 +4460,64 @@
     "/api/v1/midjourney/generations": {
       "post": {
         "summary": "创建 Midjourney Imagine 任务",
-        "description": "推荐 `POST /api/v1/midjourney/generations`。创建 Midjourney 文生图 / 垫图任务。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
+        "description": "创建 Midjourney 文生图 / 垫图任务。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
         "operationId": "createMidjourneyGenerationsV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "文生图（Imagine）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"a cute cat in watercolor style, warm sunlight\",\n    \"size\": \"16:9\",\n    \"version\": \"6.1\",\n    \"speed\": \"fast\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "垫图（参考图生图）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"turn this product into a luxury studio photo\",\n    \"images\": [\"https://example.com/product.png\"],\n    \"size\": \"1:1\",\n    \"iw\": 1.2,\n    \"speed\": \"fast\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Niji 动漫风格",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"cyberpunk shrine maiden standing in neon rain, detailed anime illustration\",\n    \"size\": \"9:16\",\n    \"niji\": true,\n    \"version\": \"6\",\n    \"speed\": \"fast\"\n  }'"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "text2img": {
+                  "summary": "文生图（Imagine）",
+                  "value": {
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                },
+                "imageRef": {
+                  "summary": "垫图（参考图）",
+                  "value": {
+                    "prompt": "turn this product into a luxury studio photo",
+                    "images": [
+                      "https://example.com/product.png"
+                    ],
+                    "size": "1:1",
+                    "iw": 1.2,
+                    "speed": "fast"
+                  }
+                },
+                "niji": {
+                  "summary": "Niji 动漫风格",
+                  "value": {
+                    "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
+                    "size": "9:16",
+                    "niji": true,
+                    "version": "6",
+                    "speed": "fast"
+                  }
+                }
               }
             }
           }
@@ -4517,12 +4567,40 @@
     "/api/v1/midjourney/generations/upscale": {
       "post": {
         "summary": "Midjourney 放大选图",
+        "description": "对已完成的 Midjourney 任务执行放大选图（Upscale），也可按需调用 `/variation`、`/zoom`、`/pan`、`/blend`、`/edits`、`/inpaint` 等二次操作。",
         "operationId": "createMidjourneyUpscaleV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "放大选图（Upscale）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/upscale' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\",\n    \"index\": 1,\n    \"speed\": \"fast\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "变体（Variation）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/variation' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\",\n    \"index\": 2,\n    \"speed\": \"fast\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "多图融合（Blend）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/blend' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"images\": [\n      \"https://example.com/a.png\",\n      \"https://example.com/b.png\"\n    ],\n    \"size\": \"16:9\",\n    \"speed\": \"fast\"\n  }'"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "upscale": {
+                  "summary": "放大第 1 张图",
+                  "value": {
+                    "task_id": "task_xxx",
+                    "index": 1,
+                    "speed": "fast"
+                  }
+                }
               }
             }
           }
@@ -4538,20 +4616,45 @@
               }
             }
           }
-        },
-        "description": "推荐 `POST /api/v1/midjourney/generations/upscale`。"
+        }
       }
     },
     "/api/v1/midjourney/generations/video": {
       "post": {
         "summary": "创建 Midjourney 图生视频任务",
-        "description": "推荐 `POST /api/v1/midjourney/generations/video`。创建 Midjourney 图生视频任务。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
+        "description": "创建 Midjourney 图生视频任务。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
         "operationId": "createMidjourneyVideoV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "首帧图生视频（720p）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"the cat slowly turns its head to the camera, gentle breeze\",\n    \"images\": [\"https://example.com/cat.png\"],\n    \"motion\": \"high\",\n    \"batch_size\": 1,\n    \"video_type\": \"vid_1.1_i2v_720\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "复用 Imagine 任务生成视频",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\",\n    \"index\": 1,\n    \"animate_mode\": \"auto\",\n    \"batch_size\": 1,\n    \"video_type\": \"vid_1.1_i2v_480\"\n  }'"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "i2v720": {
+                  "summary": "首帧图生视频（720p）",
+                  "value": {
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                }
               }
             }
           }

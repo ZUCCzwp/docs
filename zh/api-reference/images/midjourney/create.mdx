@@ -1,18 +1,19 @@
 ---
 title: 'Midjourney 文生图'
+openapi: 'POST /api/v1/midjourney/generations'
 ---
+
 <Note>
 **备注（兼容路径）**：旧前缀 `/api/open-api/v1/midjourney/...` 仍可用，行为与 `/api/v1/midjourney/...` 相同。
 </Note>
 
-创建 **Midjourney** 异步绘图任务（Imagine / 垫图）。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态。完成后从 `result.image_urls` 获取四宫格单图，从 `result.buttons` 读取可继续的操作。
+创建 **Midjourney** 异步绘图任务（Imagine / 垫图 / Niji 动漫 / 角色与风格参考）。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态。完成后从 `result.image_urls` 获取四宫格单图，从 `result.buttons` 读取可继续的二次操作按钮。
 
-二次操作见 [放大 / 变体 / 扩图](/zh/api-reference/images/midjourney/actions)，图生视频见 [创建Midjourney 图生视频](/zh/api-reference/images/midjourney/video)。
+- 二次操作（放大、变体、扩图、局部重绘、Blend、Describe、Edits、Remix）：[Midjourney 二次操作](/zh/api-reference/images/midjourney/actions)
+- 图生视频（480p / 720p）：[创建 Midjourney 图生视频](/zh/api-reference/images/midjourney/video)
 
 <Note>
-接口路径：`POST /api/v1/midjourney/generations`（与 `/generations/imagine` 行为一致）。请求体不需要传 `model`。
-
-请勿把 Midjourney 发到 `POST /api/v1/images`。
+接口路径：`POST /api/v1/midjourney/generations`（与 `/api/v1/midjourney/generations/imagine` 行为一致）。请求体**不需要**传 `model`，也请勿把 Midjourney 请求发到 `POST /api/v1/images`。
 </Note>
 
 ## 模型说明
@@ -22,17 +23,17 @@ title: 'Midjourney 文生图'
 | 模型名 | `midjourney`（按操作计费） |
 | 接口 | `POST /api/v1/midjourney/generations` |
 | 计费 | 见下方计费参考 |
-| 模式 | 文生图；传入 `images` 时为垫图 |
+| 模式 | 文生图；传入 `images` 时为垫图；支持 `cref` / `sref` / `dref` 参考 |
 | 速度 | `speed`: `relax`（默认）/ `fast` / `turbo` |
 | 版本 | `version`: `8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`；`niji=true` + `7` / `6` 归一为 `niji7` / `niji6` |
 
 ## 计费参考
 
-单价以控制台为准。`fast` 与普通价相同。`speed=turbo` 的图像操作统一按 `midjourney-turbo`，高于普通价。任务失败自动退款。
+单价以控制台为准。`fast` 与普通价相同；`speed=turbo` 的图像操作统一按 `midjourney-turbo` 计费，高于普通价。任务失败自动退款。
 
 | 计费模型 | 覆盖 |
 |----------|------|
-| `midjourney` | Imagine、图生文、放大选图、Blend、Edits、变体、重新生成、缩放、平移、局部重绘、Remix 的普通价与 `fast` |
+| `midjourney` | Imagine、图生文（Describe）、放大选图（Upscale）、Blend、Edits、变体、重新生成、缩放、平移、局部重绘、Remix 的普通价与 `fast` |
 | `midjourney-turbo` | 上述图像操作的 `speed=turbo` |
 | `midjourney-video` | 图生视频 480p，费用 × `batch_size` |
 | `midjourney-video-720p` | 图生视频 720p，费用 × `batch_size` |
@@ -43,55 +44,58 @@ title: 'Midjourney 文生图'
 
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
-| `prompt` | string | 是 | 提示词，支持原生 MJ 参数（如 `--ar 16:9 --v 6.1`） |
-| `images` | string[] | 否 | 垫图 URL（也可用 `image_urls`） |
-| `size` | string | 否 | 宽高比，如 `16:9`、`1:1`、`9:16`（`ratio` 为其别名，等价 `--ar`） |
-| `speed` | string | 否 | `relax` / `fast` / `turbo`，默认 `relax` |
-| `version` | string | 否 | 主版本号；body 优先于 prompt 中的 `--v` |
-| `niji` | bool | 否 | Niji 开关，推荐配合 `version=7` 或 `6` |
-| `style` | string | 否 | 如 `raw` |
-| `quality` | string | 否 | MJ `--q`：`0.25` / `0.5` / `1` / `2` |
-| `seed` | int | 否 | 随机种子 |
-| `negative_prompt` | string | 否 | 负面提示词（`--no`） |
-| `stylize` | int | 否 | 0–1000 |
-| `chaos` | int | 否 | 0–100 |
-| `weird` | int | 否 | 0–3000 |
-| `iw` | number | 否 | 垫图权重 0–3 |
-| `raw` / `draft` / `hd` / `tile` | bool | 否 | 对应 MJ 开关 |
-| `cref` / `sref` / `dref` | string | 否 | 角色 / 风格 / 深度参考图 URL |
-| `extra` | string | 否 | 原样追加到 prompt 末尾 |
+| `prompt` | string | 是 | 提示词，支持原生 MJ 参数（如 `--ar 16:9 --v 6.1 --style raw`） |
+| `images` | string[] | 否 | 垫图 URL 列表（也可用 `image_urls`） |
+| `size` | string | 否 | 宽高比，如 `16:9`、`1:1`、`9:16`、`3:4`（`ratio` 为其别名，等价 `--ar`） |
+| `speed` | string | 否 | `relax`（默认）/ `fast` / `turbo` |
+| `version` | string | 否 | 主版本号（`8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`）；body 优先于 prompt 中的 `--v` |
+| `niji` | bool | 否 | Niji 动漫模式开关，推荐配合 `version: "7"` 或 `"6"` |
+| `style` | string | 否 | 风格模式，如 `raw` |
+| `quality` | string | 否 | 画面质量（MJ `--q`）：`0.25` / `0.5` / `1` / `2` |
+| `seed` | int | 否 | 随机种子，用于复现构图 |
+| `negative_prompt` | string | 否 | 负面提示词（等价 `--no`） |
+| `stylize` | int | 否 | 风格化程度，范围 `0`–`1000`（等价 `--s`） |
+| `chaos` | int | 否 | 构图多样性，范围 `0`–`100`（等价 `--c`） |
+| `weird` | int | 否 | 奇异度，范围 `0`–`3000`（等价 `--w`） |
+| `iw` | number | 否 | 垫图权重，范围 `0`–`3`（等价 `--iw`） |
+| `raw` / `draft` / `hd` / `tile` | bool | 否 | 对应 MJ 原生布尔开关（无缝贴图用 `tile: true`） |
+| `cref` / `sref` / `dref` | string | 否 | 角色参考 / 风格参考 / 深度参考图 URL |
+| `extra` | string | 否 | 原样追加到 prompt 末尾的额外 MJ 参数 |
 | `nsfw_check` | bool | 否 | 默认 `false` |
 
-结构化字段写在 body 里时，优先级高于 prompt 中的同名参数。
+<Tip>
+**参数优先级**：结构化字段写在 JSON body 里时，优先级高于 `prompt` 文本中的同名 `--flag`。
+</Tip>
 
 ## 示例
 
-### 文生图
+### 1. 文生图（结构化参数）
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "prompt": "a cute cat, watercolor style",
+    "prompt": "a cute cat in watercolor style, warm sunlight",
     "size": "16:9",
     "version": "6.1",
-    "speed": "fast"
+    "speed": "fast",
+    "stylize": 250
   }'
 ```
 
-### 参数写在 prompt 里
+### 2. 原生 MJ 参数写在 prompt 里
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "prompt": "a beautiful sunset over mountains --ar 16:9 --v 6.1 --style raw"
+    "prompt": "a beautiful sunset over mountains --ar 16:9 --v 6.1 --style raw --no text"
   }'
 ```
 
-### 垫图
+### 3. 垫图（参考图生图）
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
@@ -101,25 +105,85 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
     "prompt": "turn this product into a luxury studio photo",
     "images": ["https://example.com/product.png"],
     "size": "1:1",
-    "iw": 1.2
+    "iw": 1.2,
+    "speed": "fast"
+  }'
+```
+
+### 4. Niji 动漫风格
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
+    "size": "9:16",
+    "niji": true,
+    "version": "6",
+    "speed": "fast"
+  }'
+```
+
+### 5. 角色 / 风格一致性参考（`cref` / `sref`）
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "the same character drinking coffee in a rainy Parisian cafe, cinematic lighting",
+    "cref": "https://example.com/character.png",
+    "sref": "https://example.com/style.png",
+    "size": "16:9",
+    "version": "6.1",
+    "speed": "fast"
   }'
 ```
 
 ## 查询结果
 
-使用 [查询图片任务](/zh/api-reference/images/query) 轮询：`GET /api/v1/images/{taskId}`。建议 3–5 秒一次，直到 `status=completed`。
+使用 [查询图片任务](/zh/api-reference/images/query) 轮询：`GET /api/v1/images/{taskId}`。建议每 3–5 秒查询一次，直到 `status` 为 `completed`。
 
 | 字段 | 说明 |
 |------|------|
-| `result.image_url` | 首张图 |
-| `result.image_urls` | 单图列表（Imagine 为 4 张） |
-| `result.grid_image_url` | 四宫格合成图 |
-| `result.buttons` | 可继续操作，含 `customId` / `label`（如 U1、V1） |
-| `result.action` | 如 `IMAGINE` / `UPSCALE` |
+| `result.image_url` | 首张单图 URL |
+| `result.image_urls` | 单图列表（Imagine 默认返回 4 张，对应 U1–U4） |
+| `result.grid_image_url` | 四宫格合成预览图 |
+| `result.buttons` | 可继续的二次操作列表，含 `customId` / `label`（如 `U1`、`V1`、🔄） |
+| `result.action` | 任务动作类型，如 `IMAGINE` / `UPSCALE` |
 
-`status=modal` 表示需要调用 `/modal` 补参。图片地址有效期约 **3 天**，请及时转存。
+`status=modal` 表示需要调用 `/api/v1/midjourney/generations/modal` 补参（常见于局部重绘）。图片地址有效期约 **3 天**，请及时转存。
 
 ```bash
 curl 'https://api.viraltok.ai/api/v1/images/task_xxx' \
   -H 'Authorization: Bearer sk_xxx'
+```
+
+完成响应示例：
+
+```json
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "result": {
+      "action": "IMAGINE",
+      "image_url": "https://cdn.example.com/mj/1.png",
+      "image_urls": [
+        "https://cdn.example.com/mj/1.png",
+        "https://cdn.example.com/mj/2.png",
+        "https://cdn.example.com/mj/3.png",
+        "https://cdn.example.com/mj/4.png"
+      ],
+      "grid_image_url": "https://cdn.example.com/mj/grid.png",
+      "buttons": [
+        { "customId": "MJ::JOB::upsample::1::xxx", "label": "U1" },
+        { "customId": "MJ::JOB::variation::1::xxx", "label": "V1" }
+      ]
+    }
+  }
+}
 ```

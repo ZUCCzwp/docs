@@ -4343,6 +4343,152 @@
           }
         }
       }
+    },
+    "/api/v1/midjourney/generations": {
+      "post": {
+        "summary": "Create Midjourney Imagine task",
+        "description": "Create an async Midjourney text-to-image or image-prompt task. Poll GET /api/v1/images/{taskId} for results.",
+        "operationId": "createMidjourneyGenerationsV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Text-to-Image (Imagine)",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"a cute cat in watercolor style, warm sunlight\",\n    \"size\": \"16:9\",\n    \"version\": \"6.1\",\n    \"speed\": \"fast\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Image Prompt",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"turn this product into a luxury studio photo\",\n    \"images\": [\"https://example.com/product.png\"],\n    \"size\": \"1:1\",\n    \"iw\": 1.2,\n    \"speed\": \"fast\"\n  }'"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "text2img": {
+                  "summary": "Text-to-Image (Imagine)",
+                  "value": {
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/midjourney/generations/upscale": {
+      "post": {
+        "summary": "Midjourney Upscale",
+        "description": "Upscale a selected image from a completed Midjourney task. Other follow-up actions use `/variation`, `/zoom`, `/pan`, `/blend`, `/edits`, `/inpaint`, etc.",
+        "operationId": "createMidjourneyUpscaleV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Upscale",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/upscale' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"task_id\": \"task_xxx\",\n    \"index\": 1,\n    \"speed\": \"fast\"\n  }'"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "upscale": {
+                  "summary": "Upscale image 1",
+                  "value": {
+                    "task_id": "task_xxx",
+                    "index": 1,
+                    "speed": "fast"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/midjourney/generations/video": {
+      "post": {
+        "summary": "Create Midjourney image-to-video task",
+        "description": "Create an async Midjourney image-to-video task. Poll GET /api/v1/videos/{taskId} for results.",
+        "operationId": "createMidjourneyVideoV1",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Image-to-Video (720p)",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"the cat slowly turns its head to the camera, gentle breeze\",\n    \"images\": [\"https://example.com/cat.png\"],\n    \"motion\": \"high\",\n    \"batch_size\": 1,\n    \"video_type\": \"vid_1.1_i2v_720\"\n  }'"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MidjourneyGenerationsRequest"
+              },
+              "examples": {
+                "i2v720": {
+                  "summary": "Image-to-Video (720p)",
+                  "value": {
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7691,6 +7837,67 @@
           },
           "duration": {
             "$ref": "#/components/schemas/DurationScheme"
+          }
+        }
+      },
+      "MidjourneyGenerationsRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "size": {
+            "type": "string"
+          },
+          "speed": {
+            "type": "string",
+            "enum": [
+              "relax",
+              "fast",
+              "turbo"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "niji": {
+            "type": "boolean"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer"
+          },
+          "custom_id": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "zoom_ratio": {
+            "type": "number"
+          },
+          "batch_size": {
+            "type": "integer"
+          },
+          "video_type": {
+            "type": "string"
+          },
+          "motion": {
+            "type": "string"
           }
         }
       }

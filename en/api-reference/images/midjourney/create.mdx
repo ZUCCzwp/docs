@@ -1,18 +1,19 @@
 ---
 title: 'Midjourney text-to-image'
+openapi: 'POST /api/v1/midjourney/generations'
 ---
+
 <Note>
 **Compatibility note**: Legacy `/api/open-api/v1/midjourney/...` still works and matches `/api/v1/midjourney/...`.
 </Note>
 
-Create an async **Midjourney** Imagine task. The response includes a `task_id`. Poll [Query image task](/en/api-reference/images/query) (`GET /api/v1/images/{taskId}`) until `status=completed`, then read `result.image_urls` and `result.buttons`.
+Create an async **Midjourney** Imagine task (text-to-image, image prompt, Niji anime, or character/style reference). The response includes a `task_id`. Poll [Query image task](/en/api-reference/images/query) (`GET /api/v1/images/{taskId}`) until `status=completed`, then read `result.image_urls` and `result.buttons`.
 
-Follow-up actions: [Upscale / variation / expand](/en/api-reference/images/midjourney/actions). Image-to-video: [Create Midjourney image-to-video](/en/api-reference/images/midjourney/video).
+- Follow-up actions (upscale, variation, zoom, pan, inpaint, blend, describe, edits, remix): [Midjourney follow-up actions](/en/api-reference/images/midjourney/actions)
+- Image-to-video (480p / 720p): [Create Midjourney image-to-video](/en/api-reference/images/midjourney/video)
 
 <Note>
-Use `POST /api/v1/midjourney/generations` (same as `/generations/imagine`). Do not send `model` in the body.
-
-Do not post Midjourney to `POST /api/v1/images`.
+Use `POST /api/v1/midjourney/generations` (same as `/api/v1/midjourney/generations/imagine`). Do not send `model` in the body, and do not post Midjourney requests to `POST /api/v1/images`.
 </Note>
 
 ## Overview
@@ -22,12 +23,13 @@ Do not post Midjourney to `POST /api/v1/images`.
 | Model | `midjourney` |
 | Endpoint | `POST /api/v1/midjourney/generations` |
 | Billing | See billing reference below |
+| Modes | Text-to-image; pass `images` for image prompts; supports `cref` / `sref` / `dref` |
 | Speed | `relax` (default) / `fast` / `turbo` |
 | Version | `8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`; `niji=true` + `7` / `6` → `niji7` / `niji6` |
 
 ## Billing reference
 
-Prices come from the console. `fast` uses the same price as the regular speed. Image actions with `speed=turbo` use `midjourney-turbo`, which is higher than the regular price. Failed tasks are refunded.
+Prices come from the console. `fast` uses the same price as the regular speed. Image actions with `speed=turbo` use `midjourney-turbo`, which is higher than the regular price. Failed tasks are automatically refunded.
 
 | Billing model | Covers |
 |---------------|--------|
@@ -36,30 +38,90 @@ Prices come from the console. `fast` uses the same price as the regular speed. I
 | `midjourney-video` | Image-to-video 480p, × `batch_size` |
 | `midjourney-video-720p` | Image-to-video 720p, × `batch_size` |
 
-A more specific version or speed price in the console wins over this table.
+A more specific version or speed price in the console takes precedence over this table.
 
 ## Request fields
 
 | Field | Type | Required | Description |
 |------|------|------|------|
-| `prompt` | string | yes | Prompt; native MJ flags such as `--ar 16:9` are allowed |
-| `images` | string[] | no | Reference images (`image_urls` alias) |
-| `size` | string | no | Aspect ratio (`ratio` alias) |
-| `speed` | string | no | `relax` / `fast` / `turbo` |
-| `version` | string | no | Body overrides the same flag in `prompt` |
+| `prompt` | string | yes | Prompt; native MJ flags such as `--ar 16:9 --v 6.1` are allowed |
+| `images` | string[] | no | Reference image URLs (`image_urls` alias) |
+| `size` | string | no | Aspect ratio such as `16:9`, `1:1`, `9:16` (`ratio` alias, equivalent to `--ar`) |
+| `speed` | string | no | `relax` (default) / `fast` / `turbo` |
+| `version` | string | no | Major version (`8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`); body overrides `--v` in `prompt` |
+| `niji` | bool | no | Enable Niji anime mode (recommended with `version: "7"` or `"6"`) |
+| `style` | string | no | Style mode, e.g. `raw` |
+| `quality` | string | no | Quality (`--q`): `0.25` / `0.5` / `1` / `2` |
+| `seed` | int | no | Random seed for reproducibility |
+| `negative_prompt` | string | no | Negative prompt (`--no`) |
+| `stylize` | int | no | `0`–`1000` (`--s`) |
+| `chaos` | int | no | `0`–`100` (`--c`) |
+| `weird` | int | no | `0`–`3000` (`--w`) |
+| `iw` | number | no | Image prompt weight `0`–`3` (`--iw`) |
+| `raw` / `draft` / `hd` / `tile` | bool | no | Native MJ boolean flags |
+| `cref` / `sref` / `dref` | string | no | Character / style / depth reference image URL |
+| `extra` | string | no | Appended verbatim to the end of `prompt` |
+| `nsfw_check` | bool | no | Default `false` |
 
-See the Chinese page for the full structured-parameter list.
+<Tip>
+**Precedence**: Structured fields in the JSON body override the same `--flag` inside `prompt`.
+</Tip>
 
-## Example
+## Examples
+
+### 1. Text-to-image
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "prompt": "a cute cat, watercolor style",
+    "prompt": "a cute cat in watercolor style, warm sunlight",
     "size": "16:9",
     "version": "6.1",
+    "speed": "fast",
+    "stylize": 250
+  }'
+```
+
+### 2. Image prompt
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "turn this product into a luxury studio photo",
+    "images": ["https://example.com/product.png"],
+    "size": "1:1",
+    "iw": 1.2,
     "speed": "fast"
   }'
 ```
+
+### 3. Niji anime style
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
+    "size": "9:16",
+    "niji": true,
+    "version": "6",
+    "speed": "fast"
+  }'
+```
+
+## Querying results
+
+Poll `GET /api/v1/images/{taskId}` every 3–5 seconds until `status=completed`. Image URLs are valid for about **3 days**; download and store them promptly.
+
+| Field | Description |
+|------|------|
+| `result.image_url` | First image URL |
+| `result.image_urls` | Individual image list (4 images for Imagine, corresponding to U1–U4) |
+| `result.grid_image_url` | 2×2 grid preview image |
+| `result.buttons` | Available follow-up actions with `customId` / `label` (e.g. `U1`, `V1`) |
+| `result.action` | Action type, e.g. `IMAGINE` / `UPSCALE` |

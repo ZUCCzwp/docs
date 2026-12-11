@@ -1,0 +1,51 @@
+---
+title: 'Create a Kling V2.6 Motion Control video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
+</Note>
+
+Set `model` to `kling-v2-6-motion-control` and call `POST /api/v1/videos`. Transfers motion from a reference video onto a target character image.
+
+## Billing
+
+Billing is based on the reference video duration rounded up to whole seconds. The video duration is probed on submission; if the URL is unreachable or out of range, the request fails without charging. Failed generations are refunded in full.
+
+| Tier (`mode`) | Billing model |
+|---------------|---------------|
+| `std` (default, 720p) | `kling-v2-6-motion-control-std` |
+| `pro` (1080p) | `kling-v2-6-motion-control-pro` |
+
+## Parameters
+
+- **model**: Set to `kling-v2-6-motion-control`.
+- **image_urls** / **images** / **first_frame_image**: Required. Target character reference image URL (first item if an array is passed).
+- **video_url** / **videos**: Required. Motion reference video URL (first item if an array is passed).
+- **character_orientation**: Required. Character orientation mode:
+  - `image`: Matches the character orientation in the reference image. Reference video must be **3–10 seconds**.
+  - `video`: Follows the character orientation in the reference video. Reference video must be **3–30 seconds**.
+- **mode**: Quality tier: `std` (default, 720p) or `pro` (1080p).
+- **prompt**: Optional. Additional scene, lighting, or style description.
+- **keep_original_sound**: Keep original audio from the reference video: `yes` (default) or `no`.
+- **watermark**: Boolean. Add watermark. Default `false`.
+
+Asset URLs must be publicly reachable `http(s)` addresses.
+
+## Example
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v2-6-motion-control",
+    "image_urls": ["https://example.com/character.png"],
+    "video_url": "https://example.com/dance-motion.mp4",
+    "character_orientation": "video",
+    "mode": "pro",
+    "keep_original_sound": "yes",
+    "prompt": "Neon-lit city street stage at night"
+  }'
+```

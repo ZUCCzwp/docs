@@ -1,0 +1,94 @@
+---
+title: '创建 Kling V3 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `kling-v3`，调用 `POST /api/v1/videos`。支持文生视频、图生视频（首尾帧）、多镜头分镜（`multi_shot`）、主体一致性控制（`element_list`）以及原生音频生成。时长支持 3–15 秒，画质支持 `std`、`pro`、`4k` 三档。
+
+## 计费
+
+按输出秒数计费，不同画质档位与是否开启音频分别计价。生成失败全额退款。
+
+| 档位（`mode`） | 无声（`audio: false`） | 有声（`audio: true`） |
+|----------------|------------------------|-----------------------|
+| `std`（默认，720p） | `kling-v3-std` | `kling-v3-std-audio` |
+| `pro`（1080p） | `kling-v3-pro` | `kling-v3-pro-audio` |
+| `4k`（4K） | `kling-v3-4k` | `kling-v3-4k-audio` |
+
+## 参数
+
+- **model**：固定为 `kling-v3`。
+- **prompt**：描述要生成的画面内容。单镜头模式必填；开启 `multi_shot` 且 `shot_type` 为 `customize` 时，由 `multi_prompt` 提供分镜描述。
+- **negative_prompt**：可选，不希望出现的元素描述。
+- **mode**：画质档位，支持 `std`（默认）、`pro`、`4k`。也兼容通过 `resolution` 传入 `720p`、`1080p`、`4k`。
+- **duration**：视频时长，3–15 秒，默认 `5`。
+- **aspect_ratio**：画面比例，支持 `16:9`（默认）、`9:16`、`1:1`（`ratio` 为别名）。
+- **image_urls** / **images**：可选，最多 2 张图片（第 1 张为首帧，第 2 张为尾帧）；也支持使用 `first_frame_image` 与 `last_frame_image`。
+- **audio**：布尔值，是否生成同步音频，默认 `false`（`generate_audio` 为别名）。
+- **multi_shot**：布尔值，是否开启多镜头分镜，默认 `false`。
+- **shot_type**：分镜类型，开启 `multi_shot` 时生效，支持 `customize`（自定义分镜）或 `intelligence`（智能分镜）。
+- **multi_prompt**：自定义分镜数组，最多 6 个镜头。每项包含 `index`（从 1 开始连续递增）、`prompt`（镜头描述）和 `duration`（镜头秒数）；所有分镜 `duration` 之和须等于总 `duration`。
+- **element_list**：主体一致性列表，最多 3 个主体。每项包含 `name`、`description` 和 `element_input_urls`（2–4 张主体参考图）。使用 `element_list` 时须同时传入至少 1 张 `image_urls`。
+- **watermark**：布尔值，是否添加水印，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+### 文生视频（含音频）
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "清晨阳光洒进复古咖啡馆，手冲咖啡冒出细腻热气，镜头缓慢横移",
+    "mode": "pro",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "audio": true
+  }'
+```
+
+### 首尾帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "镜头平滑推进，人物转身微笑",
+    "mode": "std",
+    "duration": 5,
+    "image_urls": [
+      "https://example.com/start.png",
+      "https://example.com/end.png"
+    ]
+  }'
+```
+
+### 自定义多镜头分镜
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "mode": "pro",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "multi_shot": true,
+    "shot_type": "customize",
+    "multi_prompt": [
+      { "index": 1, "prompt": "远景：雪山脚下的木屋升起炊烟", "duration": 5 },
+      { "index": 2, "prompt": "特写：壁炉中木柴噼啪燃烧，火星升腾", "duration": 5 }
+    ]
+  }'
+```

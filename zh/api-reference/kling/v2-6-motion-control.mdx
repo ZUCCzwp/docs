@@ -1,0 +1,51 @@
+---
+title: '创建 Kling V2.6 动作控制视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `kling-v2-6-motion-control`，调用 `POST /api/v1/videos`。根据输入的人物参考图与动作参考视频，将参考视频中的动作精准迁移到目标人物上。
+
+## 计费
+
+按参考视频时长向上取整后的秒数计费。提交时会读取参考视频时长，地址不可访问或时长超出范围时直接失败且不扣费；生成失败全额退款。
+
+| 档位（`mode`） | 计费模型名 |
+|----------------|------------|
+| `std`（默认，720p） | `kling-v2-6-motion-control-std` |
+| `pro`（1080p） | `kling-v2-6-motion-control-pro` |
+
+## 参数
+
+- **model**：固定为 `kling-v2-6-motion-control`。
+- **image_urls** / **images** / **first_frame_image**：必填，目标人物参考图 URL（传数组时取第 1 张）。
+- **video_url** / **videos**：必填，动作参考视频 URL（传数组时取第 1 条）。
+- **character_orientation**：必填，人物朝向模式：
+  - `image`：人物朝向与参考图一致，参考视频时长须为 **3–10 秒**。
+  - `video`：人物朝向跟随参考视频，参考视频时长须为 **3–30 秒**。
+- **mode**：画质档位，支持 `std`（默认，720p）或 `pro`（1080p）。
+- **prompt**：可选，补充画面风格、光影或背景描述。
+- **keep_original_sound**：是否保留参考视频原声，`yes`（默认）或 `no`。
+- **watermark**：布尔值，是否添加水印，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v2-6-motion-control",
+    "image_urls": ["https://example.com/character.png"],
+    "video_url": "https://example.com/dance-motion.mp4",
+    "character_orientation": "video",
+    "mode": "pro",
+    "keep_original_sound": "yes",
+    "prompt": "霓虹灯光下的城市街头舞台"
+  }'
+```

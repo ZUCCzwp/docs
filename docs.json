@@ -204,7 +204,9 @@
               {
                 "group": "Kling",
                 "pages": [
-                  "en/api-reference/kling/v4"
+                  "en/api-reference/kling/v4",
+                  "en/api-reference/kling/v3",
+                  "en/api-reference/kling/v2-6-motion-control"
                 ]
               },
               {
@@ -546,7 +548,9 @@
               {
                 "group": "Kling",
                 "pages": [
-                  "zh/api-reference/kling/v4"
+                  "zh/api-reference/kling/v4",
+                  "zh/api-reference/kling/v3",
+                  "zh/api-reference/kling/v2-6-motion-control"
                 ]
               },
               {

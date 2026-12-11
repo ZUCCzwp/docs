@@ -1,0 +1,94 @@
+---
+title: 'Create a Kling V3 video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
+</Note>
+
+Set `model` to `kling-v3` and call `POST /api/v1/videos`. Supports text-to-video, image-to-video (first and last frames), multi-shot storyboarding (`multi_shot`), subject consistency (`element_list`), and synchronized audio generation. Output duration is 3–15 seconds across `std`, `pro`, and `4k` quality tiers.
+
+## Billing
+
+Billing is per output second, priced by quality tier and audio option. Failed generations are refunded in full.
+
+| Tier (`mode`) | Without audio (`audio: false`) | With audio (`audio: true`) |
+|---------------|--------------------------------|----------------------------|
+| `std` (default, 720p) | `kling-v3-std` | `kling-v3-std-audio` |
+| `pro` (1080p) | `kling-v3-pro` | `kling-v3-pro-audio` |
+| `4k` (4K) | `kling-v3-4k` | `kling-v3-4k-audio` |
+
+## Parameters
+
+- **model**: Set to `kling-v3`.
+- **prompt**: Description of the video to generate. Required for single-shot generation. When `multi_shot` is `true` and `shot_type` is `customize`, provide shot descriptions in `multi_prompt`.
+- **negative_prompt**: Optional. Elements to avoid.
+- **mode**: Quality tier: `std` (default), `pro`, or `4k`. You can also pass `720p`, `1080p`, or `4k` via `resolution`.
+- **duration**: Output length in seconds, 3–15. Default `5`.
+- **aspect_ratio**: `16:9` (default), `9:16`, or `1:1` (`ratio` is an alias).
+- **image_urls** / **images**: Optional, up to 2 images (image 1 is the first frame, image 2 is the last frame). `first_frame_image` and `last_frame_image` are also supported.
+- **audio**: Boolean. Generate synchronized audio. Default `false` (`generate_audio` is an alias).
+- **multi_shot**: Boolean. Enable multi-shot generation. Default `false`.
+- **shot_type**: Shot planning mode when `multi_shot` is `true`: `customize` or `intelligence`.
+- **multi_prompt**: Array of up to 6 custom shots. Each item includes `index` (contiguous starting at 1), `prompt`, and `duration`. The sum of shot durations must equal total `duration`.
+- **element_list**: Subject consistency list, up to 3 elements. Each item includes `name`, `description`, and `element_input_urls` (2–4 reference images). At least 1 image in `image_urls` is required when using `element_list`.
+- **watermark**: Boolean. Add watermark. Default `false`.
+
+Asset URLs must be publicly reachable `http(s)` addresses.
+
+## Examples
+
+### Text to video (with audio)
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "Morning sunlight fills a vintage cafe as steam rises from pour-over coffee, slow tracking shot",
+    "mode": "pro",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "audio": true
+  }'
+```
+
+### Image to video (first & last frame)
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "Smooth push-in as the subject turns and smiles",
+    "mode": "std",
+    "duration": 5,
+    "image_urls": [
+      "https://example.com/start.png",
+      "https://example.com/end.png"
+    ]
+  }'
+```
+
+### Custom multi-shot storyboard
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "mode": "pro",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "multi_shot": true,
+    "shot_type": "customize",
+    "multi_prompt": [
+      { "index": 1, "prompt": "Wide shot: smoke rising from a wooden cabin beneath snowy peaks", "duration": 5 },
+      { "index": 2, "prompt": "Close-up: firewood crackling in a warm hearth with rising embers", "duration": 5 }
+    ]
+  }'
+```

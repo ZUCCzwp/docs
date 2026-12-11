@@ -1,0 +1,63 @@
+---
+title: 'Model availability status'
+---
+
+Return **live availability metrics** and **30-day daily success-rate history** for all active ViraltokAI OpenAPI models.
+
+<Note>
+Use `GET /api/v1/models` for pricing and parameter schemas. This endpoint returns availability metrics only, keyed by `model_name`.
+</Note>
+
+### Endpoint
+
+```http
+GET https://api.viraltok.ai/api/v1/status
+```
+
+### Authentication
+
+No API key is required. You may call this endpoint without an `Authorization` header.
+
+### Response fields
+
+`data.models` is a map keyed by billing `model_name`. Each entry contains:
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `status` | string | Current status: `operational`, `degraded`, or `outage` |
+| `success_rate` | number | Recent sliding-window success rate (0–100) |
+| `avg_duration` | number | Recent average task duration in seconds (`0` when no samples) |
+| `sample_count` | integer | Number of samples in the recent window |
+| `history` | array | 30-day daily history (returned when data is available); each item has `date` (`YYYY-MM-DD`), `success_rate`, and `sample_count` |
+
+### Example
+
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/status'
+```
+
+Response example:
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "models": {
+      "seed-audio-1.5": {
+        "status": "operational",
+        "success_rate": 100,
+        "avg_duration": 6.2,
+        "sample_count": 12,
+        "history": [
+          {
+            "date": "2026-12-11",
+            "success_rate": 100,
+            "sample_count": 12
+          }
+        ]
+      }
+    }
+  }
+}
+```

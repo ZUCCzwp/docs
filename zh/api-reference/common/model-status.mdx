@@ -1,0 +1,63 @@
+---
+title: '查询模型可用性状态'
+---
+
+返回 ViraltokAI OpenAPI 所有启用模型的**实时可用性状态**与**近 30 天每日成功率历史**。
+
+<Note>
+模型定价与参数约束请调用 `GET /api/v1/models`；本接口仅返回可用性指标，二者按 `model_name` 对应。
+</Note>
+
+### 接口地址
+
+```http
+GET https://api.viraltok.ai/api/v1/status
+```
+
+### 鉴权
+
+无需 API Key，可不携带 `Authorization` 请求头。
+
+### 响应字段
+
+`data.models` 是一个以 `model_name`（计费模型名）为键的对象，每个值包含以下字段：
+
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| `status` | string | 当前状态：`operational`（正常）、`degraded`（波动）、`outage`（异常） |
+| `success_rate` | number | 近期滑动窗口成功率（0–100） |
+| `avg_duration` | number | 近期平均任务耗时（秒，无样本时为 `0`） |
+| `sample_count` | integer | 近期统计样本数 |
+| `history` | array | 近 30 天每日统计（有历史数据时返回），每项包含 `date`（`YYYY-MM-DD`）、`success_rate`、`sample_count` |
+
+### 示例
+
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/status'
+```
+
+响应示例：
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "models": {
+      "seed-audio-1.5": {
+        "status": "operational",
+        "success_rate": 100,
+        "avg_duration": 6.2,
+        "sample_count": 12,
+        "history": [
+          {
+            "date": "2026-12-11",
+            "success_rate": 100,
+            "sample_count": 12
+          }
+        ]
+      }
+    }
+  }
+}
+```

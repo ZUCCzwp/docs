@@ -19,10 +19,10 @@ The sync endpoints [GPT Image 2 text-to-image](/en/api-reference/images/generati
 |------|-------------|
 | API | `POST /api/v1/images` |
 | Model | `nano-banana-3` |
-| Modes | Text-to-image, reference images, layer output, transparent images |
-| Resolution | `1k` / `2k` / `4k` / `8k`. Omitted resolution uses `1k` |
+| Modes | Text-to-image, reference images, layer output, transparent images, batch upscale, editable layered SVG |
+| Resolution | `1k` / `2k` / `4k` / `8k`. Omitted resolution uses `1k`. Upscale supports `2k` / `4k` / `8k` (default `2k`). SVG supports `1k` / `2k` (default `1k`) |
 | Aspect ratio | `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`, `8:1`, `4:1`, `1:4`, `1:8` |
-| Billing | `1k`–`4k` bill as `nano-banana-3`. `8k` bills as `nano-banana-3-8k`. A normal image costs unit price × `n`. Layer billing is below |
+| Billing | `1k`–`4k` bill as `nano-banana-3`. `8k` bills as `nano-banana-3-8k`. Normal images cost unit price × `n`; batch upscale bills by input image count; editable layered SVG bills as 2 images at the selected tier; layer billing is below |
 
 You can send up to 14 reference images. Unit prices come from the console. The `model` on the task is the billing model for that request.
 
@@ -31,15 +31,16 @@ You can send up to 14 reference images. Unit prices come from the console. The `
 | Field | Type | Required | Description |
 |------|------|----------|-------------|
 | `model` | string | Yes | `nano-banana-3` |
-| `prompt` | string | Yes | Image prompt. For layers, say what each layer keeps and removes |
-| `ratio` | string | No | Aspect ratio. Default `auto` |
-| `resolution` | string | No | `1k` / `2k` / `4k` / `8k` |
-| `images` | string[] | No | Reference image URLs. Send one image when splitting an existing poster |
+| `prompt` | string | No | Image prompt. Required for normal generation and text-to-SVG. Optional for batch upscale and reference-to-SVG |
+| `generation_type` | string | No | Task mode. Omit for normal generation; `upscale` for batch upscaling; `svg_layering` for editable layered SVG |
+| `ratio` | string | No | Aspect ratio. Default `auto`. Omit for batch upscale (original aspect ratio is preserved) |
+| `resolution` | string | No | `1k` / `2k` / `4k` / `8k`. Upscale supports `2k` / `4k` / `8k` (default `2k`). SVG supports `1k` / `2k` (default `1k`) |
+| `images` | string[] | No | Reference image URLs (up to 14). Required for batch upscale (1–14 images). Send one image when splitting an existing poster |
 | `n` | int | No | Use `1` for a normal image. Layer output requires `1` |
 | `layer` | boolean | No | `true` returns separate layers |
 | `layer_max_count` | int | No | Used only when `layer` is `true`. Cap of `1`–`6`, default `4` |
-| `background` | string | No | `auto` / `opaque` / `transparent` |
-| `output_format` | string | No | `png` / `webp` / `jpeg`. `transparent` uses `png` when omitted |
+| `background` | string | No | `auto` / `opaque` / `transparent`. Omit for upscale. SVG accepts `auto` or `opaque` only |
+| `output_format` | string | No | `png` / `webp` / `jpeg` / `svg`. `transparent` uses `png` when omitted. Setting `svg` is equivalent to `generation_type: "svg_layering"` |
 
 ## Layers
 
@@ -165,9 +166,63 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   }'
 ```
 
+### Batch upscale
+
+Set `generation_type` to `upscale` and pass 1–14 source images in `images`. Omit `prompt` and `ratio`. `resolution` supports `2k`, `4k`, and `8k` (default `2k`). Original aspect ratios are preserved, and results are returned in input order. For `8k`, each input image must exceed `2,097,152` total pixels.
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "generation_type": "upscale",
+    "images": [
+      "https://example.com/photo-1.jpg",
+      "https://example.com/photo-2.jpg"
+    ],
+    "resolution": "4k",
+    "output_format": "png"
+  }'
+```
+
+### Editable layered SVG (text-to-SVG)
+
+Set `generation_type` to `svg_layering` (or `output_format` to `svg`). `resolution` supports `1k` and `2k` (default `1k`). `prompt` is required when no reference images are provided. Each SVG task bills as 2 images at the selected tier.
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "generation_type": "svg_layering",
+    "prompt": "Spring concert poster with editable title, date, and illustration layers",
+    "ratio": "3:4",
+    "resolution": "2k"
+  }'
+```
+
+### Editable layered SVG (reference-to-SVG)
+
+When `images` is provided, you can omit `prompt` to convert reference images into an editable layered SVG and a PNG preview.
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "generation_type": "svg_layering",
+    "images": [
+      "https://example.com/poster-reference.png"
+    ]
+  }'
+```
+
 ## Query the result
 
-A completed layer task looks like this:
+A completed layer or batch upscale task looks like this:
 
 ```json
 {
@@ -189,4 +244,29 @@ A completed layer task looks like this:
 }
 ```
 
-`image_url` is the first image. `image_urls` lists every layer in the returned order. Check canvas size, transparency, and placement before stacking them. Image URLs are kept for **3 days**.
+`image_url` is the first image. `image_urls` lists every output in the returned order. Check canvas size, transparency, and placement before stacking layers.
+
+A completed editable layered SVG task returns `svg_url` (editable SVG) and `preview_url` (composited PNG preview), with `image_urls` ordered as `[svg_url, preview_url]`:
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "model": "nano-banana-3",
+    "result": {
+      "image_url": "https://cdn.viraltok.ai/image/openapi/poster.svg",
+      "image_urls": [
+        "https://cdn.viraltok.ai/image/openapi/poster.svg",
+        "https://cdn.viraltok.ai/image/openapi/poster.png"
+      ],
+      "svg_url": "https://cdn.viraltok.ai/image/openapi/poster.svg",
+      "preview_url": "https://cdn.viraltok.ai/image/openapi/poster.png"
+    }
+  }
+}
+```
+
+Image and SVG URLs are kept for **3 days**.

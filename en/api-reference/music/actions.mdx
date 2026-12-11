@@ -1,66 +1,67 @@
 ---
 title: 'Suno music actions'
-openapi: 'POST /api/v1/audios/{action}'
+openapi: 'POST /api/v1/audios'
 ---
 
 Run a Suno music operation on an existing song or source audio, such as extend, style cover, stem extraction, mastering, adding vocals or instrumentals, replacing a section, mashup, aligned lyrics, or music video. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) for the result.
 
-Endpoint: `POST /api/v1/audios/{action}`. Replace `action` with a name from the table below. `generation` also works here and is equivalent to [Music generation](/en/api-reference/music/create).
+Endpoint: `POST /api/v1/audios`. Specify the operation via `model` (`suno-{action}` from the table below). `suno` and `suno-generation` are equivalent to [Music generation](/en/api-reference/music/create).
 
 ## Reference an existing song
 
 For operations that act on a song, pass the **`task_id` of the original music task** in the request body. The original task must be a Suno music task created by your account through this API.
 
 - Single-song operations: pass `task_id`.
-- Mashup (`mashup`): pass `task_ids` with exactly two original task IDs.
+- Mashup (`suno-mashup`): pass `task_ids` with exactly two original task IDs.
 
 ## Operations
 
-| Operation (`action`) | Description | Required fields |
-|----------------------|-------------|-----------------|
-| `generation` | Generate music (same as `POST /api/v1/audios`) | None |
-| `lyrics` | Generate lyrics | `prompt` |
-| `inspo` | Inspiration generation | `audio_urls` |
-| `sounds` | Sound effect generation | `prompt` |
-| `upsample_tags` | Tag enhancement | `tags` |
-| `upload` | Upload audio | `audioFilePath` |
-| `upload_cover` | Upload audio and cover | `audio_url` |
-| `upload_extend` | Upload audio and extend | `audio_url` |
-| `create_model` | Create custom model | `audio_urls` |
-| `extend` | Extend | `task_id` |
-| `cover_song` | Style cover | `task_id` |
-| `remaster` | Mastering | `task_id` |
-| `stems` | Stem extraction | `task_id` |
-| `stems_all` | Full stem extraction | `task_id` |
-| `add_vocals` | Add vocals | `task_id` |
-| `add_instrumental` | Add instrumental | `task_id` |
-| `add_stem` | Add stem | `task_id` |
-| `vox` | Vox extraction (deprecated) | `task_id` |
-| `create_voice` | Create voice | `audio_url` |
-| `persona` | Create Persona | `task_id`, `name` |
-| `replace_music` | Replace section | `task_id` |
-| `remove_section` | Remove section | `task_id` |
-| `crop` | Crop audio | `task_id` |
-| `fade_in` | Fade in | `task_id` |
-| `fade_out` | Fade out | `task_id` |
-| `adjust_speed` | Adjust speed | `task_id` |
-| `concat` | Concatenate full song | `task_id` |
-| `mashup` | Generate mashup | `task_ids` (2 items) |
-| `sample` | Sample to song | `task_id` |
-| `midi` | Generate MIDI | `task_id` |
-| `aligned_lyrics` | Aligned lyrics timeline | `task_id` |
-| `bpm` | BPM analysis | `task_id` |
-| `generate_mp4` | Generate music video (MV) | `task_id` |
-| `download` | Download audio file | `task_id` |
+| `model` | Description | Required fields |
+|---------|-------------|-----------------|
+| `suno` / `suno-generation` | Generate music (same as [Music generation](/en/api-reference/music/create)) | None |
+| `suno-lyrics` | Generate lyrics | `prompt` |
+| `suno-inspo` | Inspiration generation | `audio_urls` |
+| `suno-sounds` | Sound effect generation | `prompt` |
+| `suno-upsample-tags` | Tag enhancement | `tags` |
+| `suno-upload` | Upload audio | `audioFilePath` |
+| `suno-upload-cover` | Upload audio and cover | `audio_url` |
+| `suno-upload-extend` | Upload audio and extend | `audio_url` |
+| `suno-create-model` | Create custom model | `audio_urls` |
+| `suno-extend` | Extend | `task_id` |
+| `suno-cover-song` | Style cover | `task_id` |
+| `suno-remaster` | Mastering | `task_id` |
+| `suno-stems` | Stem extraction | `task_id` |
+| `suno-stems-all` | Full stem extraction | `task_id` |
+| `suno-add-vocals` | Add vocals | `task_id` |
+| `suno-add-instrumental` | Add instrumental | `task_id` |
+| `suno-add-stem` | Add stem | `task_id` |
+| `suno-vox` | Vox extraction (deprecated) | `task_id` |
+| `suno-create-voice` | Create voice | `audio_url` |
+| `suno-persona` | Create Persona | `task_id`, `name` |
+| `suno-replace-music` | Replace section | `task_id` |
+| `suno-remove-section` | Remove section | `task_id` |
+| `suno-crop` | Crop audio | `task_id` |
+| `suno-fade-in` | Fade in | `task_id` |
+| `suno-fade-out` | Fade out | `task_id` |
+| `suno-adjust-speed` | Adjust speed | `task_id` |
+| `suno-concat` | Concatenate full song | `task_id` |
+| `suno-mashup` | Generate mashup | `task_ids` (2 items) |
+| `suno-sample` | Sample to song | `task_id` |
+| `suno-midi` | Generate MIDI | `task_id` |
+| `suno-aligned-lyrics` | Aligned lyrics timeline | `task_id` |
+| `suno-bpm` | BPM analysis | `task_id` |
+| `suno-generate-mp4` | Generate music video (MV) | `task_id` |
+| `suno-download` | Download audio file | `task_id` |
 
 <Note>
-If `action` is not in the table above, the API returns an error for an unsupported operation. Billing depends on the operation type. See [Music generation · Billing reference](/en/api-reference/music/create#billing-reference).
+The suffix after `suno-` accepts kebab-case (`suno-cover-song`), snake_case (`suno-cover_song`), and camelCase (`suno-coverSong`). Billing depends on the operation type. See [Music generation · Billing reference](/en/api-reference/music/create#billing-reference).
 </Note>
 
 ## Request parameters
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
+| `model` | string | Yes | Operation model name from the table above (e.g. `suno-extend`, `suno-stems`) |
 | `task_id` | string | Depends on the operation | Original music task ID |
 | `task_ids` | string[] | Required for mashup | Two original music task IDs |
 | `audio_url` | string | Depends on the operation | Audio URL |
@@ -69,7 +70,6 @@ If `action` is not in the table above, the API returns an error for an unsupport
 | `prompt` | string | Depends on the operation | Lyrics or description |
 | `tags` | string | Required for tag enhancement | Style tags |
 | `name` | string | Required for Persona | Persona name |
-| `model` | string | No | Defaults to `suno` |
 | `max_mode` | bool | No | When `true`, billed at the Max tier (for generation-type operations) |
 | `custom_model_id` | string | No | Use a custom model you created |
 
@@ -82,10 +82,11 @@ Other fields in the request body are passed through to the music generation serv
 ### 1. Extend a song
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios/extend' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "suno-extend",
     "task_id": "task_xxx"
   }'
 ```
@@ -93,10 +94,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios/extend' \
 ### 2. Mashup two songs
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios/mashup' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "suno-mashup",
     "task_ids": ["task_aaa", "task_bbb"]
   }'
 ```
@@ -104,10 +106,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios/mashup' \
 ### 3. Extract stems
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios/stems' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "suno-stems",
     "task_id": "task_xxx"
   }'
 ```
@@ -115,10 +118,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios/stems' \
 ### 4. Generate lyrics
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios/lyrics' \
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "suno-lyrics",
     "prompt": "a song about a morning walk by the sea"
   }'
 ```

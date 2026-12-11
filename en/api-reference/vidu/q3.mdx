@@ -1,0 +1,97 @@
+---
+title: 'Create a Vidu Q3 video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
+</Note>
+
+Set `model` to `vidu-q3-pro` or `vidu-q3-turbo` and call `POST /api/v1/videos`. Supports text-to-video, image-to-video, and first-and-last-frame video. Duration is 1–16 seconds at `540p`, `720p`, or `1080p`. Audio is on by default.
+
+## Billing
+
+Billing is per output second. The billing model is chosen from the tier and resolution. Audio does not change the billing model. Failed generations are refunded in full.
+
+| Model | 540p | 720p (default) | 1080p |
+|-------|------|----------------|--------|
+| `vidu-q3-pro` | `vidu-q3-pro-540p` | `vidu-q3-pro-720p` | `vidu-q3-pro-1080p` |
+| `vidu-q3-turbo` | `vidu-q3-turbo-540p` | `vidu-q3-turbo-720p` | `vidu-q3-turbo-1080p` |
+
+## Parameters
+
+- **model**: `vidu-q3-pro` or `vidu-q3-turbo`. `vidu-q3` is the same as `vidu-q3-pro`.
+- **prompt**: Scene description, up to 2000 characters. Required for text-to-video. Optional for image-to-video and first-and-last-frame.
+- **duration**: Length in seconds, from 1 to 16. Default `5`.
+- **resolution**: `540p`, `720p` (default), or `1080p`.
+- **aspect_ratio**: Text-to-video only. `16:9` (default), `9:16`, `4:3`, `3:4`, or `1:1` (`ratio` is an alias). Do not send this field when images are provided; the frame follows the image.
+- **image_urls** / **images**: Optional, up to 2 images. One image is the starting frame. Two images are the first and last frames. `first_frame_image` and `last_frame_image` are also accepted.
+- **audio**: Whether to generate dialogue and sound effects. Default `true`. Set `false` for a silent video (`generate_audio` is an alias).
+- **seed**: Optional integer from `-1` to `4294967295`. The same seed on the same request produces a similar result, but exact reproduction is not guaranteed. Omit it, or pass `-1`, for a random seed.
+- **nsfw_check**: Whether to check the prompt and input images before submit. Default `false`.
+
+Media URLs must be publicly reachable `http(s)` addresses.
+
+## Examples
+
+### Text to video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "A cat playing piano, camera slowly zooms in",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### Image to video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "The person slowly turns and smiles",
+    "image_urls": ["https://example.com/photo.jpg"],
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+### First and last frame
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-turbo",
+    "prompt": "The person gradually sits down from standing",
+    "image_urls": [
+      "https://example.com/first.jpg",
+      "https://example.com/last.jpg"
+    ],
+    "duration": 8
+  }'
+```
+
+### Silent video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "Sunset seascape timelapse",
+    "duration": 10,
+    "resolution": "1080p",
+    "audio": false
+  }'
+```

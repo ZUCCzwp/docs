@@ -1,0 +1,97 @@
+---
+title: '创建 Vidu Q3 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `vidu-q3-pro` 或 `vidu-q3-turbo`，调用 `POST /api/v1/videos`。支持文生视频、图生视频和首尾帧。时长 1–16 秒，分辨率支持 `540p`、`720p`、`1080p`。默认生成音频。
+
+## 计费
+
+按输出秒数计费。计费模型由档位和分辨率决定，是否开启音频不改变计费档位。生成失败全额退款。
+
+| 模型 | 540p | 720p（默认） | 1080p |
+|------|------|--------------|--------|
+| `vidu-q3-pro` | `vidu-q3-pro-540p` | `vidu-q3-pro-720p` | `vidu-q3-pro-1080p` |
+| `vidu-q3-turbo` | `vidu-q3-turbo-540p` | `vidu-q3-turbo-720p` | `vidu-q3-turbo-1080p` |
+
+## 参数
+
+- **model**：`vidu-q3-pro` 或 `vidu-q3-turbo`。`vidu-q3` 等同于 `vidu-q3-pro`。
+- **prompt**：画面描述，最多 2000 个字符。文生视频必填；图生视频和首尾帧可选。
+- **duration**：视频时长，1–16 秒，默认 `5`。
+- **resolution**：`540p`、`720p`（默认）或 `1080p`。
+- **aspect_ratio**：仅文生视频可用，支持 `16:9`（默认）、`9:16`、`4:3`、`3:4`、`1:1`（`ratio` 为别名）。传入图片时不要设置此项，画面比例跟随图片。
+- **image_urls** / **images**：可选，最多 2 张。1 张作为起始帧；2 张分别为首帧和尾帧。也可以使用 `first_frame_image` 与 `last_frame_image`。
+- **audio**：是否生成对白和音效，默认 `true`。需要无声视频时设为 `false`（`generate_audio` 为别名）。
+- **seed**：可选整数，范围 `-1` 到 `4294967295`。相同请求使用相同 seed 会得到相近结果，但不保证完全一致。不传或 `-1` 表示随机。
+- **nsfw_check**：是否在提交前做内容检查，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+### 文生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "一只猫在弹钢琴，镜头缓缓推近",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "人物缓缓转身并微笑",
+    "image_urls": ["https://example.com/photo.jpg"],
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+### 首尾帧
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-turbo",
+    "prompt": "人物从站立逐渐坐下",
+    "image_urls": [
+      "https://example.com/first.jpg",
+      "https://example.com/last.jpg"
+    ],
+    "duration": 8
+  }'
+```
+
+### 无声视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "日落海面延时摄影",
+    "duration": 10,
+    "resolution": "1080p",
+    "audio": false
+  }'
+```

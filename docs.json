@@ -245,6 +245,12 @@
                 ]
               },
               {
+                "group": "Vidu",
+                "pages": [
+                  "en/api-reference/vidu/q3"
+                ]
+              },
+              {
                 "group": "Midjourney",
                 "pages": [
                   "en/api-reference/images/midjourney/video"
@@ -586,6 +592,12 @@
                 "group": "MAGI",
                 "pages": [
                   "zh/api-reference/magi/create"
+                ]
+              },
+              {
+                "group": "Vidu",
+                "pages": [
+                  "zh/api-reference/vidu/q3"
                 ]
               },
               {

@@ -324,7 +324,12 @@
                   "en/api-reference/remove-subtitle/create",
                   "en/api-reference/video-translate/create"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "Audio APIs",
+            "groups": [
               {
                 "group": "SoundClone",
                 "pages": [
@@ -655,9 +660,14 @@
                   "zh/api-reference/remove-subtitle/create",
                   "zh/api-reference/video-translate/create"
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "tab": "音频接口",
+            "groups": [
               {
-                "group": "SoundClone",
+                "group": "声音克隆",
                 "pages": [
                   "zh/api-reference/sound-clone/clone-create",
                   "zh/api-reference/sound-clone/audio-create"

@@ -1,0 +1,108 @@
+---
+title: 'Seed Audio 1.5 speech & dubbing'
+---
+
+<Note>
+A successful submit returns `task_id`. Poll `GET /api/v1/audios/{task_id}` and read the finished audio from `data.result.audio_url`, along with `data.result.duration` and `data.result.billing_seconds`.
+</Note>
+
+Set `model` to `seed-audio-1.5` and call `POST /api/v1/audios`. Supports **text reading** (`text-reading`) and **multimodal dubbing** (`omni-dubbing`) in async mode, billed per actual output second (rounded up).
+
+## Billing
+
+Billed per actual output second rounded up (e.g. `13.06s` bills as `14s`). An estimated amount is precharged on submit and settled on completion. Failed tasks are refunded in full.
+
+| Tier | Billing model | Trigger |
+|------|---------------|---------|
+| Without reference video | `seed-audio-1.5` | `text-reading`, or `omni-dubbing` without `video_urls` |
+| With reference video | `seed-audio-1.5-video` | `omni-dubbing` with `video_urls` |
+
+## Scenarios & limits
+
+| `scenario` | `voice_id` | Max `prompt` length | Reference media limits |
+|------------|------------|---------------------|------------------------|
+| `text-reading` | Required | ≤ 300 characters | No images, audios, or videos |
+| `omni-dubbing` | Optional | ≤ 10,000 characters | `image_urls`≤1, `audio_urls`≤6, `video_urls`≤1; `image_urls` cannot be combined with `audio_urls` or `video_urls` |
+
+## Parameters
+
+- **model**: Required. Fixed to `seed-audio-1.5`.
+- **scenario**: Required. `text-reading` or `omni-dubbing`.
+- **prompt**: Required. Speech text or dubbing instructions.
+- **voice_id**: Required for `text-reading`, optional for `omni-dubbing`.
+- **image_urls** (alias `images`): `omni-dubbing` only. Up to 1 public HTTP(S) image URL; mutually exclusive with audio/video.
+- **audio_urls** (alias `audios`): `omni-dubbing` only. Up to 6 public HTTP(S) audio URLs; mutually exclusive with images.
+- **video_urls** (alias `videos`): `omni-dubbing` only. Up to 1 public HTTP(S) video URL; mutually exclusive with images and triggers `seed-audio-1.5-video` billing.
+- **callback_url**: Optional public HTTP(S) webhook URL for terminal states.
+
+## Examples
+
+### Text reading (`text-reading`)
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/audios \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "text-reading",
+    "voice_id": "7595874585833116170",
+    "prompt": "Welcome to Seed Audio 1.5 natural speech synthesis."
+  }'
+```
+
+### Multimodal video dubbing (`omni-dubbing`)
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/audios \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "omni-dubbing",
+    "prompt": "Generate a tense, cinematic narration matched to the pacing of the scene, with subtle ambient sound effects on transitions.",
+    "video_urls": ["https://example.com/scene.mp4"]
+  }'
+```
+
+## Query task result
+
+```bash
+curl -X GET https://api.viraltok.ai/api/v1/audios/task_xxx \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY"
+```
+
+Completed response example:
+
+```json
+{
+  "code": 20000,
+  "msg": "success",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "progress": 100,
+    "model": "seed-audio-1.5",
+    "result": {
+      "audio_url": "https://cdn.viraltok.ai/audio/task_xxx.mp3",
+      "duration": 13.06,
+      "billing_seconds": 14
+    }
+  }
+}
+```
+
+## Popular voices
+
+| Name | `voice_id` | Style |
+|------|------------|-------|
+| Lively Female | `7595874585833116170` | Ad / Voiceover |
+| Gentle Female | `7595874500562915867` | Ad / Voiceover |
+| Calm Narrator Pro | `7595864320450236969` | Narration |
+| Deep Male | `7595864918235025961` | Narration |
+| Sunny Female | `7595864529204941348` | Narration |
+| Sweet Girl | `7595864041617101353` | Storytelling |
+| Magnetic Male Host | `7595862660667675178` | Ad / Voiceover |
+| Audiobook Pro | `7592679474223649318` | Audiobook |
+| Vivid Narrator | `7592679314714268186` | Commentary |
+| Cartoon Sponge | `6954271730848240136` | Character |

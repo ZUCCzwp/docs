@@ -346,6 +346,12 @@
             "tab": "Audio APIs",
             "groups": [
               {
+                "group": "Seed Audio 1.5",
+                "pages": [
+                  "en/api-reference/audio/seed-audio-1.5"
+                ]
+              },
+              {
                 "group": "SoundClone",
                 "pages": [
                   "en/api-reference/sound-clone/clone-create",
@@ -696,6 +702,12 @@
           {
             "tab": "音频接口",
             "groups": [
+              {
+                "group": "Seed Audio 1.5",
+                "pages": [
+                  "zh/api-reference/audio/seed-audio-1.5"
+                ]
+              },
               {
                 "group": "声音克隆",
                 "pages": [

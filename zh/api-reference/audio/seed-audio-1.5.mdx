@@ -1,0 +1,108 @@
+---
+title: 'Seed Audio 1.5 语音生成与配音'
+---
+
+<Note>
+提交成功后会返回 `task_id`。请使用 `GET /api/v1/audios/{task_id}` 轮询任务状态，完成后从 `data.result.audio_url` 获取音频直链，从 `data.result.duration` 与 `data.result.billing_seconds` 读取实际时长与计费秒数。
+</Note>
+
+将 `model` 设为 `seed-audio-1.5`，调用 `POST /api/v1/audios`。支持 **文本朗读**（`text-reading`）与 **多模态配音**（`omni-dubbing`）两种场景，采用异步任务模式，按实际输出音频时长向上取整整秒结算。
+
+## 计费
+
+按实际输出音频秒数（向上取整，如 `13.06s` 按 `14s`）结算，提交时按文本长度预扣，完成后多退少补，任务失败全额退款。
+
+| 场景档位 | 计费模型 | 触发条件 |
+|----------|----------|----------|
+| 无参考视频 | `seed-audio-1.5` | `text-reading`，或 `omni-dubbing` 未传 `video_urls` |
+| 含参考视频 | `seed-audio-1.5-video` | `omni-dubbing` 且传入 `video_urls` |
+
+## 场景与约束
+
+| `scenario` | `voice_id` | `prompt` 字数上限 | 参考素材限制 |
+|------------|------------|-------------------|--------------|
+| `text-reading` | 必填 | ≤ 300 字符 | 不支持传入图片、音频、视频 |
+| `omni-dubbing` | 可选 | ≤ 10,000 字符 | `image_urls`≤1、`audio_urls`≤6、`video_urls`≤1；`image_urls` 与 `audio_urls`/`video_urls` 互斥 |
+
+## 请求参数
+
+- **model**：必填，固定填 `seed-audio-1.5`。
+- **scenario**：必填，`text-reading`（文本朗读）或 `omni-dubbing`（多模态配音）。
+- **prompt**：必填，朗读文本或配音指令。
+- **voice_id**：`text-reading` 必填，`omni-dubbing` 可选（常用音色见下文）。
+- **image_urls**（别名 `images`）：仅 `omni-dubbing`，最多 1 张公网 HTTP(S) 图片 URL；与音视频互斥。
+- **audio_urls**（别名 `audios`）：仅 `omni-dubbing`，最多 6 条公网 HTTP(S) 音频 URL；与图片互斥。
+- **video_urls**（别名 `videos`）：仅 `omni-dubbing`，最多 1 条公网 HTTP(S) 视频 URL；与图片互斥，触发 `seed-audio-1.5-video` 计费档。
+- **callback_url**：可选，任务终态回调地址。
+
+## 请求示例
+
+### 文本朗读（`text-reading`）
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/audios \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "text-reading",
+    "voice_id": "7595874585833116170",
+    "prompt": "大家好，欢迎体验 Seed Audio 1.5 高自然度语音合成服务。"
+  }'
+```
+
+### 多模态视频配音（`omni-dubbing`）
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/audios \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "omni-dubbing",
+    "prompt": "请根据画面节奏配一段充满张力的悬疑旁白，并在转场处加入低沉的环境音效。",
+    "video_urls": ["https://example.com/scene.mp4"]
+  }'
+```
+
+## 查询任务结果
+
+```bash
+curl -X GET https://api.viraltok.ai/api/v1/audios/task_xxx \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY"
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 20000,
+  "msg": "success",
+  "data": {
+    "task_id": "task_xxx",
+    "status": "completed",
+    "progress": 100,
+    "model": "seed-audio-1.5",
+    "result": {
+      "audio_url": "https://cdn.viraltok.ai/audio/task_xxx.mp3",
+      "duration": 13.06,
+      "billing_seconds": 14
+    }
+  }
+}
+```
+
+## 常用音色参考
+
+| 音色名称 | `voice_id` | 风格 |
+|----------|------------|------|
+| 灵动女声 | `7595874585833116170` | 广告口播 |
+| 温柔女声 | `7595874500562915867` | 广告口播 |
+| 沉稳解说Pro | `7595864320450236969` | 适合旁白 |
+| 厚实男声 | `7595864918235025961` | 适合旁白 |
+| 阳光美眉 | `7595864529204941348` | 适合旁白 |
+| 甜美软妹 | `7595864041617101353` | 情景演绎 |
+| 磁性男主播 | `7595862660667675178` | 广告口播 |
+| 精品有声书 | `7592679474223649318` | 有声读物 |
+| 生动解说 | `7592679314714268186` | 解说旁白 |
+| 动漫海绵 | `6954271730848240136` | 角色演绎 |

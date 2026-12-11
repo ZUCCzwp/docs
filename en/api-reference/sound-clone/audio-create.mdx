@@ -1,9 +1,9 @@
 ---
 title: 'SoundClone - Create Audio Task'
-openapi: 'en/api-reference/openapi.json POST /api/v1/soundCloning/audios'
+openapi: 'en/api-reference/openapi.json POST /api/v1/audios'
 ---
 <Note>
-**Compatibility note**: `POST /api/open-api/v1/soundCloning/audios` still works and matches `POST /api/v1/soundCloning/audios`.
+**Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-audio"`. Legacy paths `POST /api/v1/soundCloning/audios` and `POST /api/open-api/v1/soundCloning/audios` still work.
 </Note>
 
 
@@ -46,7 +46,7 @@ Character counting matches preview: Unicode runes, excluding `<#x#>` markers.
 
 ```bash
 curl --request POST \
-  --url 'https://api.viraltok.ai/api/v1/soundCloning/audios' \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
   --header 'Authorization: Bearer sk_xxx' \
   --header 'Content-Type: application/json' \
   --data '{

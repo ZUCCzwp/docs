@@ -1,9 +1,9 @@
 ---
 title: 'SoundClone - Create Preview Task'
-openapi: 'en/api-reference/openapi.json POST /api/v1/soundCloning/clones'
+openapi: 'en/api-reference/openapi.json POST /api/v1/audios'
 ---
 <Note>
-**Compatibility note**: `POST /api/open-api/v1/soundCloning/clones` still works and matches `POST /api/v1/soundCloning/clones`.
+**Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-clone"`. Legacy paths `POST /api/v1/soundCloning/clones` and `POST /api/open-api/v1/soundCloning/clones` still work.
 </Note>
 
 
@@ -43,7 +43,7 @@ Preview is billed **by character count** in units of **10,000 characters** (`pri
 
 ```bash
 curl --request POST \
-  --url 'https://api.viraltok.ai/api/v1/soundCloning/clones' \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
   --header 'Authorization: Bearer sk_xxx' \
   --header 'Content-Type: application/json' \
   --data '{

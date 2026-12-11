@@ -1,9 +1,9 @@
 ---
 title: 'SoundClone - 提交试听任务'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/soundCloning/clones'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/audios'
 ---
 <Note>
-**备注（兼容路径）**：`POST /api/open-api/v1/soundCloning/clones` 仍可用，行为与 `POST /api/v1/soundCloning/clones` 相同。
+**备注（兼容路径）**：推荐使用 `POST /api/v1/audios`（传入 `model: "sound-cloning-clone"`）。旧路径 `POST /api/v1/soundCloning/clones` 与 `POST /api/open-api/v1/soundCloning/clones` 仍可用。
 </Note>
 
 
@@ -43,7 +43,7 @@ openapi: 'zh/api-reference/openapi.json POST /api/v1/soundCloning/clones'
 
 ```bash
 curl --request POST \
-  --url 'https://api.viraltok.ai/api/v1/soundCloning/clones' \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
   --header 'Authorization: Bearer sk_xxx' \
   --header 'Content-Type: application/json' \
   --data '{

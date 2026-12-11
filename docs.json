@@ -137,6 +137,12 @@
                 ]
               },
               {
+                "group": "Kling Image",
+                "pages": [
+                  "en/api-reference/images/kling-v4-long-image/create"
+                ]
+              },
+              {
                 "group": "Grok Image",
                 "pages": [
                   "en/api-reference/images/grok-imagine-image/create",
@@ -470,6 +476,12 @@
                 "pages": [
                   "zh/api-reference/images/seedream-5-0-pro/create",
                   "zh/api-reference/images/seedream-5-5/create"
+                ]
+              },
+              {
+                "group": "Kling Image",
+                "pages": [
+                  "zh/api-reference/images/kling-v4-long-image/create"
                 ]
               },
               {

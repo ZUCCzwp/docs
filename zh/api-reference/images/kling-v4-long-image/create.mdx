@@ -1,0 +1,119 @@
+---
+title: 'Kling V4 Long Image 长图生成'
+openapi: 'POST /api/v1/images'
+---
+
+<Note>
+**备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
+</Note>
+
+创建 **Kling V4 Long Image** 异步长图任务，生成电商详情长图或网页设计长图。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态。每次输出一张 PNG 长图。
+
+<Note>
+本接口使用 `POST /api/v1/images`。将 `model` 设为 `kling-v4-long-image` 即可使用本模型。
+</Note>
+
+## 模式选择
+
+| 模式 | `skill` | 参考图 | 长度 (`length`) |
+|------|---------|--------|-----------------|
+| 电商详情页 | `ecommerce` | `images`（或 `image_urls`），必填 1–3 张商品图 | `short` / `medium`（默认） / `long` |
+| 网页设计 | `webpage` | `image_with_roles`，可选风格图（`style`）与主体图（`subject`），各最多 1 张 | 必须省略 `length` |
+
+## 计费说明
+
+每次请求按 **输出档位单价 + 参考图张数 × 参考图单价** 计费。商品图、风格图、主体图均计费，首张参考图也收费。失败任务全额退款。单价以控制台当前报价为准。
+
+| 模式 | 长度 | `1K` 计费模型名 | `2K` 计费模型名 |
+|------|------|----------------|----------------|
+| 电商详情页 | `short` | `kling-v4-long-image-1k-short` | `kling-v4-long-image-2k-short` |
+| 电商详情页 | `medium` | `kling-v4-long-image-1k-medium` | `kling-v4-long-image-2k-medium` |
+| 电商详情页 | `long` | `kling-v4-long-image-1k-long` | `kling-v4-long-image-2k-long` |
+| 网页设计 | 省略 `length` | `kling-v4-long-image-1k-webpage` | `kling-v4-long-image-2k-webpage` |
+| 参考图（每张） | — | `kling-v4-long-image-input` | `kling-v4-long-image-input` |
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `model` | string | 是 | 固定为 `kling-v4-long-image` |
+| `skill` | string | 是 | `ecommerce`（电商详情页）或 `webpage`（网页设计），不区分大小写 |
+| `prompt` | string | 是 | 画面、布局、内容模块、文案、风格与主体描述，不能为空 |
+| `length` | string | 否 | 仅 `ecommerce` 模式可用：`short`（约 2–5 个模块）、`medium`（默认，约 6–10 个模块）、`long`（约 11–18 个模块）。`webpage` 模式必须省略 |
+| `resolution` | string | 否 | `1K`（默认，宽 1024 px）或 `2K`（宽 2048 px），高度随内容变化；不支持 `4K` |
+| `images` | string[] | 电商必填 | 仅 `ecommerce` 模式可用（也可用 `image_urls`），1–3 张公网可访问图片直链；`webpage` 模式必须省略 |
+| `image_with_roles` | object[] | 否 | 仅 `webpage` 模式可用，数组元素为 `{ "url": "...", "role": "style" \| "subject" }`，每种角色最多 1 张；`ecommerce` 模式必须省略 |
+| `nsfw_check` | boolean | 否 | 是否在提交前执行内容审核，默认 `false` |
+| `n` | int | 否 | 每次仅生成 1 张长图；可省略或传 `1` |
+
+<Warning>
+请勿传入 `size`、`aspect_ratio`、`ratio` 或 `mask_url` 字段，传入将返回参数错误。
+</Warning>
+
+## 参考图要求与引用
+
+- 支持 JPG / JPEG / PNG，单张不超过 **30 MB**，宽、高均至少 **300 px**，宽高比在 **2:5–5:2** 之间。
+- 提示词中可用 `@Image1`、`@Image2`、`@Image3` 引用参考图：
+  - 电商模式按 `images` 顺序编号；
+  - 网页模式按「风格图（`style`）、主体图（`subject`）」顺序编号，只传其中一张时即为 `@Image1`。
+- 生成长图通常需要数分钟（`long + 2K` 耗时更长且文件体积可能超过 50 MB），请妥善保存 `task_id` 并持续轮询，避免重复提交。
+
+## 请求示例
+
+### 电商详情页（`long + 2K`）
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "ecommerce",
+    "prompt": "Create a long product detail page using the front view in @Image1, side view in @Image2, and close-up in @Image3. Include key features, materials, use scenes, and care instructions.",
+    "images": [
+      "https://example.com/product-front.jpg",
+      "https://example.com/product-side.jpg",
+      "https://example.com/product-detail.png"
+    ],
+    "length": "long",
+    "resolution": "2K"
+  }'
+```
+
+### 网页设计（风格图 + 主体图）
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a product landing page using the visual style of @Image1 and preserving the product in @Image2. Include a hero section, features, and a call to action.",
+    "image_with_roles": [
+      {
+        "url": "https://example.com/style.png",
+        "role": "style"
+      },
+      {
+        "url": "https://example.com/product.jpg",
+        "role": "subject"
+      }
+    ],
+    "resolution": "2K"
+  }'
+```
+
+### 网页设计（仅提示词）
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a welcoming coffee shop webpage with warm colors, a hero section, a menu, and store information",
+    "resolution": "1K"
+  }'
+```

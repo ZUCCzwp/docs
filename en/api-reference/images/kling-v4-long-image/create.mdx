@@ -1,0 +1,119 @@
+---
+title: 'Kling V4 Long Image'
+openapi: 'POST /api/v1/images'
+---
+
+<Note>
+**Compatibility alias**: Legacy `/api/open-api/v1/images` remains supported with identical behavior. Prefer `POST /api/v1/images` for new integrations.
+</Note>
+
+Create an asynchronous **Kling V4 Long Image** task to generate e-commerce product detail pages or webpage design long images. Poll the returned `task_id` via [Query image task](/en/api-reference/images/query). Each request outputs one PNG long image.
+
+<Note>
+This endpoint uses `POST /api/v1/images`. Set `model` to `kling-v4-long-image`.
+</Note>
+
+## Modes
+
+| Mode | `skill` | Reference images | Length (`length`) |
+|------|---------|------------------|-------------------|
+| E-commerce detail page | `ecommerce` | `images` (or `image_urls`), required 1–3 product images | `short` / `medium` (default) / `long` |
+| Webpage design | `webpage` | `image_with_roles`, optional `style` and `subject` (max 1 each) | Must omit `length` |
+
+## Billing
+
+Each request is billed as **output tier price + reference image count × reference image unit price**. Product, style, and subject images are all billed (including the first image). Failed tasks are refunded in full. Refer to the console for current unit prices.
+
+| Mode | Length | `1K` billing model | `2K` billing model |
+|------|--------|--------------------|--------------------|
+| E-commerce | `short` | `kling-v4-long-image-1k-short` | `kling-v4-long-image-2k-short` |
+| E-commerce | `medium` | `kling-v4-long-image-1k-medium` | `kling-v4-long-image-2k-medium` |
+| E-commerce | `long` | `kling-v4-long-image-1k-long` | `kling-v4-long-image-2k-long` |
+| Webpage | Omit `length` | `kling-v4-long-image-1k-webpage` | `kling-v4-long-image-2k-webpage` |
+| Reference image (each) | — | `kling-v4-long-image-input` | `kling-v4-long-image-input` |
+
+## Request parameters
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `model` | string | Yes | Fixed to `kling-v4-long-image` |
+| `skill` | string | Yes | `ecommerce` or `webpage` (case-insensitive) |
+| `prompt` | string | Yes | Non-empty description of layout, sections, copy, style, and subject |
+| `length` | string | No | `ecommerce` only: `short` (~2–5 sections), `medium` (default, ~6–10 sections), or `long` (~11–18 sections). Must be omitted for `webpage` |
+| `resolution` | string | No | `1K` (default, 1024 px width) or `2K` (2048 px width); height varies with content. `4K` is not supported |
+| `images` | string[] | Required for `ecommerce` | `ecommerce` only (alias `image_urls`): 1–3 publicly accessible image URLs. Must be omitted for `webpage` |
+| `image_with_roles` | object[] | No | `webpage` only: array of `{ "url": "...", "role": "style" \| "subject" }`, max 1 per role. Must be omitted for `ecommerce` |
+| `nsfw_check` | boolean | No | Enable content moderation before submission, default `false` |
+| `n` | int | No | Always generates 1 long image; omit or pass `1` |
+
+<Warning>
+Do not pass `size`, `aspect_ratio`, `ratio`, or `mask_url`. Passing these fields returns a validation error.
+</Warning>
+
+## Reference image rules
+
+- Formats: JPG / JPEG / PNG, max **30 MB** each, width and height ≥ **300 px**, aspect ratio between **2:5 and 5:2**.
+- Reference images in the prompt with `@Image1`, `@Image2`, `@Image3`:
+  - `ecommerce`: numbered in `images` order.
+  - `webpage`: numbered in `style` then `subject` order (or `@Image1` when only one is provided).
+- Generation typically takes several minutes, and `long + 2K` outputs can exceed 50 MB. Keep your `task_id` and poll rather than resubmitting.
+
+## Examples
+
+### E-commerce detail page (`long + 2K`)
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "ecommerce",
+    "prompt": "Create a long product detail page using the front view in @Image1, side view in @Image2, and close-up in @Image3. Include key features, materials, use scenes, and care instructions.",
+    "images": [
+      "https://example.com/product-front.jpg",
+      "https://example.com/product-side.jpg",
+      "https://example.com/product-detail.png"
+    ],
+    "length": "long",
+    "resolution": "2K"
+  }'
+```
+
+### Webpage design (style + subject)
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a product landing page using the visual style of @Image1 and preserving the product in @Image2. Include a hero section, features, and a call to action.",
+    "image_with_roles": [
+      {
+        "url": "https://example.com/style.png",
+        "role": "style"
+      },
+      {
+        "url": "https://example.com/product.jpg",
+        "role": "subject"
+      }
+    ],
+    "resolution": "2K"
+  }'
+```
+
+### Webpage design (prompt only)
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a welcoming coffee shop webpage with warm colors, a hero section, a menu, and store information",
+    "resolution": "1K"
+  }'
+```

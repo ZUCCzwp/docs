@@ -1,0 +1,135 @@
+---
+title: '创建 Vidu Q4 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `vidu-q4`，调用 `POST /api/v1/videos`。支持文生视频、首帧图生视频、首尾帧、多模态参考生视频以及视频参考编辑五种模式，最高支持 `4K` 分辨率，默认生成音频。
+
+## 计费
+
+按输出秒数 × 分辨率计费。五种模式、是否开启音频、是否传入参考素材均不额外加价。生成失败全额退款。
+
+| 分辨率 | 计费模型 | 支持模式 |
+|--------|----------|----------|
+| `540p` | `vidu-q4-540p` | 首帧图生、参考生 |
+| `720p`（默认） | `vidu-q4-720p` | 全部五种模式 |
+| `1080p` | `vidu-q4-1080p` | 首帧图生、参考生 |
+| `2K` | `vidu-q4-2k` | 全部五种模式 |
+| `4K` | `vidu-q4-4k` | 首帧图生、参考生 |
+
+## 模式与限制
+
+| 模式 | 输入素材 | 分辨率 | 时长 |
+|------|----------|--------|------|
+| 文生视频 | 仅 `prompt` | `720p` / `2K` | `4`–`15` 秒 |
+| 首帧图生 | 1 张首帧图（`prompt` 可选） | `540p` / `720p` / `1080p` / `2K` / `4K` | `3`–`16` 秒 |
+| 首尾帧 | 1 张首帧 + 1 张尾帧 | `720p` / `2K` | `4`–`15` 秒 |
+| 参考生视频 | 1–15 张参考图 + 可选 1–3 段参考音频 | `540p` / `720p` / `1080p` / `2K` / `4K` | `3`–`16` 秒 |
+| 视频参考编辑 | 1 段原视频 + 1–9 张参考图 | `720p` / `2K` | `4`–`15` 秒 |
+
+## 参数
+
+- **model**：`vidu-q4`。
+- **prompt**：画面描述，最多 20000 个字符。首帧图生可选，其余模式必填。
+- **duration**：视频时长（秒），默认 `5`。文生、首尾帧、视频参考编辑为 `4`–`15`；首帧图生、参考生为 `3`–`16`。
+- **resolution**：`540p`、`720p`（默认）、`1080p`、`2K`、`4K`（具体可用档位见上表）。
+- **aspect_ratio**：画面比例（`ratio` 为别名），支持 `auto`、`16:9`、`9:16`、`4:3`、`3:4`、`1:1`、`21:9`、`9:21`。
+- **image_urls** / **images**：图片 URL 列表。单张时默认按首帧图生；多张时按参考生；配合 `first_frame_image` / `last_frame_image` 或 `image_with_roles` 可明确指定首尾帧或参考图角色。
+- **first_frame_image** / **last_frame_image**：首帧、尾帧图片 URL。
+- **videos** / **video_urls**：视频参考编辑模式传入 1 段原视频 URL。
+- **audios** / **audio_urls**：参考生模式可选传入 1–3 段参考音频 URL。
+- **audio**：是否生成音频，默认 `true`（`generate_audio` 为别名）。
+- **seed**：可选非负整数，不传或 `0` 表示随机。
+- **nsfw_check**：是否在提交前做内容检查，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+### 文生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "清晨薄雾中的竹林小径，阳光穿透竹叶洒下斑驳光影，镜头缓缓向前推进",
+    "duration": 8,
+    "resolution": "2K",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 首帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "人物微笑转身，微风吹动发丝，镜头轻微环绕",
+    "image_urls": ["https://example.com/first.jpg"],
+    "duration": 6,
+    "resolution": "1080p"
+  }'
+```
+
+### 首尾帧
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "咖啡从壶中缓缓倒入玻璃杯，液面逐渐升高",
+    "first_frame_image": "https://example.com/start.jpg",
+    "last_frame_image": "https://example.com/end.jpg",
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```
+
+### 多模态参考生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "让图1中的主角走进图2的咖啡馆并拿起桌上的杯子",
+    "image_urls": [
+      "https://example.com/character.jpg",
+      "https://example.com/cafe.jpg"
+    ],
+    "audio_urls": [
+      "https://example.com/bgm.mp3"
+    ],
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 视频参考编辑
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "将原视频中的主角外套替换为参考图中的红色夹克，保持动作与镜头运动一致",
+    "videos": ["https://example.com/source.mp4"],
+    "image_urls": ["https://example.com/jacket.jpg"],
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```

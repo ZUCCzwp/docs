@@ -1,0 +1,135 @@
+---
+title: 'Create a Vidu Q4 video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
+</Note>
+
+Set `model` to `vidu-q4` and call `POST /api/v1/videos`. Supports five modes — text-to-video, first-frame image-to-video, first-and-last frame, multimodal reference-to-video, and video reference editing — up to `4K` resolution with audio enabled by default.
+
+## Billing
+
+Billing is per output second by resolution. Mode, audio toggle, and reference inputs do not add extra charges. Failed generations are refunded in full.
+
+| Resolution | Billing model | Supported modes |
+|------------|---------------|-----------------|
+| `540p` | `vidu-q4-540p` | First-frame I2V, Reference-to-video |
+| `720p` (default) | `vidu-q4-720p` | All 5 modes |
+| `1080p` | `vidu-q4-1080p` | First-frame I2V, Reference-to-video |
+| `2K` | `vidu-q4-2k` | All 5 modes |
+| `4K` | `vidu-q4-4k` | First-frame I2V, Reference-to-video |
+
+## Modes & limits
+
+| Mode | Inputs | Resolutions | Duration |
+|------|--------|-------------|----------|
+| Text-to-video | `prompt` only | `720p` / `2K` | `4`–`15`s |
+| First-frame I2V | 1 first-frame image (`prompt` optional) | `540p` / `720p` / `1080p` / `2K` / `4K` | `3`–`16`s |
+| First & last frame | 1 first frame + 1 last frame | `720p` / `2K` | `4`–`15`s |
+| Reference-to-video | 1–15 reference images + optional 1–3 audios | `540p` / `720p` / `1080p` / `2K` / `4K` | `3`–`16`s |
+| Video reference edit | 1 source video + 1–9 reference images | `720p` / `2K` | `4`–`15`s |
+
+## Parameters
+
+- **model**: `vidu-q4`.
+- **prompt**: Scene description, up to 20,000 characters. Optional for first-frame I2V; required for all other modes.
+- **duration**: Length in seconds. Default `5`. `4`–`15`s for text, first-and-last frame, and video edit; `3`–`16`s for first-frame I2V and reference-to-video.
+- **resolution**: `540p`, `720p` (default), `1080p`, `2K`, or `4K` (see table above for mode availability).
+- **aspect_ratio**: Output aspect ratio (`ratio` is an alias). Supports `auto`, `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `9:21`.
+- **image_urls** / **images**: Image URLs. One image defaults to first-frame I2V; multiple images use reference-to-video. Use `first_frame_image` / `last_frame_image` or `image_with_roles` to specify explicit roles.
+- **first_frame_image** / **last_frame_image**: Explicit first-frame and last-frame image URLs.
+- **videos** / **video_urls**: One source video URL for video reference editing.
+- **audios** / **audio_urls**: Optional 1–3 reference audio URLs for reference-to-video.
+- **audio**: Whether to generate audio. Default `true` (`generate_audio` is an alias).
+- **seed**: Optional non-negative integer. Omit or pass `0` for a random seed.
+- **nsfw_check**: Whether to run content moderation before submit. Default `false`.
+
+Media URLs must be publicly reachable `http(s)` addresses.
+
+## Examples
+
+### Text to video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "A misty bamboo forest path at dawn, dappled sunlight filtering through leaves, camera slowly gliding forward",
+    "duration": 8,
+    "resolution": "2K",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### First-frame image to video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "The person turns and smiles as a gentle breeze moves their hair, subtle orbit camera",
+    "image_urls": ["https://example.com/first.jpg"],
+    "duration": 6,
+    "resolution": "1080p"
+  }'
+```
+
+### First and last frame
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "Coffee pours smoothly from a carafe into a glass cup as the liquid rises",
+    "first_frame_image": "https://example.com/start.jpg",
+    "last_frame_image": "https://example.com/end.jpg",
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```
+
+### Multimodal reference to video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "The character from image 1 walks into the cafe from image 2 and picks up the cup on the table",
+    "image_urls": [
+      "https://example.com/character.jpg",
+      "https://example.com/cafe.jpg"
+    ],
+    "audio_urls": [
+      "https://example.com/bgm.mp3"
+    ],
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### Video reference edit
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "Replace the subject jacket in the source video with the red jacket from the reference image while preserving motion and camera work",
+    "videos": ["https://example.com/source.mp4"],
+    "image_urls": ["https://example.com/jacket.jpg"],
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```

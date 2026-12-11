@@ -247,6 +247,7 @@
               {
                 "group": "Vidu",
                 "pages": [
+                  "en/api-reference/vidu/q4",
                   "en/api-reference/vidu/q3"
                 ]
               },
@@ -597,6 +598,7 @@
               {
                 "group": "Vidu",
                 "pages": [
+                  "zh/api-reference/vidu/q4",
                   "zh/api-reference/vidu/q3"
                 ]
               },

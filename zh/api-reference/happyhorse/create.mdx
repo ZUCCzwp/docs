@@ -1,0 +1,111 @@
+---
+title: '创建 Happy Horse 1.1 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `happyhorse-1.1`，调用 `POST /api/v1/videos`。支持文生视频、首帧图生视频和参考图生视频三种模式。计费仅按分辨率 × 秒数，与模式无关。
+
+## 计费
+
+按输出秒数 × 分辨率计费。生成失败全额退款。
+
+| 分辨率 | 计费模型 |
+|--------|----------|
+| `720p` | `happyhorse-1.1-720p` |
+| `1080p`（默认） | `happyhorse-1.1-1080p` |
+
+## 模式与限制
+
+| 模式 | 输入素材 | 说明 |
+|------|----------|------|
+| 文生视频 | 仅 `prompt` | 纯文字描述生成视频 |
+| 首帧图生 | `prompt` + `first_frame_image` | 以图为首帧动起来；`aspect_ratio` 无效，画幅由首帧决定 |
+| 参考图生 | `prompt` + `image_urls`（1–9 张） | 用一组参考图生成全新画面 |
+
+`first_frame_image` 与 `image_urls` 互斥，不可同时传入。
+
+## 参数
+
+- **model**：`happyhorse-1.1`。
+- **prompt**：画面描述，必填，最多 2500 个字符。
+- **duration**：视频时长（秒），`3`–`15`，默认 `5`。
+- **resolution**：`720p` 或 `1080p`（默认）。大小写均可。
+- **aspect_ratio**：画面比例（`ratio` / `size` 为别名），支持 `16:9`（默认）、`9:16`、`1:1`、`4:3`、`3:4`。首帧图生时忽略。
+- **first_frame_image**：首帧图片 URL，触发图生模式。
+- **image_urls** / **images**：参考图 URL 列表，1–9 张，触发参考图生模式。
+- **watermark**：是否加水印，默认 `false`。
+- **seed**：可选整数，范围 `0`–`2147483647`，不传表示随机。
+- **nsfw_check**：是否在提交前做内容检查，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+### 文生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "一个小女孩走在路上，电影感画面",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+### 首帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "让图片中的场景动起来",
+    "first_frame_image": "https://example.com/first_frame.png",
+    "resolution": "1080p",
+    "duration": 5
+  }'
+```
+
+### 参考图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "图1中的主角在图2的场景中奔跑，随后拿起图3中的道具。画面保持3D卡通风格，动作流畅。",
+    "image_urls": [
+      "https://example.com/img_01.jpg",
+      "https://example.com/img_02.png",
+      "https://example.com/img_03.jpeg"
+    ],
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+### 720p 节省额度
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "海浪拍打沙滩，日落时分",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```

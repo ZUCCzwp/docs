@@ -253,6 +253,12 @@
                 ]
               },
               {
+                "group": "Happy Horse",
+                "pages": [
+                  "en/api-reference/happyhorse/create"
+                ]
+              },
+              {
                 "group": "Midjourney",
                 "pages": [
                   "en/api-reference/images/midjourney/video"
@@ -608,6 +614,12 @@
                 "pages": [
                   "zh/api-reference/vidu/q4",
                   "zh/api-reference/vidu/q3"
+                ]
+              },
+              {
+                "group": "Happy Horse",
+                "pages": [
+                  "zh/api-reference/happyhorse/create"
                 ]
               },
               {

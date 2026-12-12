@@ -1,0 +1,111 @@
+---
+title: 'Create a Happy Horse 1.1 video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+A successful create response returns `task_id`. Poll [Query a video task](/en/api-reference/common/query) until the task completes, then read `result.video_url`.
+</Note>
+
+Set `model` to `happyhorse-1.1` and call `POST /api/v1/videos`. Supports text-to-video, first-frame image-to-video, and reference-image video. Billing depends only on resolution × seconds, not on mode.
+
+## Billing
+
+Billed by output seconds × resolution. Failed generations are fully refunded.
+
+| Resolution | Billing model |
+|------------|---------------|
+| `720p` | `happyhorse-1.1-720p` |
+| `1080p` (default) | `happyhorse-1.1-1080p` |
+
+## Modes and limits
+
+| Mode | Inputs | Notes |
+|------|--------|-------|
+| Text-to-video | `prompt` only | Generate from text |
+| First-frame I2V | `prompt` + `first_frame_image` | Animate from a first frame; `aspect_ratio` is ignored |
+| Reference-image | `prompt` + `image_urls` (1–9) | Generate a new scene from reference images |
+
+`first_frame_image` and `image_urls` are mutually exclusive.
+
+## Parameters
+
+- **model**: `happyhorse-1.1`.
+- **prompt**: Required scene description, up to 2500 characters.
+- **duration**: Video length in seconds, `3`–`15`, default `5`.
+- **resolution**: `720p` or `1080p` (default). Case-insensitive.
+- **aspect_ratio**: Aspect ratio (`ratio` / `size` aliases). Supports `16:9` (default), `9:16`, `1:1`, `4:3`, `3:4`. Ignored in first-frame mode.
+- **first_frame_image**: First-frame image URL for I2V.
+- **image_urls** / **images**: 1–9 reference image URLs for reference mode.
+- **watermark**: Whether to add a watermark, default `false`.
+- **seed**: Optional integer in `0`–`2147483647`. Omit for random.
+- **nsfw_check**: Whether to run a content check before submit, default `false`.
+
+Media URLs must be publicly reachable `http(s)` addresses.
+
+## Examples
+
+### Text-to-video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "A little girl walking down the street, cinematic look",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+### First-frame image-to-video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "Bring the scene in the image to life",
+    "first_frame_image": "https://example.com/first_frame.png",
+    "resolution": "1080p",
+    "duration": 5
+  }'
+```
+
+### Reference-image video
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "The character from image 1 runs through the scene in image 2, then picks up the prop from image 3. Keep a 3D cartoon style with smooth motion.",
+    "image_urls": [
+      "https://example.com/img_01.jpg",
+      "https://example.com/img_02.png",
+      "https://example.com/img_03.jpeg"
+    ],
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+### 720p to save quota
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "Waves hitting the beach at sunset",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```

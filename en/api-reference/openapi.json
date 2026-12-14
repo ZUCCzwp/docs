@@ -267,6 +267,51 @@
                     "maximum": 6,
                     "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
                   },
+                  "thinking_level": {
+                    "type": "string",
+                    "enum": ["minimal", "medium", "high"],
+                    "description": "nano-banana-3 thinking effort. Omitted requests use medium. Do not send it for upscale."
+                  },
+                  "media_resolution": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "description": "nano-banana-3 reference-image detail. Omitted requests use high. Do not send it for text-to-image or upscale. SVG accepts only omission or high."
+                  },
+                  "google_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 web search. true searches the web before generating. Normal generation and reference edit only, with n set to 1."
+                  },
+                  "image_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 image search. true also turns on web search. google_image_search is an alias. Same limits as google_search."
+                  },
+                  "google_image_search": {
+                    "type": "boolean",
+                    "description": "Alias of image_search."
+                  },
+                  "system_instruction": {
+                    "type": "string",
+                    "description": "nano-banana-3 system instruction, up to 20000 characters. Normal generation and reference edit only."
+                  },
+                  "document_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 reference PDF or text http(s) links. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only."
+                  },
+                  "video_url": {
+                    "description": "nano-banana-3 reference video. One http(s) URL, or up to 10 URLs. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only.",
+                    "oneOf": [
+                      {"type": "string"},
+                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+                    ]
+                  },
+                  "video_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 reference video URLs. Same as video_url."
+                  },
                   "watermark": {
                     "type": "boolean",
                     "description": "Whether doubao-seedream-5-5 adds a watermark. Default false."
@@ -3490,6 +3535,51 @@
                     "maximum": 6,
                     "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
                   },
+                  "thinking_level": {
+                    "type": "string",
+                    "enum": ["minimal", "medium", "high"],
+                    "description": "nano-banana-3 thinking effort. Omitted requests use medium. Do not send it for upscale."
+                  },
+                  "media_resolution": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "description": "nano-banana-3 reference-image detail. Omitted requests use high. Do not send it for text-to-image or upscale. SVG accepts only omission or high."
+                  },
+                  "google_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 web search. true searches the web before generating. Normal generation and reference edit only, with n set to 1."
+                  },
+                  "image_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 image search. true also turns on web search. google_image_search is an alias. Same limits as google_search."
+                  },
+                  "google_image_search": {
+                    "type": "boolean",
+                    "description": "Alias of image_search."
+                  },
+                  "system_instruction": {
+                    "type": "string",
+                    "description": "nano-banana-3 system instruction, up to 20000 characters. Normal generation and reference edit only."
+                  },
+                  "document_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 reference PDF or text http(s) links. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only."
+                  },
+                  "video_url": {
+                    "description": "nano-banana-3 reference video. One http(s) URL, or up to 10 URLs. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only.",
+                    "oneOf": [
+                      {"type": "string"},
+                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+                    ]
+                  },
+                  "video_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 reference video URLs. Same as video_url."
+                  },
                   "watermark": {
                     "type": "boolean",
                     "description": "Whether doubao-seedream-5-5 adds a watermark. Default false."
@@ -4939,6 +5029,51 @@
             "minimum": 1,
             "maximum": 6,
             "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
+          },
+          "thinking_level": {
+            "type": "string",
+            "enum": ["minimal", "medium", "high"],
+            "description": "nano-banana-3 thinking effort. Omitted requests use medium. Do not send it for upscale."
+          },
+          "media_resolution": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "ultra_high"],
+            "description": "nano-banana-3 reference-image detail. Omitted requests use high. Do not send it for text-to-image or upscale. SVG accepts only omission or high."
+          },
+          "google_search": {
+            "type": "boolean",
+            "description": "nano-banana-3 web search. true searches the web before generating. Normal generation and reference edit only, with n set to 1."
+          },
+          "image_search": {
+            "type": "boolean",
+            "description": "nano-banana-3 image search. true also turns on web search. google_image_search is an alias. Same limits as google_search."
+          },
+          "google_image_search": {
+            "type": "boolean",
+            "description": "Alias of image_search."
+          },
+          "system_instruction": {
+            "type": "string",
+            "description": "nano-banana-3 system instruction, up to 20000 characters. Normal generation and reference edit only."
+          },
+          "document_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {"type": "string"},
+            "description": "nano-banana-3 reference PDF or text http(s) links. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only."
+          },
+          "video_url": {
+            "description": "nano-banana-3 reference video. One http(s) URL, or up to 10 URLs. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only.",
+            "oneOf": [
+              {"type": "string"},
+              {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+            ]
+          },
+          "video_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {"type": "string"},
+            "description": "nano-banana-3 reference video URLs. Same as video_url."
           },
           "watermark": {
             "type": "boolean",

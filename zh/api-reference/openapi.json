@@ -267,6 +267,51 @@
                     "maximum": 6,
                     "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
                   },
+                  "thinking_level": {
+                    "type": "string",
+                    "enum": ["minimal", "medium", "high"],
+                    "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
+                  },
+                  "media_resolution": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
+                  },
+                  "google_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 网页搜索。true 时先搜索网页再生成。仅普通生图和参考图编辑，且 n 为 1。"
+                  },
+                  "image_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 图片搜索。true 时同时开启网页搜索。google_image_search 是别名。限制与 google_search 相同。"
+                  },
+                  "google_image_search": {
+                    "type": "boolean",
+                    "description": "image_search 的别名。"
+                  },
+                  "system_instruction": {
+                    "type": "string",
+                    "description": "nano-banana-3 系统提示词，最多 20000 字。仅普通生图和参考图编辑。"
+                  },
+                  "document_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
+                  },
+                  "video_url": {
+                    "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
+                    "oneOf": [
+                      {"type": "string"},
+                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+                    ]
+                  },
+                  "video_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
+                  },
                   "watermark": {
                     "type": "boolean",
                     "description": "doubao-seedream-5-5 是否添加水印，默认 false。"
@@ -3603,6 +3648,51 @@
                     "maximum": 6,
                     "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
                   },
+                  "thinking_level": {
+                    "type": "string",
+                    "enum": ["minimal", "medium", "high"],
+                    "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
+                  },
+                  "media_resolution": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
+                  },
+                  "google_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 网页搜索。true 时先搜索网页再生成。仅普通生图和参考图编辑，且 n 为 1。"
+                  },
+                  "image_search": {
+                    "type": "boolean",
+                    "description": "nano-banana-3 图片搜索。true 时同时开启网页搜索。google_image_search 是别名。限制与 google_search 相同。"
+                  },
+                  "google_image_search": {
+                    "type": "boolean",
+                    "description": "image_search 的别名。"
+                  },
+                  "system_instruction": {
+                    "type": "string",
+                    "description": "nano-banana-3 系统提示词，最多 20000 字。仅普通生图和参考图编辑。"
+                  },
+                  "document_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
+                  },
+                  "video_url": {
+                    "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
+                    "oneOf": [
+                      {"type": "string"},
+                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+                    ]
+                  },
+                  "video_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {"type": "string"},
+                    "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
+                  },
                   "watermark": {
                     "type": "boolean",
                     "description": "doubao-seedream-5-5 是否添加水印，默认 false。"
@@ -5122,6 +5212,51 @@
             "minimum": 1,
             "maximum": 6,
             "description": "nano-banana-3 在 layer 为 true 时的图层上限，1–6，默认 4。完成后按实际返回张数结算。"
+          },
+          "thinking_level": {
+            "type": "string",
+            "enum": ["minimal", "medium", "high"],
+            "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
+          },
+          "media_resolution": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "ultra_high"],
+            "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
+          },
+          "google_search": {
+            "type": "boolean",
+            "description": "nano-banana-3 网页搜索。true 时先搜索网页再生成。仅普通生图和参考图编辑，且 n 为 1。"
+          },
+          "image_search": {
+            "type": "boolean",
+            "description": "nano-banana-3 图片搜索。true 时同时开启网页搜索。google_image_search 是别名。限制与 google_search 相同。"
+          },
+          "google_image_search": {
+            "type": "boolean",
+            "description": "image_search 的别名。"
+          },
+          "system_instruction": {
+            "type": "string",
+            "description": "nano-banana-3 系统提示词，最多 20000 字。仅普通生图和参考图编辑。"
+          },
+          "document_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {"type": "string"},
+            "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
+          },
+          "video_url": {
+            "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
+            "oneOf": [
+              {"type": "string"},
+              {"type": "array", "items": {"type": "string"}, "maxItems": 10}
+            ]
+          },
+          "video_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {"type": "string"},
+            "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
           },
           "watermark": {
             "type": "boolean",

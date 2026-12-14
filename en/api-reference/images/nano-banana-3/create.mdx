@@ -47,7 +47,8 @@ You can send up to 14 reference images. Unit prices come from the console. The `
 | `image_search` | boolean | No | `true` searches reference images and also turns on web search. Default `false`. `google_image_search` is an alias. Same limits as `google_search` |
 | `system_instruction` | string | No | Standing direction for color, layout, and similar rules, up to 20,000 characters. Normal generation and reference edit only. Put requirements that must be followed in `prompt` as well |
 | `document_urls` | string[] | No | http(s) links to reference PDFs or text files. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only |
-| `video_url` | string or string[] | No | Reference video. One http(s) URL, or up to 10 URLs. `video_urls` is an alias. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only |
+| `video_url` | string | No | One reference-video http(s) URL. Use `video_urls` for multiple. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only |
+| `video_urls` | string[] | No | Reference-video URL list, up to 10. Can be sent with `video_url`; duplicates are removed |
 
 ## Layers
 
@@ -248,7 +249,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   }'
 ```
 
-A reference video can be one URL or an array:
+Use `video_url` for one reference video, or `video_urls` for several:
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/images' \

@@ -300,11 +300,8 @@
                     "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
                   },
                   "video_url": {
-                    "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
-                    "oneOf": [
-                      {"type": "string"},
-                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
-                    ]
+                    "type": "string",
+                    "description": "nano-banana-3 单个参考视频的 http(s) URL。多段请用 video_urls。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。"
                   },
                   "video_urls": {
                     "type": "array",
@@ -3681,11 +3678,8 @@
                     "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
                   },
                   "video_url": {
-                    "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
-                    "oneOf": [
-                      {"type": "string"},
-                      {"type": "array", "items": {"type": "string"}, "maxItems": 10}
-                    ]
+                    "type": "string",
+                    "description": "nano-banana-3 单个参考视频的 http(s) URL。多段请用 video_urls。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。"
                   },
                   "video_urls": {
                     "type": "array",
@@ -5246,11 +5240,8 @@
             "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
           },
           "video_url": {
-            "description": "nano-banana-3 参考视频。可传单个 http(s) URL，或最多 10 个 URL。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。",
-            "oneOf": [
-              {"type": "string"},
-              {"type": "array", "items": {"type": "string"}, "maxItems": 10}
-            ]
+            "type": "string",
+            "description": "nano-banana-3 单个参考视频的 http(s) URL。多段请用 video_urls。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑。"
           },
           "video_urls": {
             "type": "array",

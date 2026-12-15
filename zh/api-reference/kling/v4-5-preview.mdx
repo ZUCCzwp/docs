@@ -1,0 +1,96 @@
+---
+title: '创建 Kling V4.5 Preview 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+**备注（兼容路径）**：旧接口 `/api/open-api/v1/kling/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
+</Note>
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `kling-v4.5-preview`，调用 `POST /api/v1/videos`。支持文生视频，以及首帧或首尾帧图生视频。输出 `480p` 或 `1080p`，时长 3–45 秒，成片始终带音轨。
+
+## 计费
+
+按输出秒数 × 分辨率计费。文生、首帧、首尾帧使用同一套单价。生成失败全额退款。
+
+| 分辨率 | 计费模型 |
+|--------|----------|
+| `480p` | `kling-v4.5-preview-480p` |
+| `1080p`（默认） | `kling-v4.5-preview-1080p` |
+
+## 模式
+
+| 模式 | 传参 |
+|------|------|
+| 文生视频 | 不传图片 |
+| 首帧图生 | `image_urls` 传 1 张，或只传 `first_frame_image` |
+| 首尾帧图生 | `image_urls` 传 2 张（第 1 张首帧，第 2 张尾帧），或同时传 `first_frame_image` 与 `last_frame_image` |
+
+`image_urls`、`first_frame_image` / `last_frame_image`、`image_with_roles` 三种写法互斥。
+
+## 参数
+
+- **model**：`kling-v4.5-preview`。
+- **prompt**：画面描述。文生视频和图生视频都必填。
+- **duration**：`3`–`45` 秒，默认 `5`。`seconds` 是别名；两者同时传入时必须相等。
+- **resolution**：`480p` 或 `1080p`，默认 `1080p`。不支持 `720p`、`2k`、`4k`，也不支持 `mode`。
+- **aspect_ratio**：仅文生视频可用。可选 `21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`，默认 `16:9`。`ratio` 是别名。图生视频不要传这个字段，画幅由首帧决定。
+- **image_urls** / **images**：图生视频图片。1 张为首帧，2 张为首帧加尾帧，最多 2 张。
+- **first_frame_image** / **first_image**：首帧图片，不能与 `image_urls` 一起使用。
+- **last_frame_image** / **last_image**：尾帧图片，必须同时提供首帧，不能与 `image_urls` 一起使用。
+- **image_with_roles**：每项包含 `url` 和 `role`。`first_frame` 必须恰好 1 张，`last_frame` 最多 1 张。
+- **nsfw_check**：提交前是否做内容检查，默认 `false`。
+
+素材地址必须是可公开访问的 http(s) URL。
+
+以下取值会失败：参考视频、参考音频、`generation_type`、`audio_setting`、`negative_prompt`、`watermark: true`，以及关闭声音。
+
+## 请求示例
+
+### 文生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4.5-preview",
+    "prompt": "一只橘猫走过洒满阳光的木地板，侧面跟拍",
+    "duration": 10,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 首帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4.5-preview",
+    "prompt": "让画面中的人物转头微笑",
+    "image_urls": ["https://example.com/portrait.jpg"],
+    "duration": 5,
+    "resolution": "1080p"
+  }'
+```
+
+### 首尾帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4.5-preview",
+    "prompt": "镜头缓缓推近，人物轻轻转头，最后停在侧脸",
+    "image_urls": ["https://example.com/start.png", "https://example.com/end.png"],
+    "duration": 8,
+    "resolution": "480p"
+  }'
+```

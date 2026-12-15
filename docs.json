@@ -259,6 +259,12 @@
                 ]
               },
               {
+                "group": "PixVerse",
+                "pages": [
+                  "en/api-reference/pixverse/create"
+                ]
+              },
+              {
                 "group": "Midjourney",
                 "pages": [
                   "en/api-reference/images/midjourney/video"
@@ -620,6 +626,12 @@
                 "group": "Happy Horse",
                 "pages": [
                   "zh/api-reference/happyhorse/create"
+                ]
+              },
+              {
+                "group": "PixVerse",
+                "pages": [
+                  "zh/api-reference/pixverse/create"
                 ]
               },
               {

@@ -1,0 +1,114 @@
+---
+title: '创建 PixVerse V7 视频'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<Note>
+创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
+</Note>
+
+将 `model` 设为 `pixverse-v7`，调用 `POST /api/v1/videos`。支持文生视频、首帧图生视频和多模态参考生视频。计费仅按分辨率 × 输出秒数，与模式、是否生成音轨无关。
+
+## 计费
+
+按输出秒数 × 分辨率计费。生成失败全额退款。
+
+| 分辨率 | 计费模型 |
+|--------|----------|
+| `480p` | `pixverse-v7-480p` |
+| `720p`（默认） | `pixverse-v7-720p` |
+| `1080p` | `pixverse-v7-1080p` |
+| `2k` | `pixverse-v7-2k` |
+
+## 模式与限制
+
+| 模式 | 输入素材 | 说明 |
+|------|----------|------|
+| 文生视频 | 仅 `prompt` | 纯文字描述生成视频；默认比例 `16:9` |
+| 首帧图生 | `first_frame_image`（`prompt` 可选） | 以图为首帧动起来；`aspect_ratio` 无效，画幅由首帧决定 |
+| 参考生视频 | `prompt` + `image_urls` / `video_urls` / `audio_urls` | 多模态参考；默认比例 `auto`；参考音频须搭配参考图或参考视频 |
+
+`first_frame_image` 与 `image_urls` / `video_urls` / `audio_urls` 互斥，不可同时传入。
+
+## 参数
+
+- **model**：`pixverse-v7`。
+- **prompt**：画面描述。文生与参考生必填；首帧图生可选。最多 20000 个字符。
+- **duration**：视频时长（秒），`3`–`60`，默认 `5`。
+- **resolution**：`480p`、`720p`（默认）、`1080p` 或 `2k`。大小写均可；请求 2K 时传 `2k`。
+- **aspect_ratio**：画面比例（`ratio` / `size` 为别名）。支持 `16:9`、`4:3`、`3:2`、`21:9`、`1:1`、`9:16`、`3:4`、`2:3`。`auto` 仅用于参考生。首帧图生时忽略。
+- **audio** / **generate_audio**：是否生成音轨，默认 `false`。不影响计费。
+- **first_frame_image**：首帧图片 URL，触发图生模式。
+- **image_urls** / **images**：参考图 URL 列表，最多 30 张。
+- **video_urls** / **videos**：参考视频 URL 列表，最多 5 段。
+- **audio_urls** / **audios**：参考音频 URL 列表，最多 5 段；须搭配至少 1 张参考图或 1 段参考视频。
+- **nsfw_check**：是否在提交前做内容检查，默认 `false`。
+
+素材地址须为可公开访问的 `http(s)` URL。
+
+## 请求示例
+
+### 文生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "清晨的湖面泛起涟漪，镜头沿水面向前移动。",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "audio": false
+  }'
+```
+
+### 首帧图生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "first_frame_image": "https://example.com/start.jpg",
+    "resolution": "1080p",
+    "duration": 3,
+    "audio": false
+  }'
+```
+
+### 参考生视频
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "保留参考图中小船的外观，采用参考视频的运镜，划桨动作跟随参考音频的节奏。",
+    "image_urls": ["https://example.com/boat.png"],
+    "video_urls": ["https://example.com/move.mp4"],
+    "audio_urls": ["https://example.com/beat.wav"],
+    "resolution": "2k",
+    "aspect_ratio": "auto",
+    "duration": 12,
+    "audio": true
+  }'
+```
+
+### 480p 节省额度
+
+```bash
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "城市夜景车流，霓虹倒映在湿润路面",
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```

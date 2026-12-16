@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "vitraltokaidoc",
   "colors": {
-    "primary": "#EA580C",
-    "light": "#FDBA74",
-    "dark": "#C2410C"
+    "primary": "#7C3AED",
+    "light": "#C4B5FD",
+    "dark": "#5B21B6"
   },
   "appearance": {
     "default": "dark"
@@ -838,7 +838,11 @@
     }
   },
   "background": {
-    "decoration": "grid"
+    "decoration": "grid",
+    "color": {
+      "light": "#F9F7FF",
+      "dark": "#14111C"
+    }
   },
   "redirects": [
     {
@@ -921,5 +925,6 @@
       "source": "/zh/api-reference/images/gpt-image-1.5/create",
       "destination": "/zh/api-reference/introduction"
     }
-  ]
+  ],
+  "version": 2
 }

@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "vitraltokaidoc",
   "colors": {
-    "primary": "#2509F6",
-    "light": "#8485ED",
-    "dark": "#031FCF"
+    "primary": "#EA580C",
+    "light": "#FDBA74",
+    "dark": "#C2410C"
   },
   "appearance": {
     "default": "dark"

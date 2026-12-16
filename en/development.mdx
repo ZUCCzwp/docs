@@ -21,14 +21,33 @@ Obtain the generation results once the task is complete
 
 ## Error Handling
 
-### Common Status Codes
+For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors) for the full tables and curl examples.
 
-| Code | Description | Solution |
-| --- | ------ | -------- |
-| 20000 | Success | | 
-| 20002 | Invalid Parameters | Check request parameter format |
-| 20001 | Authentication Failed | Try using a different token |
-| -1 | Server Error | Please try again later |
+### HTTP status codes
+
+| HTTP | Description |
+| --- | --- |
+| 200 | Success, or other business failures not listed separately; read `code` next |
+| 400 | Parameter validation failed, the task does not exist, the body cannot be parsed, or a required field such as `model` is missing. Validation and missing tasks return JSON `{ "code": 400, "msg" }`. Bind failures are plain text |
+| 401 | API key missing, invalid, disabled, or expired |
+| 402 | Account balance is insufficient |
+| 403 | API key quota exhausted |
+| 404 | Unknown path, or a Files `file_id` that does not exist |
+| 429 | Too many requests |
+| 503 | Capacity is exhausted, or the model / service is temporarily unavailable |
+
+### Common business codes
+
+| code | Description | Solution |
+| --- | --- | --- |
+| 20000 | Success | |
+| 400 | Parameter validation failed, or the task does not exist | Fix the fields or `task_id` named in `msg` |
+| 401 | API key missing, invalid, disabled, or expired | Check `Authorization: Bearer <API_KEY>` |
+| 402 | Account balance is insufficient | Recharge, then retry |
+| 403 | API key quota exhausted | Raise the key quota or use another key |
+| 429 | Too many requests | Retry after slowing down |
+| 503 | Capacity is exhausted, or the model / service is temporarily unavailable | Retry later, or switch to a model that is currently available |
+| -1 | Business failure | Retry later using `msg` |
 
 ## Best Practices
 

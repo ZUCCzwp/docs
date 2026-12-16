@@ -15,7 +15,7 @@ openapi: 'POST /api/v1/responses'
 </Info>
 
 <Note>
-成功时响应体为 **Responses 原始 JSON 或 SSE**。平台侧错误（鉴权、余额、参数）仍返回 `{ "code", "msg" }` 且 HTTP 200。已通过鉴权后，Files 与 `file_id` 相关错误按 OpenAI 风格返回 HTTP 4xx 与 `{ "error": { "message" } }`。
+成功时响应体为 **Responses 原始 JSON 或 SSE**。平台侧错误仍返回 `{ "code", "msg" }`：参数校验失败 HTTP `400`，鉴权失败 HTTP `401`，余额不足 HTTP `402`，限流 HTTP `429`，模型暂不可用 HTTP `503`。已通过鉴权后，Files 与 `file_id` 相关错误按 OpenAI 风格返回 HTTP 4xx 与 `{ "error": { "message" } }`。
 </Note>
 
 ### 鉴权
@@ -89,7 +89,66 @@ curl -sS https://api.viraltok.ai/api/v1/responses \
 
 | 情况 | 行为 |
 | :--- | :--- |
-| API Key 缺失或无效 | `{ "code", "msg" }`，HTTP 200 |
+| API Key 缺失或无效 | HTTP `401`，`{ "code": 401, "msg" }` |
 | `file_id` 不存在或不属于当前账号 | HTTP 404 |
 | 文件不是视频 | HTTP 400 |
-| 余额不足或模型不可用 | `{ "code", "msg" }` |
+| 余额不足 | HTTP `402`，`{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
+| 模型不可用 | HTTP `503`，`{ "code": 503, "msg" }` |
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+参数校验失败：
+
+```json
+{
+  "code": 400,
+  "msg": "input 不能为空"
+}
+```
+
+余额不足：
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API Key 额度已用尽：
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

@@ -10,3 +10,57 @@ openapi: 'GET /api/v1/images/{taskId}'
 > 图片下载地址（`image_url`）的保存有效期为 **3天**，请及时转存。
 
 响应 `data.cost` 为本次任务扣费金额（吉米币），创建与查询接口均返回。
+
+查询请求本身失败时，请看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/images/task_does_not_exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"任务不存在"}
+```
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+任务不存在：
+
+```json
+{
+  "code": 400,
+  "msg": "任务不存在"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

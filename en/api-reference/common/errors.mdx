@@ -1,0 +1,232 @@
+---
+title: 'Error codes'
+description: 'HTTP status codes, business codes, and curl examples for the OpenAPI.'
+---
+
+Most video and image endpoints require both the **HTTP status** and the JSON `code`. Chat Completions, Messages, and Responses use `{ "code", "msg" }` for platform errors. After authentication, Files uses OpenAI-style HTTP 4xx responses.
+
+A successful call returns HTTP `200` and `code` `20000`. For parameter validation, a missing task, auth, balance, quota, rate-limit, exhausted capacity, and temporarily unavailable model failures, JSON `code` matches the HTTP status.
+
+## HTTP status codes
+
+| HTTP | Meaning | Body |
+| :--- | :--- | :--- |
+| `200` | Success, or other business failures not listed separately | `{ "code", "msg", "data" }` |
+| `400` | Parameter validation failed, the task does not exist, the body cannot be parsed, or a required field such as `model` is missing | Validation and missing tasks: `{ "code": 400, "msg": "…" }`. Bind failures: plain text, for example `field "model" is not set` |
+| `401` | API key missing, invalid, disabled, or expired | `{ "code": 401, "msg": "…" }` |
+| `402` | Account JimiCoin is insufficient | `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
+| `403` | API key quota exhausted | `{ "code": 403, "msg": "API密钥额度已用尽" }` |
+| `404` | Unknown path, or a Files `file_id` that does not exist | Unknown path: plain text `404 page not found`. Files: `{ "error": { "message", "type" } }` |
+| `429` | Rate limited | `{ "code": 429, "msg": "请求过于频繁" }` |
+| `503` | Capacity is exhausted, or the model / service is temporarily unavailable | `{ "code": 503, "msg": "…" }` |
+| Model status | After authentication, Chat / Messages / Responses try to return the model status and body | Original model body |
+
+## Business codes
+
+| code | HTTP | Meaning | What to do |
+| :--- | :--- | :--- | :--- |
+| `20000` | `200` | Success | For async tasks, poll with `task_id` |
+| `400` | `400` | Parameter validation failed, or the task does not exist | Fix the fields or `task_id` named in `msg` |
+| `401` | `401` | API key missing, invalid, disabled, or expired | Check `Authorization: Bearer <API_KEY>` |
+| `402` | `402` | Account JimiCoin is insufficient | Recharge, then retry |
+| `403` | `403` | API key quota exhausted | Raise the key quota or use another key |
+| `429` | `429` | Too many requests | Retry after slowing down |
+| `503` | `503` | `渠道用量达到上限`, `<model> 暂不可用`, or `服务暂不可用` | Retry later, or switch to a model that is currently available |
+| `-1` | `200` | Business failure | Retry later using `msg` |
+
+Common failure messages:
+
+| `msg` | HTTP / `code` | Meaning |
+| :--- | :--- | :--- |
+| Field validation text such as `seedance-2.5 的 prompt 不能为空` | `400` | A field does not match the selected model |
+| `不支持的视频模型: …` / `不支持的模型: …` | `400` | `model` is not a public model ID you can call |
+| `任务不存在` | `400` | `task_id` is invalid or does not belong to this account |
+| `渠道用量达到上限` | `503` | Capacity is exhausted; retry later |
+| `<model> 暂不可用` / `服务暂不可用` | `503` | The model cannot be called right now |
+
+A create call can succeed and the task can still become `failed` later. In that case `code` stays `20000`; read `data.error_message`.
+
+`msg` is currently returned in Chinese.
+
+## curl examples
+
+These examples use `-i` so you can see both the HTTP status line and the body.
+
+### Missing API key
+
+HTTP `401`, `code` `401`.
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "A cat walking in sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"缺少API密钥"}
+```
+
+### Invalid API key
+
+HTTP `401`, `code` `401`.
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_invalid' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "A cat walking in sunlight"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"API密钥无效或已禁用"}
+```
+
+### Missing required field `model`
+
+HTTP `400` with a plain-text body.
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+```http
+HTTP/2 400
+content-type: text/plain; charset=utf-8
+
+field "model" is not set
+```
+
+`POST /api/v1/images` also returns HTTP `400` when `model` is missing.
+
+### Model field validation failed
+
+HTTP `400`, `code` `400`.
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"seedance-2.5 的 prompt 不能为空"}
+```
+
+### Unsupported model
+
+HTTP `400`, `code` `400`.
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "not-a-real-model",
+    "prompt": "A cat walking in sunlight"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"不支持的视频模型: not-a-real-model"}
+```
+
+### Task not found
+
+HTTP `400`, `code` `400`.
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/videos/task_does_not_exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"任务不存在"}
+```
+
+### Insufficient balance, exhausted key quota, or rate limit
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"平台余额不足，请充值后重试"}
+```
+
+```http
+HTTP/2 403
+content-type: application/json; charset=utf-8
+
+{"code":403,"msg":"API密钥额度已用尽"}
+```
+
+```http
+HTTP/2 429
+content-type: application/json; charset=utf-8
+
+{"code":429,"msg":"请求过于频繁"}
+```
+
+### Model temporarily unavailable
+
+HTTP `503`, `code` `503`.
+
+```http
+HTTP/2 503
+content-type: application/json; charset=utf-8
+
+{"code":503,"msg":"seedance-2.5 暂不可用"}
+```
+
+```http
+HTTP/2 503
+content-type: application/json; charset=utf-8
+
+{"code":503,"msg":"渠道用量达到上限"}
+```
+
+### Files: file not found
+
+After authentication, Files uses HTTP `404`.
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/files/file-does-not-exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json
+
+{"error":{"message":"文件不存在","type":"invalid_request_error"}}
+```
+
+If the API key is missing, Files returns HTTP `401` and `{"code":401,"msg":"缺少API密钥"}`.

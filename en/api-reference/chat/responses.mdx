@@ -15,7 +15,7 @@ OpenAI-compatible **Responses** API. Send `input`, receive model output, and opt
 </Info>
 
 <Note>
-Successful calls return the **Responses JSON or SSE body**. Platform errors (auth, balance, validation) use `{ "code", "msg" }` with HTTP 200. After authentication succeeds, Files and `file_id` errors use OpenAI-style HTTP 4xx and `{ "error": { "message" } }`.
+Successful calls return the **Responses JSON or SSE body**. Platform errors still use `{ "code", "msg" }`: validation failures return HTTP `400`, auth failures return HTTP `401`, insufficient balance returns HTTP `402`, rate limiting returns HTTP `429`, and a temporarily unavailable model returns HTTP `503`. After authentication succeeds, Files and `file_id` errors use OpenAI-style HTTP 4xx and `{ "error": { "message" } }`.
 </Note>
 
 ### Authentication
@@ -89,7 +89,66 @@ When `stream=true`, hosted `video_read` returns the finished result as SSE after
 
 | Case | Behavior |
 | :--- | :--- |
-| Missing or invalid API key | `{ "code", "msg" }` with HTTP 200 |
+| Missing or invalid API key | HTTP `401`, `{ "code": 401, "msg" }` |
 | Unknown `file_id` or file owned by another account | HTTP 404 |
 | File is not a video | HTTP 400 |
-| Insufficient balance or unavailable model | `{ "code", "msg" }` |
+| Insufficient balance | HTTP `402`, `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
+| Model unavailable | HTTP `503`, `{ "code": 503, "msg" }` |
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Field validation failed:
+
+```json
+{
+  "code": 400,
+  "msg": "input 不能为空"
+}
+```
+
+Insufficient balance:
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API key quota exhausted:
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

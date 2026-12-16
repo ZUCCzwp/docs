@@ -47,6 +47,20 @@ For [Happy Wan](/en/api-reference/wan/create-happywan), `usage.duration` include
 | `completed` | **Completed**. The video generation is complete. | `100` | The download link is available in the `result.video_url` field. For video-translate tasks with captions enabled, also see `result.caption_url`. |
 | `failed` | **Failed**. The video generation task failed. | `0` | You can view the specific cause of failure in the `error_message` field. |
 
+If the query request itself fails, read the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors).
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/videos/task_does_not_exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"任务不存在"}
+```
+
 ### State Machine Diagram
 
 ```mermaid
@@ -65,4 +79,44 @@ graph TD
     class processing processing;
     class completed completed;
     class failed failed;
+```
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Task not found:
+
+```json
+{
+  "code": 400,
+  "msg": "任务不存在"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
 ```

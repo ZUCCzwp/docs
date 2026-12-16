@@ -49,3 +49,43 @@ curl -X POST 'https://api.viraltok.ai/api/v1/seedance/sp/assets/detail' \
 | `FAILED` | 主素材处理失败 |
 | `EXPIRED` | 主素材已过期，当前不可用 |
 | `DELETED` | 主素材已被删除或失效，当前不可用 |
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+参数校验失败：
+
+```json
+{
+  "code": 400,
+  "msg": "asset_id 不能为空"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

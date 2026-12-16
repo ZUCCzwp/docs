@@ -52,3 +52,34 @@ curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
   }
 }
 ```
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

@@ -133,3 +133,14 @@ The sample shows the field shape. Use the live response for model IDs, prices, a
   }
 }
 ```
+
+## Error examples
+
+This endpoint does not require an API key. Too many requests return HTTP `429`. See [Error codes](/en/api-reference/common/errors).
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```

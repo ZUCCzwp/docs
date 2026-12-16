@@ -61,3 +61,14 @@ curl -X GET 'https://api.viraltok.ai/api/v1/status'
   }
 }
 ```
+
+## 错误示例
+
+本接口无需 API Key。请求过于频繁时返回 HTTP `429`。完整对照见 [错误码](/zh/api-reference/common/errors)。
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```

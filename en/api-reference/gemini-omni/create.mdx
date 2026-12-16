@@ -28,3 +28,60 @@ The standard version of `Gemini-Omini` supports the following advanced parameter
 - `generation_type` (string): Generation mode, supporting `frame` (first-frame mode, where `image_urls` can only take 1 image as the first frame of the video) or `reference` (reference mode, where `image_urls` can accept 1 or 3 reference images). Defaults to `reference`.
 - `video_urls` (array): A list of reference video URLs (currently supports up to 1 video). **Note: `duration` is not required when uploading a reference video, and `duration` and `video_urls` cannot be passed at the same time.**
 
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Field validation failed:
+
+```json
+{
+  "code": 400,
+  "msg": "prompt 不能为空"
+}
+```
+
+Insufficient balance:
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API key quota exhausted:
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

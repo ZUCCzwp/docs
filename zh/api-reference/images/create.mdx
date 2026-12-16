@@ -106,7 +106,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 
 ```json
 {
-  "code": 0,
+  "code": 20000,
   "msg": "ok",
   "data": {
     "task_id": "img_abc123",
@@ -115,6 +115,62 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
     "created_at": 1710000000
   }
 }
+```
+
+## 错误示例
+
+完整对照见 [错误码](/zh/api-reference/common/errors)。
+
+缺少必填字段 `model` 时返回 HTTP `400`：
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+```http
+HTTP/2 400
+content-type: text/plain; charset=utf-8
+
+field "model" is not set
+```
+
+缺少 API Key 时返回 HTTP `401`：
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2",
+    "prompt": "赛博朋克城市雨夜"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"缺少API密钥"}
+```
+
+只传 `model`、不传 `prompt` 和参考图时，HTTP 为 `400`，`code` 为 `400`：
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"prompt 与参考图至少填一项"}
 ```
 
 ## 查询任务

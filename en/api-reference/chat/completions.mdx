@@ -14,7 +14,7 @@ OpenAI-compatible **Chat Completions** for ViraltokAI LLM models. Send multi-tur
 </Info>
 
 <Note>
-This endpoint returns the **upstream chat response body** directly (JSON or SSE). Platform errors (auth, balance, validation) use the standard `{ "code", "msg" }` envelope with HTTP 200.
+This endpoint returns the **chat response body** directly (JSON or SSE). Platform errors still use `{ "code", "msg" }`: validation failures return HTTP `400`, auth failures return HTTP `401`, insufficient balance returns HTTP `402`, rate limiting returns HTTP `429`, and a temporarily unavailable model returns HTTP `503`.
 </Note>
 
 ### Authentication
@@ -161,7 +161,67 @@ Ensure sufficient JimiCoin before calling. If `available` balance is zero or neg
 
 | Situation | Behavior |
 | :--- | :--- |
-| Missing / invalid API key | `{ "code": …, "msg": "…" }` |
-| Model not configured or disabled | Error message in `msg` |
-| Insufficient balance | Error message in `msg` |
-| Upstream model error | Upstream HTTP status and body returned when available |
+| Missing / invalid API key | HTTP `401`, `{ "code": 401, "msg" }` |
+| Parameter validation failed (for example empty `messages`) | HTTP `400`, `{ "code": 400, "msg" }` |
+| Model not configured or disabled | HTTP `503`, `{ "code": 503, "msg" }`, for example `服务暂不可用` |
+| Insufficient balance | HTTP `402`, `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
+| Rate limited | HTTP `429`, `{ "code": 429, "msg": "请求过于频繁" }` |
+| Model error | Model HTTP status and body returned when available |
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Field validation failed:
+
+```json
+{
+  "code": 400,
+  "msg": "messages 不能为空"
+}
+```
+
+Insufficient balance:
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API key quota exhausted:
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

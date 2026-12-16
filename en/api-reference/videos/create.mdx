@@ -52,7 +52,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 ```json
 {
-  "code": 0,
+  "code": 20000,
   "msg": "ok",
   "data": {
     "task_id": "task_abc123",
@@ -61,6 +61,62 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
     "created_at": 1710000000
   }
 }
+```
+
+## Error examples
+
+See [Error codes](/en/api-reference/common/errors) for the full tables.
+
+A missing API key returns HTTP `401` with `code` `401`:
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "A cat walking in sunlight"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"缺少API密钥"}
+```
+
+A missing required field `model` returns HTTP `400`:
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+```http
+HTTP/2 400
+content-type: text/plain; charset=utf-8
+
+field "model" is not set
+```
+
+Model field validation returns HTTP `400` with `code` `400`:
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"seedance-2.5 的 prompt 不能为空"}
 ```
 
 ## Query task

@@ -1,0 +1,230 @@
+---
+title: '错误码'
+description: 'OpenAPI 的 HTTP 状态码、业务码，以及对应的 curl 示例。'
+---
+
+多数视频 / 图片接口用 **HTTP 状态码 + JSON `code`** 一起判断结果。Chat Completions、Messages、Responses 的平台错误也走 `{ "code", "msg" }`。Files 在鉴权通过后改用 OpenAI 风格的 HTTP 4xx。
+
+成功时 HTTP 为 `200`，`code` 为 `20000`。参数校验、任务不存在、鉴权、余额、额度、限流、容量不足、模型暂不可用失败时，JSON `code` 与 HTTP 状态码相同。
+
+## HTTP 状态码
+
+| HTTP | 含义 | 响应体 |
+| :--- | :--- | :--- |
+| `200` | 成功，或其他未单独列出的业务失败 | `{ "code", "msg", "data" }` |
+| `400` | 参数校验失败、任务不存在；或请求无法解析 / 缺少必填字段（例如 `model`） | 校验与任务不存在：`{ "code": 400, "msg": "…" }`。绑定失败：纯文本，例如 `field "model" is not set` |
+| `401` | API Key 缺失、无效、已禁用或已过期 | `{ "code": 401, "msg": "…" }` |
+| `402` | 账户吉米币不足 | `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
+| `403` | API Key 额度已用尽 | `{ "code": 403, "msg": "API密钥额度已用尽" }` |
+| `404` | 路径不存在；或 Files 的 `file_id` 不存在 | 路径错误为纯文本 `404 page not found`；Files 为 `{ "error": { "message", "type" } }` |
+| `429` | 触发限流 | `{ "code": 429, "msg": "请求过于频繁" }` |
+| `503` | 容量不足，或模型 / 服务暂不可用 | `{ "code": 503, "msg": "…" }` |
+| 模型返回的状态码 | Chat / Messages / Responses 在鉴权通过后，模型侧错误会尽量原样返回 | 模型原始 body |
+
+## 业务码
+
+| code | HTTP | 说明 | 你需要做什么 |
+| :--- | :--- | :--- | :--- |
+| `20000` | `200` | 成功 | 异步任务继续用 `task_id` 轮询 |
+| `400` | `400` | 参数校验失败，或任务不存在 | 按 `msg` 修正字段或 `task_id` |
+| `401` | `401` | API Key 缺失、无效、已禁用或已过期 | 检查 `Authorization: Bearer <API_KEY>` |
+| `402` | `402` | 账户吉米币不足 | 充值后再试 |
+| `403` | `403` | API Key 额度已用尽 | 提高该 Key 的额度，或换一把 Key |
+| `429` | `429` | 请求过于频繁 | 降低频率后重试 |
+| `503` | `503` | `渠道用量达到上限`、`<model> 暂不可用` 或 `服务暂不可用` | 稍后重试，或换一个当前可用的模型 |
+| `-1` | `200` | 业务失败 | 按 `msg` 稍后重试 |
+
+常见失败 `msg`：
+
+| `msg` | HTTP / `code` | 含义 |
+| :--- | :--- | :--- |
+| `seedance-2.5 的 prompt 不能为空` 等字段校验文案 | `400` | 请求字段不符合当前模型 |
+| `不支持的视频模型: …` / `不支持的模型: …` | `400` | `model` 不是当前可用的公开模型 ID |
+| `任务不存在` | `400` | `task_id` 无效或不属于当前账号 |
+| `渠道用量达到上限` | `503` | 当前容量不足，稍后重试 |
+| `<model> 暂不可用` / `服务暂不可用` | `503` | 该模型暂时不能调用 |
+
+创建成功后，任务仍可能在查询结果里变成 `failed`。这时接口 `code` 仍是 `20000`，失败原因在 `data.error_message`。
+
+## curl 示例
+
+下面示例用 `-i` 同时打出 HTTP 状态行和响应体。
+
+### 缺少 API Key
+
+HTTP `401`，`code` `401`。
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "一只猫在阳光下走动",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"缺少API密钥"}
+```
+
+### API Key 无效
+
+HTTP `401`，`code` `401`。
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_invalid' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "一只猫在阳光下走动"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"API密钥无效或已禁用"}
+```
+
+### 缺少必填字段 `model`
+
+HTTP `400`，响应体是纯文本。
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
+
+```http
+HTTP/2 400
+content-type: text/plain; charset=utf-8
+
+field "model" is not set
+```
+
+`POST /api/v1/images` 缺少 `model` 时同样返回 HTTP `400`。
+
+### 模型参数校验失败
+
+HTTP `400`，`code` `400`。
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"seedance-2.5 的 prompt 不能为空"}
+```
+
+### 不支持的模型
+
+HTTP `400`，`code` `400`。
+
+```bash
+curl -i -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "not-a-real-model",
+    "prompt": "一只猫在阳光下走动"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"不支持的视频模型: not-a-real-model"}
+```
+
+### 任务不存在
+
+HTTP `400`，`code` `400`。
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/videos/task_does_not_exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"任务不存在"}
+```
+
+### 余额不足、Key 额度用尽或限流
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"平台余额不足，请充值后重试"}
+```
+
+```http
+HTTP/2 403
+content-type: application/json; charset=utf-8
+
+{"code":403,"msg":"API密钥额度已用尽"}
+```
+
+```http
+HTTP/2 429
+content-type: application/json; charset=utf-8
+
+{"code":429,"msg":"请求过于频繁"}
+```
+
+### 模型暂不可用
+
+HTTP `503`，`code` `503`。
+
+```http
+HTTP/2 503
+content-type: application/json; charset=utf-8
+
+{"code":503,"msg":"seedance-2.5 暂不可用"}
+```
+
+```http
+HTTP/2 503
+content-type: application/json; charset=utf-8
+
+{"code":503,"msg":"渠道用量达到上限"}
+```
+
+### Files：文件不存在
+
+鉴权通过后，Files 使用 HTTP `404`。
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/files/file-does-not-exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json
+
+{"error":{"message":"文件不存在","type":"invalid_request_error"}}
+```
+
+Files 在缺少 API Key 时返回 HTTP `401` 和 `{"code":401,"msg":"缺少API密钥"}`。

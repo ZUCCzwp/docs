@@ -52,3 +52,34 @@ curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
   }
 }
 ```
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

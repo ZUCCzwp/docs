@@ -14,7 +14,7 @@ This endpoint accepts `claude-opus-5-5` only. Use [Chat Completions](/en/api-ref
 </Info>
 
 <Note>
-A successful call returns the **Messages JSON or SSE body**. Platform errors (auth, balance, validation) use `{ "code", "msg" }` with HTTP 200.
+A successful call returns the **Messages JSON or SSE body**. Platform errors still use `{ "code", "msg" }`: validation failures return HTTP `400`, auth failures return HTTP `401`, insufficient balance returns HTTP `402`, rate limiting returns HTTP `429`, and a temporarily unavailable model returns HTTP `503`.
 </Note>
 
 ### Authentication
@@ -130,8 +130,66 @@ Ensure your JimiCoin balance is above 0. Check [Query user account balance](/en/
 
 | Situation | Behavior |
 | :--- | :--- |
-| Missing / invalid API key | `{ "code": …, "msg": "…" }` |
-| Any model other than `claude-opus-5-5` | `msg` says only `claude-opus-5-5` is supported |
-| Insufficient balance | Error message in `msg` |
+| Missing / invalid API key | HTTP `401`, `{ "code": 401, "msg" }` |
+| Any model other than `claude-opus-5-5` | HTTP `400`, `code` `400`, `msg` says only `claude-opus-5-5` is supported |
+| Insufficient balance | HTTP `402`, `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
 | Calling this model on Chat Completions or Responses | `msg` points to this endpoint |
 | Model error | Upstream HTTP status and body returned when available |
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Field validation failed:
+
+```json
+{
+  "code": 400,
+  "msg": "messages 不能为空"
+}
+```
+
+Insufficient balance:
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API key quota exhausted:
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

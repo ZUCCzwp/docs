@@ -3453,11 +3453,119 @@
         },
         "responses": {
           "200": {
-            "description": "Task created successfully",
+            "description": "任务已创建。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "seedance-2.5 的 prompt 不能为空"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的视频模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "seedance-2.5 暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -3498,11 +3606,84 @@
         ],
         "responses": {
           "200": {
-            "description": "Task status and result",
+            "description": "返回任务状态。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "任务不存在。HTTP 与 JSON code 均为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "task_not_found": {
+                    "summary": "任务不存在",
+                    "value": {
+                      "code": 400,
+                      "msg": "任务不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "seedance-2.5 暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -3771,11 +3952,130 @@
         },
         "responses": {
           "200": {
-            "description": "任务创建成功",
+            "description": "任务已创建。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ImageGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "img_task_123",
+                    "status": "queued",
+                    "model": "gpt-image-2.6-flare",
+                    "created_at": 1710000000,
+                    "cost": 12
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -3811,11 +4111,84 @@
         ],
         "responses": {
           "200": {
-            "description": "任务状态和结果",
+            "description": "返回任务状态。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "任务不存在。HTTP 与 JSON code 均为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "task_not_found": {
+                    "summary": "任务不存在",
+                    "value": {
+                      "code": 400,
+                      "msg": "任务不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -3912,6 +4285,20 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       }
@@ -3956,6 +4343,79 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "file 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3984,6 +4444,60 @@
                         "used_coin": 20.3,
                         "available": 80.2
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
                     }
                   }
                 }
@@ -4019,6 +4533,60 @@
                         "available_quota": 879.5,
                         "unlimited": false
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
                     }
                   }
                 }
@@ -4074,6 +4642,79 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "任务不存在。HTTP 与 JSON code 均为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "task_not_found": {
+                    "summary": "任务不存在",
+                    "value": {
+                      "code": 400,
+                      "msg": "任务不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4100,6 +4741,107 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OpenAIImageSyncResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4132,6 +4874,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "image 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4161,6 +5004,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "图片不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4187,6 +5131,107 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RemoveBackgroundResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "image_url 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4226,6 +5271,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "image_url 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4252,6 +5398,107 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ImageUnderstandingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "请求中必须包含视频"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4308,6 +5555,107 @@
                         "status": "queued",
                         "error": null
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "fileUrl 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
                     }
                   }
                 }
@@ -4376,6 +5724,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "modelId 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4417,6 +5866,107 @@
                 "schema": {
                   "type": "string",
                   "description": "OpenAI 风格 SSE（data: {...}，以 data: [DONE] 结束）"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "messages 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4474,6 +6024,107 @@
         "responses": {
           "200": {
             "description": "Messages JSON，或 stream=true 时的 SSE"
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "messages 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4500,6 +6151,107 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SeedanceSpAssetUploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "url 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4532,6 +6284,79 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "任务不存在。HTTP 与 JSON code 均为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "not_found": {
+                    "summary": "任务不存在",
+                    "value": {
+                      "code": 400,
+                      "msg": "asset_id 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4558,6 +6383,79 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SeedanceSpAssetBatchStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "任务不存在。HTTP 与 JSON code 均为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "not_found": {
+                    "summary": "任务不存在",
+                    "value": {
+                      "code": 400,
+                      "msg": "asset_id 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4640,6 +6538,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4664,6 +6663,107 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4723,6 +6823,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "原任务不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4777,6 +6978,107 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "原任务不存在"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4822,11 +7124,127 @@
         },
         "responses": {
           "200": {
-            "description": "任务创建成功",
+            "description": "任务已创建。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "task_xxx",
+                    "status": "queued"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4928,11 +7346,127 @@
         },
         "responses": {
           "200": {
-            "description": "任务创建成功",
+            "description": "任务已创建。成功时 code 为 20000。",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VideoGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "task_xxx",
+                    "status": "queued"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "原任务 task_id 不能为空"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -5007,6 +7541,107 @@
         "responses": {
           "200": {
             "description": "Responses JSON；stream=true 时为 SSE"
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "input 不能为空"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -5116,7 +7751,61 @@
         },
         "responses": {
           "200": {
-            "description": "返回含 id 的 File 对象"
+            "description": "返回含 id 的 File 对象",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": "file-abc123",
+                  "object": "file",
+                  "bytes": 102400,
+                  "created_at": 1797410000,
+                  "filename": "clip.mp4",
+                  "purpose": "user_data",
+                  "status": "processed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "缺少 file 或请求无法解析",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "file 不能为空",
+                    "type": "invalid_request_error"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       },
@@ -5135,6 +7824,34 @@
         "responses": {
           "200": {
             "description": "文件列表"
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       }
@@ -5213,6 +7930,47 @@
         "responses": {
           "200": {
             "description": "文件对象"
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文件不存在",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "文件不存在",
+                    "type": "invalid_request_error"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       },
@@ -5232,6 +7990,47 @@
         "responses": {
           "200": {
             "description": "已删除"
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文件不存在",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "文件不存在",
+                    "type": "invalid_request_error"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       }
@@ -5293,6 +8092,47 @@
         "responses": {
           "200": {
             "description": "文件字节"
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文件不存在",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "message": "文件不存在",
+                    "type": "invalid_request_error"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
         }
       }
@@ -8881,6 +11721,19 @@
           }
         },
         "additionalProperties": true
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
+          }
+        }
       }
     },
     "securitySchemes": {

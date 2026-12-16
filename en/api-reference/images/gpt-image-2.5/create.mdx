@@ -148,3 +148,61 @@ Statuses: `queued` → `processing` → `completed` / `failed`. Read `data.resul
 - [GPT Image 2.5 Text-to-Image](/en/api-reference/images/gpt-image-2.5/generations) (sync)
 - [GPT Image 2.5 Edit Image](/en/api-reference/images/gpt-image-2.5/edits) (sync)
 - [GPT Image 2 Image Generation](/en/api-reference/images/create) (`gpt-image-2` async)
+
+## Error examples
+
+On failure, the HTTP status matches the JSON `code`. See [Error codes](/en/api-reference/common/errors). You can also switch the response example on the right.
+
+Missing API key:
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+Field validation failed:
+
+```json
+{
+  "code": 400,
+  "msg": "prompt 与参考图至少填一项"
+}
+```
+
+Insufficient balance:
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API key quota exhausted:
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+Too many requests:
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+Service temporarily unavailable:
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

@@ -63,3 +63,19 @@ curl -sS https://api.viraltok.ai/api/v1/files \
 | `DELETE` | `/api/v1/files/{file_id}` | 删除文件 |
 
 文件仅当前账号可见。删除后，对应 `file_id` 不能再用于 `video_read`。
+
+## 错误示例
+
+缺少 API Key 时返回 HTTP `401`，JSON `code` 也是 `401`。鉴权通过后，文件不存在返回 HTTP `404`。更多说明见 [错误码](/zh/api-reference/common/errors)。
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/files/file-does-not-exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json
+
+{"error":{"message":"文件不存在","type":"invalid_request_error"}}
+```

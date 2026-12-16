@@ -61,3 +61,14 @@ Response example:
   }
 }
 ```
+
+## Error examples
+
+This endpoint does not require an API key. Too many requests return HTTP `429`. See [Error codes](/en/api-reference/common/errors).
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```

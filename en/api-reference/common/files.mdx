@@ -63,3 +63,19 @@ Video understanding accepts common video formats such as `.mp4`, `.mov`, and `.w
 | `DELETE` | `/api/v1/files/{file_id}` | Delete a file |
 
 Files are visible only to the owning account. After deletion, the `file_id` can no longer be used with `video_read`.
+
+## Error examples
+
+A missing API key returns HTTP `401` with `code` `401`. After authentication, a missing file returns HTTP `404`. See [Error codes](/en/api-reference/common/errors).
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/files/file-does-not-exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json
+
+{"error":{"message":"文件不存在","type":"invalid_request_error"}}
+```

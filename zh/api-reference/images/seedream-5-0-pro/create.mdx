@@ -125,3 +125,61 @@ curl -X GET 'https://api.viraltok.ai/api/v1/images/{task_id}' \
 <Note>
 图片结果 URL 保存约 **3 天**，请及时转存。
 </Note>
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+参数校验失败：
+
+```json
+{
+  "code": 400,
+  "msg": "prompt 与参考图至少填一项"
+}
+```
+
+余额不足：
+
+```json
+{
+  "code": 402,
+  "msg": "平台余额不足，请充值后重试"
+}
+```
+
+API Key 额度已用尽：
+
+```json
+{
+  "code": 403,
+  "msg": "API密钥额度已用尽"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
+```

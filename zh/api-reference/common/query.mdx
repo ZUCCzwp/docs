@@ -47,6 +47,20 @@ openapi: 'GET /api/v1/videos/{taskId}'
 | `completed` | **成功**。视频生成完成。 | `100` | 此时可在 `result.video_url` 获取生成的视频下载链接。视频翻译任务若开启字幕，另有 `result.caption_url`。 |
 | `failed` | **失败**。视频生成任务运行出错。 | `0` | 可以在 `error_message` 字段中查看具体的失败原因。 |
 
+查询请求本身失败时，请看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。
+
+```bash
+curl -i 'https://api.viraltok.ai/api/v1/videos/task_does_not_exist' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"任务不存在"}
+```
+
 ### 状态机展示
 
 ```mermaid
@@ -65,4 +79,44 @@ graph TD
     class processing processing;
     class completed completed;
     class failed failed;
+```
+
+## 错误示例
+
+失败时 HTTP 状态码与 JSON `code` 相同。完整对照见 [错误码](/zh/api-reference/common/errors)。右侧响应示例可切换查看这些状态码。
+
+缺少 API Key：
+
+```json
+{
+  "code": 401,
+  "msg": "缺少API密钥"
+}
+```
+
+任务不存在：
+
+```json
+{
+  "code": 400,
+  "msg": "任务不存在"
+}
+```
+
+请求过于频繁：
+
+```json
+{
+  "code": 429,
+  "msg": "请求过于频繁"
+}
+```
+
+服务暂不可用：
+
+```json
+{
+  "code": 503,
+  "msg": "服务暂不可用"
+}
 ```

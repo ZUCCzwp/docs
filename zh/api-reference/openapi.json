@@ -6913,8 +6913,7 @@
               }
             }
           }
-        },
-        "description": "兼容别名，推荐改用 `POST /api/v1/images`。"
+        }
       }
     },
     "/api/v1/midjourney/generations/upscale": {

@@ -36,10 +36,12 @@ Content-Type: application/json
 | :--- | :--- |
 | `gpt-5.6-sol` | Default when `model` is omitted |
 | `gpt-5.6-terra` | GPT-5.6 Terra tier |
+| `gpt-6.3-astra` | GPT-6.3 Astra flagship tier |
 | `claude-sonnet-5` | Claude Sonnet tier |
 | `deepseek-v4.1-flash` | DeepSeek V4.1 Flash |
 
 Aliases `gpt-5.6`, `gpt5.6-sol`, and `gpt-5.6sol` normalize to `gpt-5.6-sol`.
+Aliases `gpt-6.3`, `gpt6.3-astra`, and `gpt-6.3astra` normalize to `gpt-6.3-astra`.
 Aliases `deepseek-flash` and `deepseek-4.1-flash` normalize to `deepseek-v4.1-flash`.
 
 `claude-opus-5-5` is not available here. Use [Messages](/en/api-reference/chat/messages).
@@ -132,6 +134,11 @@ Token buckets:
 | **Cache read** | `prompt_tokens_details.cached_tokens` | `cache_ratio` / 1M |
 | **Cache write** | `prompt_tokens_details.cache_write_tokens` | `cache_write_ratio` / 1M |
 | **Output** | `completion_tokens` | `output_ratio` / 1M |
+
+`gpt-6.3-astra` extra rules:
+
+- If a request’s input tokens (including cache reads and writes) exceed **272,000**, long-context rates apply to the entire request: input, cache read, and cache write are **2×** the short-context rates, and output is **1.5×**.
+- Default cache writes use the 30-minute rate (`cache_write_ratio`). A 12-hour cache write is **2×** that rate. On Responses, set `prompt_cache_options.ttl` to `12h`. When usage includes `cache_write_tokens_details.ttl_12h_tokens`, those tokens bill at the 12-hour rate.
 
 Formula:
 

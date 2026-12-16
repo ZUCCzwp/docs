@@ -1,4 +1,21 @@
 
+## 2026-12-16 - Task: 新增 GPT-6.3 Astra 公开模型说明
+
+### What was done
+
+- Chat Completions 中英文页、Codex / Claude Code 模型表、`llms.txt` 与两个 `openapi.json` 增加公开模型 ID `gpt-6.3-astra`。
+- 计费说明补充：输入超过 272,000 token 时整单长上下文计价；12 小时缓存写为 30 分钟档的 2 倍。
+
+### Testing
+
+- 对照公开模型 ID 与 Chat Completions 计费分段检查中英文文档。
+- 未运行 Mintlify 构建或预览。
+
+### Notes
+
+- 公开单价以模型目录为准。
+- 回滚方式：还原本次改动的 `completions.mdx`、集成页、`llms.txt`、两个 `openapi.json` 与本记录。
+
 ## 2026-11-23 - Task: 更新 Seedance 2.0 Fast 公开文档
 
 ### What was done

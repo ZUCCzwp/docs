@@ -36,10 +36,12 @@ Content-Type: application/json
 | :--- | :--- |
 | `gpt-5.6-sol` | 省略 `model` 时的默认值 |
 | `gpt-5.6-terra` | GPT-5.6 Terra 档位 |
+| `gpt-6.3-astra` | GPT-6.3 Astra 旗舰档位 |
 | `claude-sonnet-5` | Claude Sonnet 档位 |
 | `deepseek-v4.1-flash` | DeepSeek V4.1 Flash |
 
 别名 `gpt-5.6`、`gpt5.6-sol`、`gpt-5.6sol` 会归一化为 `gpt-5.6-sol`。
+别名 `gpt-6.3`、`gpt6.3-astra`、`gpt-6.3astra` 会归一化为 `gpt-6.3-astra`。
 别名 `deepseek-flash`、`deepseek-4.1-flash` 会归一化为 `deepseek-v4.1-flash`。
 
 `claude-opus-5-5` 不走本接口，请使用 [Messages](/zh/api-reference/chat/messages)。
@@ -132,6 +134,11 @@ Token 分段：
 | **缓存读** | `prompt_tokens_details.cached_tokens` | `cache_ratio` / 1M |
 | **缓存写** | `prompt_tokens_details.cache_write_tokens` | `cache_write_ratio` / 1M |
 | **输出** | `completion_tokens` | `output_ratio` / 1M |
+
+`gpt-6.3-astra` 额外规则：
+
+- 单次请求输入 token（含缓存读/写）超过 **272,000** 时，整单按长上下文计价：输入、缓存读、缓存写为短上下文档的 **2** 倍，输出为 **1.5** 倍。
+- 默认缓存写按 30 分钟档（`cache_write_ratio`）。12 小时缓存写为该档 **2** 倍。Responses 可设置 `prompt_cache_options.ttl` 为 `12h`；若 usage 返回 `cache_write_tokens_details.ttl_12h_tokens`，按该数量计 12 小时档。
 
 公式：
 

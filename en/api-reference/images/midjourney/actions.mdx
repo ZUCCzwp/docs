@@ -1,10 +1,32 @@
 ---
 title: 'Midjourney follow-up actions'
-openapi: 'POST /api/v1/midjourney/generations/upscale'
+openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash Upscale
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "midjourney", "action": "upscale", "task_id": "task_xxx", "index": 1, "speed": "fast"}'
+```
+
+```bash Blend
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "action": "blend",
+    "images": ["https://example.com/a.png", "https://example.com/b.png"],
+    "size": "16:9",
+    "speed": "fast"
+  }'
+```
+</RequestExample>
+
 <Note>
-**Compatibility note**: Legacy `/api/open-api/v1/midjourney/...` still works and matches `/api/v1/midjourney/...`.
+**Compatibility note**: Legacy `/api/v1/midjourney/generations/...` and `/api/open-api/v1/midjourney/...` still work. Prefer `POST /api/v1/images` and set `action`.
 </Note>
 
 Run upscale, variation, zoom, pan, inpaint, blend, describe, edits, and remix against a completed Imagine task (or standalone for Blend / Describe / Edits). Each call returns a new `task_id`. Poll [Query image task](/en/api-reference/images/query) (`GET /api/v1/images/{taskId}`). Describe results are returned in `result.descriptions`.
@@ -13,24 +35,26 @@ Run upscale, variation, zoom, pan, inpaint, blend, describe, edits, and remix ag
 Pass the platform `task_id` (`task_...`). The service maps it automatically.
 </Note>
 
-## Endpoints
+## Actions
 
-| Action | Path | Billing | Notes |
+Preferred endpoint: `POST /api/v1/images` with `model=midjourney`.
+
+| Action | `action` | Billing | Notes |
 |------|------|------|------|
-| Blend | `POST /api/v1/midjourney/generations/blend` | `midjourney` | 2–4 images, no `prompt` |
-| Describe | `POST /api/v1/midjourney/generations/describe` | `midjourney` | 1 image → 4 prompt descriptions |
-| Edits | `POST /api/v1/midjourney/generations/edits` | `midjourney` | Edit an image with a prompt |
-| Upscale | `POST /api/v1/midjourney/generations/upscale` | `midjourney` | Select a single image (U1–U4) |
-| Variation | `POST /api/v1/midjourney/generations/variation` | `midjourney` | 4 new variations (V1–V4) |
-| High variation | `POST /api/v1/midjourney/generations/high-variation` | `midjourney` | Strong variation on an upscaled image |
-| Low variation | `POST /api/v1/midjourney/generations/low-variation` | `midjourney` | Subtle variation on an upscaled image |
-| Reroll | `POST /api/v1/midjourney/generations/reroll` | `midjourney` | Regenerate the 4-image grid |
-| Zoom | `POST /api/v1/midjourney/generations/zoom` | `midjourney` | Outpaint (`zoom_ratio`: `1.5` or `2`) |
-| Pan | `POST /api/v1/midjourney/generations/pan` | `midjourney` | Extend `up` / `down` / `left` / `right` |
-| Inpaint | `POST /api/v1/midjourney/generations/inpaint` | `midjourney` | Enters `status=modal` |
-| Modal | `POST /api/v1/midjourney/generations/modal` | `midjourney` | Submit `prompt` and `mask` for inpaint |
-| Remix strong | `POST /api/v1/midjourney/generations/remix-strong` | `midjourney` | v8.1 / v8.2 only |
-| Remix subtle | `POST /api/v1/midjourney/generations/remix-subtle` | `midjourney` | v8.1 / v8.2 only |
+| Blend | `blend` | `midjourney` | 2–4 images, no `prompt` |
+| Describe | `describe` | `midjourney` | 1 image → 4 prompt descriptions |
+| Edits | `edits` | `midjourney` | Edit an image with a prompt |
+| Upscale | `upscale` | `midjourney` | Select a single image (U1–U4) |
+| Variation | `variation` | `midjourney` | 4 new variations (V1–V4) |
+| High variation | `high_variation` | `midjourney` | Strong variation on an upscaled image |
+| Low variation | `low_variation` | `midjourney` | Subtle variation on an upscaled image |
+| Reroll | `reroll` | `midjourney` | Regenerate the 4-image grid |
+| Zoom | `zoom` | `midjourney` | Outpaint (`zoom_ratio`: `1.5` or `2`) |
+| Pan | `pan` | `midjourney` | Extend `up` / `down` / `left` / `right` |
+| Inpaint | `inpaint` | `midjourney` | Enters `status=modal` |
+| Modal | `modal` | `midjourney` | Submit `prompt` and `mask` for inpaint |
+| Remix strong | `remix_strong` | `midjourney` | v8.1 / v8.2 only |
+| Remix subtle | `remix_subtle` | `midjourney` | v8.1 / v8.2 only |
 
 The table shows the regular price; `fast` uses the same price, and `speed=turbo` bills as `midjourney-turbo`. See the [billing reference](/en/api-reference/images/midjourney/create#billing-reference).
 
@@ -38,6 +62,8 @@ The table shows the regular price; `fast` uses the same price, and `speed=turbo`
 
 | Field | Type | Description |
 |------|------|------|
+| `model` | string | Set to `midjourney` |
+| `action` | string | See the table above |
 | `task_id` | string | Completed parent task ID |
 | `index` | int | Image slot `1`–`4` |
 | `custom_id` | string | `buttons[].customId` from the query result (takes precedence over `index`) |
@@ -48,19 +74,21 @@ The table shows the regular price; `fast` uses the same price, and `speed=turbo`
 ### Upscale
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/upscale' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
-  -d '{"task_id": "task_xxx", "index": 1, "speed": "fast"}'
+  -d '{"model": "midjourney", "action": "upscale", "task_id": "task_xxx", "index": 1, "speed": "fast"}'
 ```
 
 ### Blend
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/blend' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "blend",
     "images": ["https://example.com/a.png", "https://example.com/b.png"],
     "size": "16:9",
     "speed": "fast"
@@ -70,17 +98,17 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/blend' \
 ### Zoom / Pan
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/zoom' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
-  -d '{"task_id": "task_upscaled_xxx", "zoom_ratio": 2, "speed": "fast"}'
+  -d '{"model": "midjourney", "action": "zoom", "task_id": "task_upscaled_xxx", "zoom_ratio": 2, "speed": "fast"}'
 ```
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/pan' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
-  -d '{"task_id": "task_upscaled_xxx", "direction": "right", "speed": "fast"}'
+  -d '{"model": "midjourney", "action": "pan", "task_id": "task_upscaled_xxx", "direction": "right", "speed": "fast"}'
 ```
 
 ## Error examples

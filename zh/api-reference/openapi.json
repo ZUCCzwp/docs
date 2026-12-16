@@ -2876,7 +2876,7 @@
     "/api/open-api/v1/midjourney/generations": {
       "post": {
         "summary": "创建 Midjourney Imagine 任务",
-        "description": "兼容别名，推荐改用 `/api/v1/midjourney/generations`。 创建 Midjourney 文生图 / 垫图任务。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
+        "description": "兼容别名，推荐改用 `POST /api/v1/images`。 创建 Midjourney 文生图 / 垫图任务。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
         "operationId": "createMidjourneyGenerations",
         "requestBody": {
           "required": true,
@@ -2927,7 +2927,7 @@
             }
           }
         },
-        "description": "兼容别名，推荐改用 `/api/v1/midjourney/generations/imagine`。"
+        "description": "兼容别名，推荐改用 `POST /api/v1/images`。"
       }
     },
     "/api/open-api/v1/midjourney/generations/upscale": {
@@ -2955,13 +2955,13 @@
             }
           }
         },
-        "description": "兼容别名，推荐改用 `/api/v1/midjourney/generations/upscale`。"
+        "description": "兼容别名，推荐改用 `POST /api/v1/images`。"
       }
     },
     "/api/open-api/v1/midjourney/generations/video": {
       "post": {
         "summary": "创建 Midjourney 图生视频任务",
-        "description": "兼容别名，推荐改用 `/api/v1/midjourney/generations/video`。 创建 Midjourney 图生视频任务。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
+        "description": "兼容别名，推荐改用 `POST /api/v1/videos`。 创建 Midjourney 图生视频任务。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
         "operationId": "createMidjourneyVideo",
         "requestBody": {
           "content": {
@@ -2989,7 +2989,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "创建视频",
-        "description": "统一异步视频创建入口。",
+        "description": "统一异步视频创建入口。Midjourney 图生视频将 model 设为 midjourney-video 或 midjourney-video-720p。",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -3134,6 +3134,34 @@
                     "type": "boolean",
                     "description": "gemini-omni-1.2 是否在提交前做内容审核，默认 false。"
                   },
+                  "task_id": {
+                    "type": "string",
+                    "description": "midjourney-video 复用已完成 Imagine 任务时传入，与 images 二选一。"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "midjourney-video 配合 task_id 选择第几张图，范围 1–4。"
+                  },
+                  "video_type": {
+                    "type": "string",
+                    "description": "midjourney-video：vid_1.1_i2v_480 或 vid_1.1_i2v_720。"
+                  },
+                  "motion": {
+                    "type": "string",
+                    "description": "midjourney-video 运动幅度：low / high。"
+                  },
+                  "batch_size": {
+                    "type": "integer",
+                    "description": "midjourney-video 一次生成条数：1 / 2 / 4。"
+                  },
+                  "end_url": {
+                    "type": "string",
+                    "description": "midjourney-video 结束帧图片 URL。"
+                  },
+                  "animate_mode": {
+                    "type": "string",
+                    "description": "midjourney-video：manual / auto。"
+                  },
                   "seconds": {
                     "type": "integer",
                     "description": "gemini-omni-1.2 的 duration 别名。同时传入时必须相等。"
@@ -3141,6 +3169,17 @@
                 }
               },
               "examples": {
+                "midjourney_video": {
+                  "summary": "Midjourney 图生视频",
+                  "value": {
+                    "model": "midjourney-video-720p",
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": ["https://example.com/cat.png"],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                },
                 "default": {
                   "summary": "创建数字人任务",
                   "value": {
@@ -3694,7 +3733,7 @@
     "/api/v1/images": {
       "post": {
         "summary": "创建图片",
-        "description": "统一异步图片创建入口。",
+        "description": "统一异步图片创建入口。Midjourney 将 model 设为 midjourney，并用 action 指定 Imagine 或二次操作。",
         "operationId": "createImageV1",
         "requestBody": {
           "required": true,
@@ -3898,6 +3937,34 @@
                     "type": "boolean",
                     "description": "doubao-seedream-5-5 是否添加水印，默认 false。"
                   },
+                  "action": {
+                    "type": "string",
+                    "description": "midjourney 动作。省略时按 imagine。二次操作如 upscale、variation、blend、describe、edits、zoom、pan、inpaint、modal。"
+                  },
+                  "speed": {
+                    "type": "string",
+                    "description": "midjourney 速度：relax / fast / turbo。"
+                  },
+                  "version": {
+                    "type": "string",
+                    "description": "midjourney 主版本，如 8.2、7、6.1。"
+                  },
+                  "task_id": {
+                    "type": "string",
+                    "description": "midjourney 二次操作的父任务 ID。"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "midjourney 选择第几张图，范围 1–4。"
+                  },
+                  "custom_id": {
+                    "type": "string",
+                    "description": "midjourney 查询结果 buttons[].customId。"
+                  },
+                  "niji": {
+                    "type": "boolean",
+                    "description": "midjourney Niji 动漫模式。"
+                  },
                   "aspect_ratio": {
                     "type": "string",
                     "description": "画面比例（推荐）；ratio/size 为别名"
@@ -3905,6 +3972,16 @@
                 }
               },
               "examples": {
+                "midjourney_imagine": {
+                  "summary": "Midjourney Imagine",
+                  "value": {
+                    "model": "midjourney",
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                },
                 "gpt_image_26_flare": {
                   "summary": "GPT Image 2.6 Flare",
                   "value": {
@@ -6533,7 +6610,7 @@
     "/api/v1/midjourney/generations": {
       "post": {
         "summary": "创建 Midjourney Imagine 任务",
-        "description": "创建 Midjourney 文生图 / 垫图任务。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
+        "description": "兼容别名，推荐改用 POST /api/v1/images，model=midjourney。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
         "operationId": "createMidjourneyGenerationsV1",
         "x-codeSamples": [
           {
@@ -6713,6 +6790,7 @@
     "/api/v1/midjourney/generations/imagine": {
       "post": {
         "summary": "创建 Midjourney Imagine 任务（显式入口）",
+        "description": "兼容别名，推荐改用 POST /api/v1/images，model=midjourney。提交成功后使用 GET /api/v1/images/{taskId} 查询结果。",
         "operationId": "createMidjourneyImagineV1",
         "requestBody": {
           "content": {
@@ -6836,13 +6914,13 @@
             }
           }
         },
-        "description": "推荐 `POST /api/v1/midjourney/generations/imagine`。"
+        "description": "兼容别名，推荐改用 `POST /api/v1/images`。"
       }
     },
     "/api/v1/midjourney/generations/upscale": {
       "post": {
         "summary": "Midjourney 放大选图",
-        "description": "对已完成的 Midjourney 任务执行放大选图（Upscale），也可按需调用 `/variation`、`/zoom`、`/pan`、`/blend`、`/edits`、`/inpaint` 等二次操作。",
+        "description": "兼容别名，推荐改用 POST /api/v1/images，model=midjourney 且 action=upscale。其他二次操作同样走统一入口并设置对应 action。",
         "operationId": "createMidjourneyUpscaleV1",
         "x-codeSamples": [
           {
@@ -6998,7 +7076,7 @@
     "/api/v1/midjourney/generations/video": {
       "post": {
         "summary": "创建 Midjourney 图生视频任务",
-        "description": "创建 Midjourney 图生视频任务。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
+        "description": "兼容别名，推荐改用 POST /api/v1/videos，model=midjourney-video。提交成功后使用 GET /api/v1/videos/{taskId} 查询结果。",
         "operationId": "createMidjourneyVideoV1",
         "x-codeSamples": [
           {

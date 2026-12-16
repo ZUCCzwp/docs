@@ -1,16 +1,46 @@
 ---
 title: 'Create Midjourney image-to-video'
-openapi: 'POST /api/v1/midjourney/generations/video'
+openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 720p image-to-video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-video-720p",
+    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+    "images": ["https://example.com/cat.png"],
+    "motion": "high",
+    "batch_size": 1,
+    "video_type": "vid_1.1_i2v_720"
+  }'
+```
+
+```bash Reuse Imagine task
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-video",
+    "task_id": "task_xxx",
+    "index": 1,
+    "animate_mode": "auto",
+    "batch_size": 1,
+    "video_type": "vid_1.1_i2v_480"
+  }'
+```
+</RequestExample>
+
 <Note>
-**Compatibility note**: Legacy `/api/open-api/v1/midjourney/...` still works and matches `/api/v1/midjourney/...`.
+**Compatibility note**: Legacy `/api/v1/midjourney/generations/video` and `/api/open-api/v1/midjourney/generations/video` still work. Prefer `POST /api/v1/videos`.
 </Note>
 
 Create an async Midjourney **image-to-video** task (~5s). Text-only video is not supported; provide either a first-frame image (`images`) or a completed Imagine `task_id`.
 
 <Note>
-Endpoint: `POST /api/v1/midjourney/generations/video`.
+Endpoint: `POST /api/v1/videos`. Set `model` to `midjourney-video`. For 720p, use `midjourney-video-720p` or `video_type=vid_1.1_i2v_720`.
 
 Poll [Query video task](/en/api-reference/common/query) (`GET /api/v1/videos/{taskId}`) for `result.video_url` / `result.video_urls`.
 </Note>
@@ -28,6 +58,7 @@ Poll [Query video task](/en/api-reference/common/query) (`GET /api/v1/videos/{ta
 
 | Field | Type | Required | Description |
 |------|------|------|------|
+| `model` | string | yes | `midjourney-video` or `midjourney-video-720p` |
 | `images` | string[] | conditional | First-frame image URL (1 image); mutually exclusive with `task_id` |
 | `task_id` | string | conditional | Completed Imagine task ID; mutually exclusive with `images` |
 | `prompt` | string | no | Motion prompt (required if `task_id` is not provided) |
@@ -43,10 +74,11 @@ Poll [Query video task](/en/api-reference/common/query) (`GET /api/v1/videos/{ta
 ### 1. First-frame image-to-video (720p)
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney-video-720p",
     "prompt": "the cat slowly turns its head to the camera, gentle breeze",
     "images": ["https://example.com/cat.png"],
     "motion": "high",
@@ -58,10 +90,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
 ### 2. Reuse a completed Imagine task
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney-video",
     "task_id": "task_xxx",
     "index": 1,
     "animate_mode": "auto",

@@ -1,16 +1,46 @@
 ---
 title: '创建 Midjourney 图生视频'
-openapi: 'POST /api/v1/midjourney/generations/video'
+openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 720p 图生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-video-720p",
+    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+    "images": ["https://example.com/cat.png"],
+    "motion": "high",
+    "batch_size": 1,
+    "video_type": "vid_1.1_i2v_720"
+  }'
+```
+
+```bash 复用 Imagine 任务
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-video",
+    "task_id": "task_xxx",
+    "index": 1,
+    "animate_mode": "auto",
+    "batch_size": 1,
+    "video_type": "vid_1.1_i2v_480"
+  }'
+```
+</RequestExample>
+
 <Note>
-**备注（兼容路径）**：旧前缀 `/api/open-api/v1/midjourney/...` 仍可用，行为与 `/api/v1/midjourney/...` 相同。
+**备注（兼容路径）**：旧路径 `/api/v1/midjourney/generations/video` 与 `/api/open-api/v1/midjourney/generations/video` 仍可用。新接入请使用 `POST /api/v1/videos`。
 </Note>
 
 创建 Midjourney **图生视频**异步任务。单条视频时长固定约 **5 秒**，不支持纯文生视频，必须提供首帧图片或复用已完成的 Imagine 任务。
 
 <Note>
-接口：`POST /api/v1/midjourney/generations/video`。
+接口：`POST /api/v1/videos`。将 `model` 设为 `midjourney-video`；720p 可用 `midjourney-video-720p` 或 `video_type=vid_1.1_i2v_720`。
 
 提交成功后请使用 [查询视频任务](/zh/api-reference/common/query) 轮询结果：`GET /api/v1/videos/{taskId}`，完成后读取 `result.video_url` / `result.video_urls`。
 </Note>
@@ -28,6 +58,7 @@ openapi: 'POST /api/v1/midjourney/generations/video'
 
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
+| `model` | string | 是 | `midjourney-video` 或 `midjourney-video-720p` |
 | `images` | string[] | △ | 首帧图片 URL（1 张）；与 `task_id` 二选一（也可用 `image_urls`） |
 | `task_id` | string | △ | 复用已完成的 Imagine 任务 ID；与 `images` 二选一 |
 | `prompt` | string | 否 | 运镜与动作描述；为空时需提供 `task_id` |
@@ -43,10 +74,11 @@ openapi: 'POST /api/v1/midjourney/generations/video'
 ### 1. 首帧图片生成 720p 视频
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney-video-720p",
     "prompt": "the cat slowly turns its head to the camera, gentle breeze",
     "images": ["https://example.com/cat.png"],
     "motion": "high",
@@ -58,10 +90,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
 ### 2. 复用 Imagine 任务自动运镜
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney-video",
     "task_id": "task_xxx",
     "index": 1,
     "animate_mode": "auto",
@@ -73,10 +106,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
 ### 3. 起止帧模式（`images` + `end_url`）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/video' \
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney-video-720p",
     "prompt": "smooth camera zoom transitioning from dawn to starry night",
     "images": ["https://example.com/start.png"],
     "end_url": "https://example.com/end.png",

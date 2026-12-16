@@ -1,10 +1,38 @@
 ---
 title: 'Midjourney 二次操作'
-openapi: 'POST /api/v1/midjourney/generations/upscale'
+openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash 放大选图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "action": "upscale",
+    "task_id": "task_xxx",
+    "index": 1,
+    "speed": "fast"
+  }'
+```
+
+```bash 多图融合
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "action": "blend",
+    "images": ["https://example.com/a.png", "https://example.com/b.png"],
+    "size": "16:9",
+    "speed": "fast"
+  }'
+```
+</RequestExample>
+
 <Note>
-**备注（兼容路径）**：旧前缀 `/api/open-api/v1/midjourney/...` 仍可用，行为与 `/api/v1/midjourney/...` 相同。
+**备注（兼容路径）**：旧路径 `/api/v1/midjourney/generations/...` 与 `/api/open-api/v1/midjourney/...` 仍可用。新接入请使用 `POST /api/v1/images`，并用 `action` 指定操作。
 </Note>
 
 对已完成的 Imagine / Variation 任务执行放大、变体、扩图、局部重绘，或直接调用多图融合（Blend）、图生文（Describe）、图片编辑（Edits）。所有接口均返回新的 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询：`GET /api/v1/images/{taskId}`。Describe 完成后从 `result.descriptions` 读取反推提示词。
@@ -13,24 +41,26 @@ openapi: 'POST /api/v1/midjourney/generations/upscale'
 `task_id` 传本平台返回的任务 ID（`task_...`），系统会自动映射到对应的原任务。
 </Note>
 
-## 接口一览
+## 动作一览
 
-| 功能 | 路径 | 计费 | 说明 |
+统一入口：`POST /api/v1/images`，`model` 为 `midjourney`。
+
+| 功能 | `action` | 计费 | 说明 |
 |------|------|------|------|
-| 多图融合 | `POST /api/v1/midjourney/generations/blend` | `midjourney` | 2–4 张图融合，不支持 `prompt` |
-| 图生文 | `POST /api/v1/midjourney/generations/describe` | `midjourney` | 输入 1 张图反推 4 条英文提示词 |
-| 图片编辑 | `POST /api/v1/midjourney/generations/edits` | `midjourney` | 结合原图与提示词编辑画面 |
-| 放大选图 | `POST /api/v1/midjourney/generations/upscale` | `midjourney` | 从四宫格选出高清单图（U1–U4） |
-| 变体 | `POST /api/v1/midjourney/generations/variation` | `midjourney` | 基于选定图生成 4 张新变体（V1–V4） |
-| 强变体 | `POST /api/v1/midjourney/generations/high-variation` | `midjourney` | 对单图执行大幅度变体 |
-| 弱变体 | `POST /api/v1/midjourney/generations/low-variation` | `midjourney` | 对单图执行细微变体 |
-| 重新生成 | `POST /api/v1/midjourney/generations/reroll` | `midjourney` | 使用原提示词重新生成四宫格 |
-| 缩放扩图 | `POST /api/v1/midjourney/generations/zoom` | `midjourney` | 对单图向外扩图（1.5x / 2x） |
-| 平移扩图 | `POST /api/v1/midjourney/generations/pan` | `midjourney` | 向上 / 下 / 左 / 右延展画面 |
-| 局部重绘入口 | `POST /api/v1/midjourney/generations/inpaint` | `midjourney` | 触发局部重绘，任务进入 `status=modal` |
-| Modal 补参 | `POST /api/v1/midjourney/generations/modal` | `midjourney` | 提交局部重绘的 `prompt` 与 `mask` |
-| 强重塑 | `POST /api/v1/midjourney/generations/remix-strong` | `midjourney` | 仅 v8.1 / v8.2 |
-| 弱重塑 | `POST /api/v1/midjourney/generations/remix-subtle` | `midjourney` | 仅 v8.1 / v8.2 |
+| 多图融合 | `blend` | `midjourney` | 2–4 张图融合，不支持 `prompt` |
+| 图生文 | `describe` | `midjourney` | 输入 1 张图反推 4 条英文提示词 |
+| 图片编辑 | `edits` | `midjourney` | 结合原图与提示词编辑画面 |
+| 放大选图 | `upscale` | `midjourney` | 从四宫格选出高清单图（U1–U4） |
+| 变体 | `variation` | `midjourney` | 基于选定图生成 4 张新变体（V1–V4） |
+| 强变体 | `high_variation` | `midjourney` | 对单图执行大幅度变体 |
+| 弱变体 | `low_variation` | `midjourney` | 对单图执行细微变体 |
+| 重新生成 | `reroll` | `midjourney` | 使用原提示词重新生成四宫格 |
+| 缩放扩图 | `zoom` | `midjourney` | 对单图向外扩图（1.5x / 2x） |
+| 平移扩图 | `pan` | `midjourney` | 向上 / 下 / 左 / 右延展画面 |
+| 局部重绘入口 | `inpaint` | `midjourney` | 触发局部重绘，任务进入 `status=modal` |
+| Modal 补参 | `modal` | `midjourney` | 提交局部重绘的 `prompt` 与 `mask` |
+| 强重塑 | `remix_strong` | `midjourney` | 仅 v8.1 / v8.2 |
+| 弱重塑 | `remix_subtle` | `midjourney` | 仅 v8.1 / v8.2 |
 
 表中为普通价，`fast` 与此相同；`speed=turbo` 统一按 `midjourney-turbo` 计费（高于普通价）。完整对照见 [计费参考](/zh/api-reference/images/midjourney/create#计费参考)。
 
@@ -38,6 +68,8 @@ openapi: 'POST /api/v1/midjourney/generations/upscale'
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
+| `model` | string | 固定为 `midjourney` |
+| `action` | string | 见上表 |
 | `task_id` | string | 父任务 ID（须为 `completed` 状态） |
 | `index` | int | 选第几张，范围 `1`–`4` |
 | `custom_id` | string | 查询结果里 `buttons[].customId`，与 `index` 二选一，同时传入时 `custom_id` 优先 |
@@ -48,10 +80,12 @@ openapi: 'POST /api/v1/midjourney/generations/upscale'
 ### 1. 放大第 1 张（Upscale）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/upscale' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "upscale",
     "task_id": "task_xxx",
     "index": 1,
     "speed": "fast"
@@ -61,10 +95,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/upscale' \
 ### 2. 变体（Variation）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/variation' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "variation",
     "task_id": "task_xxx",
     "index": 3,
     "speed": "turbo"
@@ -76,10 +112,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/variation' \
 Blend 需要 2–4 张图，不支持 `prompt`。可用 `dimensions`：`SQUARE` / `PORTRAIT` / `LANDSCAPE`，若同时传 `size` 则 `size` 优先。
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/blend' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "blend",
     "images": [
       "https://example.com/a.png",
       "https://example.com/b.png"
@@ -92,10 +130,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/blend' \
 ### 4. 图生文（Describe）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/describe' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "describe",
     "images": ["https://example.com/reference.png"],
     "speed": "fast"
   }'
@@ -104,10 +144,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/describe' \
 ### 5. 图片编辑（Edits）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/edits' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "edits",
     "prompt": "replace the background with a modern kitchen, keep the product unchanged",
     "images": ["https://example.com/product.png"],
     "version": "8.1",
@@ -121,10 +163,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/edits' \
 - **Pan**：对已放大的单图调用，`direction` 为 `up` / `down` / `left` / `right`
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/zoom' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "zoom",
     "task_id": "task_upscaled_xxx",
     "zoom_ratio": 2,
     "speed": "fast"
@@ -132,10 +176,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/zoom' \
 ```
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/pan' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "pan",
     "task_id": "task_upscaled_xxx",
     "direction": "right",
     "speed": "fast"
@@ -144,14 +190,16 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/pan' \
 
 ### 7. 局部重绘（Inpaint + Modal）
 
-1. 对已放大的单图调用 `/api/v1/midjourney/generations/inpaint`，任务进入 `status=modal`
-2. 再调用 `/api/v1/midjourney/generations/modal`，提交 `task_id`、`prompt` 和 `mask`（遮罩图 Base64 或 URL）
+1. 对已放大的单图提交 `action=inpaint`，任务进入 `status=modal`
+2. 再提交 `action=modal`，带上 `task_id`、`prompt` 和 `mask`（遮罩图 Base64 或 URL）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/modal' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
+    "action": "modal",
     "task_id": "task_inpaint_xxx",
     "prompt": "a golden retriever wearing sunglasses",
     "mask": "data:image/png;base64,..."
@@ -161,10 +209,10 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations/modal' \
 ## 典型工作流
 
 ```text
-POST /api/v1/midjourney/generations
+POST /api/v1/images  model=midjourney
   → GET /api/v1/images/{taskId} 至 completed
-  → /upscale（选单图）或 /variation / /reroll
-  → 单图可继续 /zoom、/pan、/inpaint（再 /modal）或转图生视频
+  → action=upscale（选单图）或 variation / reroll
+  → 单图可继续 zoom、pan、inpaint（再 modal）或转 POST /api/v1/videos
 ```
 
 ## 错误示例

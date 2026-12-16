@@ -2876,7 +2876,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create video",
-        "description": "Unified async video create.",
+        "description": "Unified async video create. For Midjourney image-to-video set model to midjourney-video or midjourney-video-720p.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -3021,6 +3021,34 @@
                     "type": "boolean",
                     "description": "gemini-omni-1.2 content check before submit. Defaults to false."
                   },
+                  "task_id": {
+                    "type": "string",
+                    "description": "Completed Imagine task ID for midjourney-video. Mutually exclusive with images."
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "midjourney-video slot 1-4 when using task_id."
+                  },
+                  "video_type": {
+                    "type": "string",
+                    "description": "midjourney-video: vid_1.1_i2v_480 or vid_1.1_i2v_720."
+                  },
+                  "motion": {
+                    "type": "string",
+                    "description": "midjourney-video motion: low / high."
+                  },
+                  "batch_size": {
+                    "type": "integer",
+                    "description": "midjourney-video batch size: 1 / 2 / 4."
+                  },
+                  "end_url": {
+                    "type": "string",
+                    "description": "midjourney-video end-frame image URL."
+                  },
+                  "animate_mode": {
+                    "type": "string",
+                    "description": "midjourney-video: manual / auto."
+                  },
                   "seconds": {
                     "type": "integer",
                     "description": "gemini-omni-1.2 alias of duration. If both are sent, they must be equal."
@@ -3028,6 +3056,17 @@
                 }
               },
               "examples": {
+                "midjourney_video": {
+                  "summary": "Midjourney image-to-video",
+                  "value": {
+                    "model": "midjourney-video-720p",
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": ["https://example.com/cat.png"],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                },
                 "default": {
                   "summary": "Create digital human task",
                   "value": {
@@ -3581,7 +3620,7 @@
     "/api/v1/images": {
       "post": {
         "summary": "Create image",
-        "description": "Unified async image create.",
+        "description": "Unified async image create. For Midjourney set model to midjourney and use action for Imagine or follow-ups.",
         "operationId": "createImageV1",
         "requestBody": {
           "required": true,
@@ -3785,6 +3824,34 @@
                     "type": "boolean",
                     "description": "Whether doubao-seedream-5-5 adds a watermark. Default false."
                   },
+                  "action": {
+                    "type": "string",
+                    "description": "Midjourney action. Defaults to imagine. Follow-ups include upscale, variation, blend, describe, edits, zoom, pan, inpaint, and modal."
+                  },
+                  "speed": {
+                    "type": "string",
+                    "description": "Midjourney speed: relax / fast / turbo."
+                  },
+                  "version": {
+                    "type": "string",
+                    "description": "Midjourney major version, such as 8.2, 7, or 6.1."
+                  },
+                  "task_id": {
+                    "type": "string",
+                    "description": "Parent Midjourney task ID for follow-up actions."
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "Midjourney image slot, 1-4."
+                  },
+                  "custom_id": {
+                    "type": "string",
+                    "description": "Midjourney buttons[].customId from the query result."
+                  },
+                  "niji": {
+                    "type": "boolean",
+                    "description": "Midjourney Niji anime mode."
+                  },
                   "aspect_ratio": {
                     "type": "string",
                     "description": "Preferred aspect ratio; ratio/size are aliases"
@@ -3792,6 +3859,16 @@
                 }
               },
               "examples": {
+                "midjourney_imagine": {
+                  "summary": "Midjourney Imagine",
+                  "value": {
+                    "model": "midjourney",
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                },
                 "gpt_image_26_flare": {
                   "summary": "GPT Image 2.6 Flare",
                   "value": {
@@ -6420,7 +6497,7 @@
     "/api/v1/midjourney/generations": {
       "post": {
         "summary": "Create Midjourney Imagine task",
-        "description": "Create an async Midjourney text-to-image or image-prompt task. Poll GET /api/v1/images/{taskId} for results.",
+        "description": "Compatibility alias. Prefer POST /api/v1/images with model=midjourney. Poll GET /api/v1/images/{taskId} for results.",
         "operationId": "createMidjourneyGenerationsV1",
         "x-codeSamples": [
           {
@@ -6573,7 +6650,7 @@
     "/api/v1/midjourney/generations/upscale": {
       "post": {
         "summary": "Midjourney Upscale",
-        "description": "Upscale a selected image from a completed Midjourney task. Other follow-up actions use `/variation`, `/zoom`, `/pan`, `/blend`, `/edits`, `/inpaint`, etc.",
+        "description": "Compatibility alias. Prefer POST /api/v1/images with model=midjourney and action=upscale. Other follow-ups also use the unified images endpoint with the matching action.",
         "operationId": "createMidjourneyUpscaleV1",
         "x-codeSamples": [
           {
@@ -6719,7 +6796,7 @@
     "/api/v1/midjourney/generations/video": {
       "post": {
         "summary": "Create Midjourney image-to-video task",
-        "description": "Create an async Midjourney image-to-video task. Poll GET /api/v1/videos/{taskId} for results.",
+        "description": "Compatibility alias. Prefer POST /api/v1/videos with model=midjourney-video. Poll GET /api/v1/videos/{taskId} for results.",
         "operationId": "createMidjourneyVideoV1",
         "x-codeSamples": [
           {

@@ -1,10 +1,40 @@
 ---
 title: 'Midjourney text-to-image'
-openapi: 'POST /api/v1/midjourney/generations'
+openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash Text-to-image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "prompt": "a cute cat in watercolor style, warm sunlight",
+    "size": "16:9",
+    "version": "6.1",
+    "speed": "fast",
+    "stylize": 250
+  }'
+```
+
+```bash Image prompt
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "prompt": "turn this product into a luxury studio photo",
+    "images": ["https://example.com/product.png"],
+    "size": "1:1",
+    "iw": 1.2,
+    "speed": "fast"
+  }'
+```
+</RequestExample>
+
 <Note>
-**Compatibility note**: Legacy `/api/open-api/v1/midjourney/...` still works and matches `/api/v1/midjourney/...`.
+**Compatibility note**: Legacy `/api/v1/midjourney/generations` and `/api/open-api/v1/midjourney/...` still work. Prefer `POST /api/v1/images` for new integrations.
 </Note>
 
 Create an async **Midjourney** Imagine task (text-to-image, image prompt, Niji anime, or character/style reference). The response includes a `task_id`. Poll [Query image task](/en/api-reference/images/query) (`GET /api/v1/images/{taskId}`) until `status=completed`, then read `result.image_urls` and `result.buttons`.
@@ -13,7 +43,7 @@ Create an async **Midjourney** Imagine task (text-to-image, image prompt, Niji a
 - Image-to-video (480p / 720p): [Create Midjourney image-to-video](/en/api-reference/images/midjourney/video)
 
 <Note>
-Use `POST /api/v1/midjourney/generations` (same as `/api/v1/midjourney/generations/imagine`). Do not send `model` in the body, and do not post Midjourney requests to `POST /api/v1/images`.
+Use `POST /api/v1/images`. Set `model` to `midjourney`. Omit `action` to run Imagine.
 </Note>
 
 ## Overview
@@ -21,7 +51,7 @@ Use `POST /api/v1/midjourney/generations` (same as `/api/v1/midjourney/generatio
 | Item | Value |
 |------|------|
 | Model | `midjourney` |
-| Endpoint | `POST /api/v1/midjourney/generations` |
+| Endpoint | `POST /api/v1/images` |
 | Billing | See billing reference below |
 | Modes | Text-to-image; pass `images` for image prompts; supports `cref` / `sref` / `dref` |
 | Speed | `relax` (default) / `fast` / `turbo` |
@@ -44,6 +74,8 @@ A more specific version or speed price in the console takes precedence over this
 
 | Field | Type | Required | Description |
 |------|------|------|------|
+| `model` | string | yes | Set to `midjourney` |
+| `action` | string | no | Defaults to `imagine` |
 | `prompt` | string | yes | Prompt; native MJ flags such as `--ar 16:9 --v 6.1` are allowed |
 | `images` | string[] | no | Reference image URLs (`image_urls` alias) |
 | `size` | string | no | Aspect ratio such as `16:9`, `1:1`, `9:16` (`ratio` alias, equivalent to `--ar`) |
@@ -72,10 +104,11 @@ A more specific version or speed price in the console takes precedence over this
 ### 1. Text-to-image
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "a cute cat in watercolor style, warm sunlight",
     "size": "16:9",
     "version": "6.1",
@@ -87,10 +120,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 2. Image prompt
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "turn this product into a luxury studio photo",
     "images": ["https://example.com/product.png"],
     "size": "1:1",
@@ -102,10 +136,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 3. Niji anime style
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
     "size": "9:16",
     "niji": true,

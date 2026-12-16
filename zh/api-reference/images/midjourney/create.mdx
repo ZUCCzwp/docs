@@ -1,10 +1,40 @@
 ---
 title: 'Midjourney 文生图'
-openapi: 'POST /api/v1/midjourney/generations'
+openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "prompt": "a cute cat in watercolor style, warm sunlight",
+    "size": "16:9",
+    "version": "6.1",
+    "speed": "fast",
+    "stylize": 250
+  }'
+```
+
+```bash 垫图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney",
+    "prompt": "turn this product into a luxury studio photo",
+    "images": ["https://example.com/product.png"],
+    "size": "1:1",
+    "iw": 1.2,
+    "speed": "fast"
+  }'
+```
+</RequestExample>
+
 <Note>
-**备注（兼容路径）**：旧前缀 `/api/open-api/v1/midjourney/...` 仍可用，行为与 `/api/v1/midjourney/...` 相同。
+**备注（兼容路径）**：旧路径 `/api/v1/midjourney/generations` 与 `/api/open-api/v1/midjourney/...` 仍可用。新接入请使用 `POST /api/v1/images`。
 </Note>
 
 创建 **Midjourney** 异步绘图任务（Imagine / 垫图 / Niji 动漫 / 角色与风格参考）。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态。完成后从 `result.image_urls` 获取四宫格单图，从 `result.buttons` 读取可继续的二次操作按钮。
@@ -13,7 +43,7 @@ openapi: 'POST /api/v1/midjourney/generations'
 - 图生视频（480p / 720p）：[创建 Midjourney 图生视频](/zh/api-reference/images/midjourney/video)
 
 <Note>
-接口路径：`POST /api/v1/midjourney/generations`（与 `/api/v1/midjourney/generations/imagine` 行为一致）。请求体**不需要**传 `model`，也请勿把 Midjourney 请求发到 `POST /api/v1/images`。
+接口路径：`POST /api/v1/images`。将 `model` 设为 `midjourney`；`action` 省略时按 Imagine 处理。
 </Note>
 
 ## 模型说明
@@ -21,7 +51,7 @@ openapi: 'POST /api/v1/midjourney/generations'
 | 项目 | 说明 |
 |------|------|
 | 模型名 | `midjourney`（按操作计费） |
-| 接口 | `POST /api/v1/midjourney/generations` |
+| 接口 | `POST /api/v1/images` |
 | 计费 | 见下方计费参考 |
 | 模式 | 文生图；传入 `images` 时为垫图；支持 `cref` / `sref` / `dref` 参考 |
 | 速度 | `speed`: `relax`（默认）/ `fast` / `turbo` |
@@ -44,6 +74,8 @@ openapi: 'POST /api/v1/midjourney/generations'
 
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
+| `model` | string | 是 | 固定为 `midjourney` |
+| `action` | string | 否 | 省略时按 `imagine` |
 | `prompt` | string | 是 | 提示词，支持原生 MJ 参数（如 `--ar 16:9 --v 6.1 --style raw`） |
 | `images` | string[] | 否 | 垫图 URL 列表（也可用 `image_urls`） |
 | `size` | string | 否 | 宽高比，如 `16:9`、`1:1`、`9:16`、`3:4`（`ratio` 为其别名，等价 `--ar`） |
@@ -72,10 +104,11 @@ openapi: 'POST /api/v1/midjourney/generations'
 ### 1. 文生图（结构化参数）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "a cute cat in watercolor style, warm sunlight",
     "size": "16:9",
     "version": "6.1",
@@ -87,10 +120,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 2. 原生 MJ 参数写在 prompt 里
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "a beautiful sunset over mountains --ar 16:9 --v 6.1 --style raw --no text"
   }'
 ```
@@ -98,10 +132,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 3. 垫图（参考图生图）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "turn this product into a luxury studio photo",
     "images": ["https://example.com/product.png"],
     "size": "1:1",
@@ -113,10 +148,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 4. Niji 动漫风格
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
     "size": "9:16",
     "niji": true,
@@ -128,10 +164,11 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 ### 5. 角色 / 风格一致性参考（`cref` / `sref`）
 
 ```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
+    "model": "midjourney",
     "prompt": "the same character drinking coffee in a rainy Parisian cafe, cinematic lighting",
     "cref": "https://example.com/character.png",
     "sref": "https://example.com/style.png",
@@ -153,7 +190,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/midjourney/generations' \
 | `result.buttons` | 可继续的二次操作列表，含 `customId` / `label`（如 `U1`、`V1`、🔄） |
 | `result.action` | 任务动作类型，如 `IMAGINE` / `UPSCALE` |
 
-`status=modal` 表示需要调用 `/api/v1/midjourney/generations/modal` 补参（常见于局部重绘）。图片地址有效期约 **3 天**，请及时转存。
+`status=modal` 表示需要再提交 `action=modal` 补参（常见于局部重绘）。图片地址有效期约 **3 天**，请及时转存。
 
 ```bash
 curl 'https://api.viraltok.ai/api/v1/images/task_xxx' \
@@ -164,8 +201,8 @@ curl 'https://api.viraltok.ai/api/v1/images/task_xxx' \
 
 ```json
 {
-  "code": 0,
-  "message": "ok",
+  "code": 20000,
+  "msg": "ok",
   "data": {
     "task_id": "task_xxx",
     "status": "completed",

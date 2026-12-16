@@ -3,6 +3,56 @@ title: 'Create a Kling V3 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video (with audio)
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "Morning sunlight fills a vintage cafe as steam rises from pour-over coffee, slow tracking shot",
+    "mode": "pro",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "audio": true
+  }'
+```
+
+```bash Image to video (first & last frame)
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "Smooth push-in as the subject turns and smiles",
+    "mode": "std",
+    "duration": 5,
+    "image_urls": [
+      "https://example.com/start.png",
+      "https://example.com/end.png"
+    ]
+  }'
+```
+
+```bash Custom multi-shot storyboard
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "mode": "pro",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "multi_shot": true,
+    "shot_type": "customize",
+    "multi_prompt": [
+      { "index": 1, "prompt": "Wide shot: smoke rising from a wooden cabin beneath snowy peaks", "duration": 5 },
+      { "index": 2, "prompt": "Close-up: firewood crackling in a warm hearth with rising embers", "duration": 5 }
+    ]
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
 </Note>

@@ -3,6 +3,20 @@ title: 'Create Video'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Example
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "A cat walking in sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+</RequestExample>
+
 Unified async video create endpoint. Set `model` in the body; the API routes by model. On success you get a `task_id` — poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 
 See each model page for product-specific fields (Seedance, Kling, Wan, Veo, Grok, Flux3, Muse, MAGI-2, …).

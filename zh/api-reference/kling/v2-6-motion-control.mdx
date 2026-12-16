@@ -3,6 +3,23 @@ title: '创建 Kling V2.6 动作控制视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 请求示例
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v2-6-motion-control",
+    "image_urls": ["https://example.com/character.png"],
+    "video_url": "https://example.com/dance-motion.mp4",
+    "character_orientation": "video",
+    "mode": "pro",
+    "keep_original_sound": "yes",
+    "prompt": "霓虹灯光下的城市街头舞台"
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

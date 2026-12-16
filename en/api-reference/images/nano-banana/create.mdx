@@ -2,6 +2,46 @@
 title: 'Nano Banana Image Generation'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash Text-to-image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-2",
+    "prompt": "A studio product photo of a ceramic banana, clean background, soft lighting",
+    "ratio": "1:1",
+    "resolution": "2k"
+  }'
+```
+
+```bash Nano Banana 2.1
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-2.1",
+    "prompt": "A studio product photo of a glass bottle on water, soft lighting",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash Reference image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-pro",
+    "prompt": "Keep the same style, enhance details, and change background to sunset beach",
+    "ratio": "16:9",
+    "resolution": "4k",
+    "images": ["https://example.com/ref.png"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>

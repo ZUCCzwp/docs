@@ -2,6 +2,68 @@
 title: 'Create Wan 3.0 Official Channel Video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Reference media
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-gl",
+    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "resolution": "720P",
+    "reference_images": ["https://example.com/person.png"]
+  }'
+```
+
+```bash Video edit
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-gl",
+    "task_type": "edit",
+    "prompt": "Edit the video: change daytime to rain",
+    "duration": -1,
+    "aspect_ratio": "adaptive",
+    "resolution": "720P",
+    "reference_videos": ["https://example.com/input.mp4"]
+  }'
+```
+
+```bash Video extend (auto duration)
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-gl",
+    "task_type": "extend",
+    "prompt": "Extend the video forward while keeping motion continuity",
+    "duration": -1,
+    "aspect_ratio": "adaptive",
+    "resolution": "720P",
+    "reference_videos": ["https://example.com/input.mp4"]
+  }'
+```
+
+```bash Video extend (fixed total duration)
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-gl",
+    "task_type": "extend",
+    "prompt": "Extend forward by 2 seconds; the person keeps walking",
+    "duration": 7,
+    "aspect_ratio": "adaptive",
+    "resolution": "720P",
+    "reference_videos": ["https://example.com/input.mp4"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/wan/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

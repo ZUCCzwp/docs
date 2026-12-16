@@ -2,6 +2,22 @@
 title: 'Create Seedance 2.0 Official Fast Video'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Example request
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-gz-fast-720p",
+    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "images": ["https://example.com/reference.png"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

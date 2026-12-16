@@ -2,6 +2,20 @@
 title: 'GPT Image 2.6 编辑图片'
 openapi: 'POST /api/v1/images/edits'
 ---
+
+<RequestExample>
+```bash 示例
+curl -X POST 'https://api.viraltok.ai/api/v1/images/edits' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -F 'model=gpt-image-2.6-flare' \
+  -F 'prompt=将背景换成日落海滩，保留主体人物' \
+  -F 'image=@/path/to/source.png' \
+  -F 'size=1024x1024' \
+  -F 'n=1' \
+  -F 'response_format=url'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：`POST /api/open-api/v1/images/edits` 仍可用，行为与 `POST /api/v1/images/edits` 相同。
 </Note>

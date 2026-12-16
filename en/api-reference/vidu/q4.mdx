@@ -3,6 +3,68 @@ title: 'Create a Vidu Q4 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "A misty bamboo forest path at dawn, dappled sunlight filtering through leaves, camera slowly gliding forward",
+    "duration": 8,
+    "resolution": "2K",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```bash First-frame image to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "The person turns and smiles as a gentle breeze moves their hair, subtle orbit camera",
+    "image_urls": ["https://example.com/first.jpg"],
+    "duration": 6,
+    "resolution": "1080p"
+  }'
+```
+
+```bash First and last frame
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "Coffee pours smoothly from a carafe into a glass cup as the liquid rises",
+    "first_frame_image": "https://example.com/start.jpg",
+    "last_frame_image": "https://example.com/end.jpg",
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```
+
+```bash Multimodal reference to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "The character from image 1 walks into the cafe from image 2 and picks up the cup on the table",
+    "image_urls": [
+      "https://example.com/character.jpg",
+      "https://example.com/cafe.jpg"
+    ],
+    "audio_urls": [
+      "https://example.com/bgm.mp3"
+    ],
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
 </Note>

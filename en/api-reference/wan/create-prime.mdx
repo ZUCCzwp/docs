@@ -2,6 +2,23 @@
 title: 'Create Wan 3.0 Prime video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Reference video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "wan3.0-prime",
+    "prompt": "The person in image 1 runs along the shore, cinematic camera move",
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "resolution": "1080P",
+    "reference_images": ["https://example.com/person.png"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/wan/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

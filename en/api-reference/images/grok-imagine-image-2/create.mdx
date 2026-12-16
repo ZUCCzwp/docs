@@ -2,6 +2,50 @@
 title: 'Grok Imagine Image 2.0 image generation'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash Text-to-image (medium)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-image-2",
+    "prompt": "Infographic: rainforest layers with clear typography",
+    "ratio": "3:4",
+    "resolution": "2k",
+    "quality": "medium",
+    "n": 1
+  }'
+```
+
+```bash Text-to-image (low draft)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-image-2",
+    "prompt": "Cyberpunk city at night, neon reflections",
+    "resolution": "1k",
+    "quality": "low",
+    "n": 4
+  }'
+```
+
+```bash Edit
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-image-2",
+    "prompt": "Change the sky to aurora, keep the subject",
+    "images": ["https://example.com/ref.png"],
+    "ratio": "auto",
+    "resolution": "1k",
+    "quality": "medium"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>

@@ -2,6 +2,35 @@
 title: 'Grok Imagine Image 图像生成'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-image",
+    "prompt": "一座漂浮在云海之上的未来城市，黄金时刻光照",
+    "ratio": "16:9",
+    "resolution": "2k",
+    "n": 1
+  }'
+```
+
+```bash 图编辑
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-image",
+    "prompt": "把天空改成极光，保持主体不变",
+    "images": ["https://example.com/ref.png"],
+    "ratio": "auto",
+    "resolution": "1k"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

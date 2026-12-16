@@ -2,6 +2,52 @@
 title: '创建 Seedance 2.5官转视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 文生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "电影感产品展示，自然光，缓慢推镜",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash 首尾帧
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "镜头从清晨缓慢过渡到日落",
+    "first_image": "https://example.com/start.png",
+    "last_image": "https://example.com/end.png",
+    "duration": 8,
+    "resolution": "720p"
+  }'
+```
+
+```bash 多模态参考
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "电影感产品展示，自然光，缓慢推镜",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "reference_images": ["https://example.com/reference.png"],
+    "reference_videos": ["https://example.com/reference.mp4"],
+    "reference_audios": ["https://example.com/reference.mp3"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance25/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

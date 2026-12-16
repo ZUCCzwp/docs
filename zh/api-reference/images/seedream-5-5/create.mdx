@@ -2,6 +2,53 @@
 title: 'Seedream 5.5 图像生成'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "prompt": "边缘干净的橘色猫咪贴纸",
+    "size": "2K",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+
+```bash 参考图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "prompt": "把第一张图里的产品放进第二张图的场景",
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/setting.jpg"
+    ],
+    "size": "16:9",
+    "resolution": "1.5K",
+    "output_format": "png"
+  }'
+```
+
+```bash 图层拆分
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "images": ["https://example.com/poster.png"],
+    "layer_decomposition": true,
+    "max_images": 10,
+    "text_recognition": true,
+    "size": "1K"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

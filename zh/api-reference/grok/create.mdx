@@ -3,6 +3,21 @@ title: '创建 Grok Imagine 1.5 视频'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 示例请求
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-video-1.5",
+    "prompt": "一只精美的茶杯中缓缓注入热茶，雾气袅袅，微距镜头摄影",
+    "ratio": "16:9",
+    "duration": 10,
+    "image_urls": ["https://example.com/cup.jpg"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/grok/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

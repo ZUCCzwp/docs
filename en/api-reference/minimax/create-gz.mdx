@@ -2,6 +2,51 @@
 title: 'Create MiniMax H3 Official Video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Text-to-video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "minimax-h3-gz",
+    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
+    "duration": 6,
+    "aspect_ratio": "16:9",
+    "resolution": "768P"
+  }'
+```
+
+```bash First and last frame
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "minimax-h3-gz",
+    "prompt": "The camera slowly transitions from morning to sunset",
+    "first_image": "https://example.com/morning.png",
+    "last_image": "https://example.com/sunset.png",
+    "duration": 8,
+    "resolution": "768P"
+  }'
+```
+
+```bash Multimodal reference (including video)
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "minimax-h3-gz",
+    "prompt": "The character says: Follow the wind, live free. Motion from the reference video, voice from the reference audio",
+    "reference_images": ["https://example.com/char.png"],
+    "reference_videos": ["https://example.com/ref_motion.mp4"],
+    "reference_audios": ["https://example.com/ref_voice.mp3"],
+    "duration": 5,
+    "resolution": "2K"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/minimax/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

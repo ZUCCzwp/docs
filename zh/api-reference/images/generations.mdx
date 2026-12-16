@@ -2,6 +2,22 @@
 title: 'GPT Image 2 文生图'
 openapi: 'POST /api/v1/images/generations'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images/generations' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2",
+    "prompt": "赛博朋克城市雨夜，霓虹招牌特写，电影画幅",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：`POST /api/open-api/v1/images/generations` 仍可用，行为与 `POST /api/v1/images/generations` 相同。
 </Note>

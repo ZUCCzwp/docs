@@ -2,6 +2,21 @@
 title: 'Create video super-resolution task'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Example
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "superResolution",
+    "resolution": "1080p",
+    "fps": "lowfps",
+    "video_url": "https://example.com/input-low-resolution.mp4"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/super-resolution/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

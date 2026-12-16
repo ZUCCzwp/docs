@@ -3,6 +3,22 @@ title: 'Create MAGI-2 video'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Example
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "magi-2",
+    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "generate_audio": true,
+    "images": ["https://example.com/reference.jpg"]
+  }'
+```
+</RequestExample>
+
 <Note>
 Send `model: "magi-2"` to `POST /api/v1/videos`. The response includes a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished file from `result.video_url`.
 </Note>

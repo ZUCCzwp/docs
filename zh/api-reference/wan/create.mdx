@@ -3,6 +3,21 @@ title: '创建 Wan 3.0 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "wan3.0",
+    "prompt": "电影感产品展示，自然光",
+    "duration": 4,
+    "aspect_ratio": "9:16",
+    "resolution": "480P"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/wan/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

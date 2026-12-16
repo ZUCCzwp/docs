@@ -3,6 +3,39 @@ title: 'Suno music generation'
 openapi: 'POST /api/v1/audios'
 ---
 
+<RequestExample>
+```bash 1. Generate a song
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a warm acoustic ballad about a rainy city night",
+    "tags": "acoustic, ballad, soft vocal"
+  }'
+```
+
+```bash 2. Max mode
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "upbeat synthwave instrumental for a product trailer",
+    "tags": "synthwave, instrumental, energetic",
+    "max_mode": true
+  }'
+```
+
+```bash 3. Use a custom model
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a bright pop chorus about summer road trips",
+    "custom_model_id": "your-custom-model-id"
+  }'
+```
+</RequestExample>
+
 Create an async **Suno AI music** generation task from a lyrics or description and style tags. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) until the task is finished.
 
 When the task completes, read the audio from `result.audio_url`. If the task also returns a video or cover image, they appear in `result.video_url` and `result.image_url`.

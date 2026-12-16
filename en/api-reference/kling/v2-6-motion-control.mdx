@@ -3,6 +3,23 @@ title: 'Create a Kling V2.6 Motion Control video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Example
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v2-6-motion-control",
+    "image_urls": ["https://example.com/character.png"],
+    "video_url": "https://example.com/dance-motion.mp4",
+    "character_orientation": "video",
+    "mode": "pro",
+    "keep_original_sound": "yes",
+    "prompt": "Neon-lit city street stage at night"
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
 </Note>

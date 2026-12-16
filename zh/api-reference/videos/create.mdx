@@ -3,6 +3,20 @@ title: '创建视频'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 示例
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "一只猫在阳光下走动",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+</RequestExample>
+
 统一异步视频创建入口。提交时在 body 中设置 `model`，服务端按模型路由到对应产品能力；成功后返回 `task_id`，请使用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 获取地址。
 
 产品参数细节见各模型文档页（Seedance、Kling、Wan、Veo、Grok、Flux3、Muse、MAGI-2 等）。

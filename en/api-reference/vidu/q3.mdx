@@ -3,6 +3,62 @@ title: 'Create a Vidu Q3 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "A cat playing piano, camera slowly zooms in",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```bash Image to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "The person slowly turns and smiles",
+    "image_urls": ["https://example.com/photo.jpg"],
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+```bash First and last frame
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-turbo",
+    "prompt": "The person gradually sits down from standing",
+    "image_urls": [
+      "https://example.com/first.jpg",
+      "https://example.com/last.jpg"
+    ],
+    "duration": 8
+  }'
+```
+
+```bash Silent video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "Sunset seascape timelapse",
+    "duration": 10,
+    "resolution": "1080p",
+    "audio": false
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful call returns `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished video from `result.video_url`.
 </Note>

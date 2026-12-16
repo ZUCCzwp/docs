@@ -3,6 +3,56 @@ title: '创建 Kling V3 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频（含音频）
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "清晨阳光洒进复古咖啡馆，手冲咖啡冒出细腻热气，镜头缓慢横移",
+    "mode": "pro",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "audio": true
+  }'
+```
+
+```bash 首尾帧图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "prompt": "镜头平滑推进，人物转身微笑",
+    "mode": "std",
+    "duration": 5,
+    "image_urls": [
+      "https://example.com/start.png",
+      "https://example.com/end.png"
+    ]
+  }'
+```
+
+```bash 自定义多镜头分镜
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v3",
+    "mode": "pro",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "multi_shot": true,
+    "shot_type": "customize",
+    "multi_prompt": [
+      { "index": 1, "prompt": "远景：雪山脚下的木屋升起炊烟", "duration": 5 },
+      { "index": 2, "prompt": "特写：壁炉中木柴噼啪燃烧，火星升腾", "duration": 5 }
+    ]
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

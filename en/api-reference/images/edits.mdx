@@ -2,6 +2,20 @@
 title: 'GPT Image 2 Edit Image'
 openapi: 'POST /api/v1/images/edits'
 ---
+
+<RequestExample>
+```bash Edit image
+curl -X POST 'https://api.viraltok.ai/api/v1/images/edits' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -F 'model=gpt-image-2' \
+  -F 'prompt=Replace the background with a sunset beach and keep the subject' \
+  -F 'image=@/path/to/source.png' \
+  -F 'size=1024x1024' \
+  -F 'n=1' \
+  -F 'response_format=url'
+```
+</RequestExample>
+
 <Note>
 **Compatibility note**: `POST /api/open-api/v1/images/edits` still works and matches `POST /api/v1/images/edits`.
 </Note>

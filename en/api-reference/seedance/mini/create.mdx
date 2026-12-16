@@ -2,6 +2,52 @@
 title: 'Mini Create Video'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Mini — reference image
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "The subject slowly turns their head, hair moving in a gentle breeze",
+    "duration": 6,
+    "resolution": "720p",
+    "ratio": "9:16",
+    "images": ["https://example.com/ref-1.jpg"]
+  }'
+```
+
+```bash Mini — first/last frame
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "Rainy street at night, girl turns and smiles, cinematic dolly in",
+    "duration": 5,
+    "resolution": "1080p",
+    "ratio": "16:9",
+    "first_image": "https://example.com/start.png"
+  }'
+```
+
+```bash Mini video reference
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "Match the motion rhythm and camera language of the reference clip",
+    "duration": 8,
+    "resolution": "720p",
+    "ratio": "16:9",
+    "images": ["https://example.com/ref.jpg"],
+    "reference_videos": ["https://example.com/motion.mp4"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

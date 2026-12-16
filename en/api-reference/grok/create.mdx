@@ -3,6 +3,21 @@ title: 'Create Grok Imagine 1.5 Video'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Example Request
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "grok-imagine-video-1.5",
+    "prompt": "Hot tea slowly poured into a beautiful teacup, rising steam, macro photography",
+    "ratio": "16:9",
+    "duration": 10,
+    "image_urls": ["https://example.com/cup.jpg"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/grok/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

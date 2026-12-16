@@ -2,6 +2,35 @@
 title: '创建满血版超分 Fast视频'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 使用素材库 asset
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp-fast",
+    "prompt": "镜头缓慢推进，光影变化细腻",
+    "duration": 8,
+    "ratio": "16:9",
+    "images": ["asset://your-asset-id-here"]
+  }'
+```
+
+```bash 使用参考视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp-fast",
+    "prompt": "沿用参考视频的运镜，改为傍晚光线",
+    "duration": 8,
+    "ratio": "16:9",
+    "reference_videos": ["https://example.com/reference.mp4"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

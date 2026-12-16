@@ -3,6 +3,65 @@ title: '创建 PixVerse V7 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "清晨的湖面泛起涟漪，镜头沿水面向前移动。",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "audio": false
+  }'
+```
+
+```bash 首帧图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "first_frame_image": "https://example.com/start.jpg",
+    "resolution": "1080p",
+    "duration": 3,
+    "audio": false
+  }'
+```
+
+```bash 参考生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "保留参考图中小船的外观，采用参考视频的运镜，划桨动作跟随参考音频的节奏。",
+    "image_urls": ["https://example.com/boat.png"],
+    "video_urls": ["https://example.com/move.mp4"],
+    "audio_urls": ["https://example.com/beat.wav"],
+    "resolution": "2k",
+    "aspect_ratio": "auto",
+    "duration": 12,
+    "audio": true
+  }'
+```
+
+```bash 480p 节省额度
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "城市夜景车流，霓虹倒映在湿润路面",
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

@@ -2,6 +2,53 @@
 title: '创建满血版超分视频'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 满血版超分 — 首帧图生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "雨夜街头，女孩回头微笑，电影感镜头推进",
+    "duration": 5,
+    "resolution": "720p",
+    "ratio": "16:9",
+    "first_image": "https://example.com/start.png"
+  }'
+```
+
+```bash 参考图生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "人物缓缓转头，微风拂动发丝",
+    "duration": 6,
+    "resolution": "1080p",
+    "ratio": "9:16",
+    "images": [
+      "https://example.com/ref-1.jpg",
+      "https://example.com/ref-2.jpg"
+    ]
+  }'
+```
+
+```bash 使用素材库 asset
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "镜头缓慢推进，光影变化细腻",
+    "duration": 8,
+    "ratio": "16:9",
+    "images": ["asset://your-asset-id-here"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

@@ -3,6 +3,65 @@ title: 'Nano Banana 3'
 openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash Text-to-image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "A futuristic city sci-fi movie poster, soft cinematic lighting",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash Single-image edit
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Keep the cup shape, color, and logo. Replace the background with a light gray studio backdrop and add a soft contact shadow.",
+    "images": ["https://example.com/cup.png"],
+    "ratio": "4:5",
+    "resolution": "2k"
+  }'
+```
+
+```bash Multi-image fusion
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Image 1 provides the product shape and logo, Image 2 provides the scene layout, and Image 3 provides the color palette and lighting. Place the product from Image 1 into the scene from Image 2 using the warm lighting from Image 3 while keeping the product structure intact.",
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/scene.jpg",
+      "https://example.com/style.webp"
+    ],
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash Single transparent image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Extract the product subject from the reference image with clean edges on a transparent background.",
+    "images": ["https://example.com/product.png"],
+    "ratio": "1:1",
+    "resolution": "2k",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility path**: `POST /api/open-api/v1/images` behaves the same as `POST /api/v1/images`. New integrations should use the unified path.
 </Note>

@@ -2,6 +2,28 @@
 title: 'SoundClone - Create Audio Task'
 openapi: 'en/api-reference/openapi.json POST /api/v1/audios'
 ---
+
+<RequestExample>
+```bash Example
+curl --request POST \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "sound-cloning-audio",
+    "modelId": "model_123456789",
+    "contentText": "Welcome to voice cloning. This is production audio text.",
+    "language": "Chinese",
+    "soundVersion": "v1",
+    "emotion": "neutral",
+    "speed": 1.0,
+    "vol": 1.0,
+    "pitch": 0,
+    "subtitleEnable": false
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-audio"`. Legacy paths `POST /api/v1/soundCloning/audios` and `POST /api/open-api/v1/soundCloning/audios` still work.
 </Note>

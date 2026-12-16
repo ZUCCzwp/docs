@@ -2,6 +2,52 @@
 title: 'Create Seedance 2.5 Official Video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Text to video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash First and last frame
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "The camera eases from morning light into sunset",
+    "first_image": "https://example.com/start.png",
+    "last_image": "https://example.com/end.png",
+    "duration": 8,
+    "resolution": "720p"
+  }'
+```
+
+```bash Multimodal references
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-gz",
+    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "reference_images": ["https://example.com/reference.png"],
+    "reference_videos": ["https://example.com/reference.mp4"],
+    "reference_audios": ["https://example.com/reference.mp3"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance25/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

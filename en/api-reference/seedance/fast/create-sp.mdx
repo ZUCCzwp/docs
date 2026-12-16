@@ -2,6 +2,35 @@
 title: 'Create Full Super-Resolution SP Fast Video'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Using uploaded assets
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp-fast",
+    "prompt": "Slow dolly in, subtle lighting change",
+    "duration": 8,
+    "ratio": "16:9",
+    "images": ["asset://your-asset-id-here"]
+  }'
+```
+
+```bash Using a reference video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp-fast",
+    "prompt": "Follow the camera motion in the reference video with evening lighting",
+    "duration": 8,
+    "ratio": "16:9",
+    "reference_videos": ["https://example.com/reference.mp4"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

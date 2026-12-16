@@ -3,6 +3,62 @@ title: '创建 Vidu Q3 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "一只猫在弹钢琴，镜头缓缓推近",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```bash 图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "人物缓缓转身并微笑",
+    "image_urls": ["https://example.com/photo.jpg"],
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+```bash 首尾帧
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-turbo",
+    "prompt": "人物从站立逐渐坐下",
+    "image_urls": [
+      "https://example.com/first.jpg",
+      "https://example.com/last.jpg"
+    ],
+    "duration": 8
+  }'
+```
+
+```bash 无声视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q3-pro",
+    "prompt": "日落海面延时摄影",
+    "duration": 10,
+    "resolution": "1080p",
+    "audio": false
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

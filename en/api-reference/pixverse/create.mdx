@@ -3,6 +3,65 @@ title: 'Create a PixVerse V7 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text-to-video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "Morning lake ripples as the camera glides forward over the water.",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "audio": false
+  }'
+```
+
+```bash First-frame image-to-video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "first_frame_image": "https://example.com/start.jpg",
+    "resolution": "1080p",
+    "duration": 3,
+    "audio": false
+  }'
+```
+
+```bash Reference / Fusion video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "Keep the boat appearance from the reference image, follow the camera move from the reference video, and match paddle timing to the reference audio.",
+    "image_urls": ["https://example.com/boat.png"],
+    "video_urls": ["https://example.com/move.mp4"],
+    "audio_urls": ["https://example.com/beat.wav"],
+    "resolution": "2k",
+    "aspect_ratio": "auto",
+    "duration": 12,
+    "audio": true
+  }'
+```
+
+```bash 480p to save quota
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "Night city traffic with neon reflections on wet pavement",
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful create response returns `task_id`. Poll [Query a video task](/en/api-reference/common/query) until the task completes, then read `result.video_url`.
 </Note>

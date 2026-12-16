@@ -3,6 +3,48 @@ title: 'Suno music actions'
 openapi: 'POST /api/v1/audios'
 ---
 
+<RequestExample>
+```bash 1. Extend a song
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-extend",
+    "task_id": "task_xxx"
+  }'
+```
+
+```bash 2. Mashup two songs
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-mashup",
+    "task_ids": ["task_aaa", "task_bbb"]
+  }'
+```
+
+```bash 3. Extract stems
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-stems",
+    "task_id": "task_xxx"
+  }'
+```
+
+```bash 4. Generate lyrics
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-lyrics",
+    "prompt": "a song about a morning walk by the sea"
+  }'
+```
+</RequestExample>
+
 Run a Suno music operation on an existing song or source audio, such as extend, style cover, stem extraction, mastering, adding vocals or instrumentals, replacing a section, mashup, aligned lyrics, or music video. The response returns a `task_id`. Poll [Query music task](/en/api-reference/music/query) for the result.
 
 Endpoint: `POST /api/v1/audios`. Specify the operation via `model` (`suno-{action}` from the table below). `suno` and `suno-generation` are equivalent to [Music generation](/en/api-reference/music/create).

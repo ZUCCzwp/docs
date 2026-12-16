@@ -3,6 +3,48 @@ title: 'Suno 音乐操作'
 openapi: 'POST /api/v1/audios'
 ---
 
+<RequestExample>
+```bash 1. 续写一首歌
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-extend",
+    "task_id": "task_xxx"
+  }'
+```
+
+```bash 2. 混搭两首歌
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-mashup",
+    "task_ids": ["task_aaa", "task_bbb"]
+  }'
+```
+
+```bash 3. 分轨提取
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-stems",
+    "task_id": "task_xxx"
+  }'
+```
+
+```bash 4. 生成歌词
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "suno-lyrics",
+    "prompt": "a song about a morning walk by the sea"
+  }'
+```
+</RequestExample>
+
 对已有歌曲或素材执行 Suno 音乐操作，例如续写、风格翻唱、分轨、母带、加人声或伴奏、段落替换、混搭、歌词时间轴、生成 MV 等。提交成功后返回 `task_id`，请使用 [查询音乐任务](/zh/api-reference/music/query) 轮询。
 
 接口路径统一为 `POST /api/v1/audios`，通过请求体中的 `model`（格式 `suno-{操作名}`）区分具体操作。`model: "suno"` 或 `suno-generation` 与 [音乐生成](/zh/api-reference/music/create) 等价。

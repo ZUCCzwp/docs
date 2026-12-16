@@ -2,6 +2,49 @@
 title: 'GPT Image 2.6 图像生成'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-flare",
+    "prompt": "雨天窗边温暖舒适的阅读角，暖色台灯，电影感光影",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "quality": "medium",
+    "n": 1
+  }'
+```
+
+```bash 动图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-flare",
+    "prompt": "卡通小狗抬起一只爪子挥手，再回到起始姿势。白底，固定机位，无缝循环",
+    "output_format": "gif",
+    "quality": "medium",
+    "n": 1
+  }'
+```
+
+```bash 参考图编辑
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-sunburst",
+    "prompt": "保留商品主体和包装文字，将背景替换为柔和的米白色摄影棚",
+    "images": ["https://example.com/product.png"],
+    "resolution": "2k",
+    "quality": "high"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

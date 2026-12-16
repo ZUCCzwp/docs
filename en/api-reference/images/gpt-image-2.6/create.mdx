@@ -2,6 +2,49 @@
 title: 'GPT Image 2.6 Image Generation'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash Text-to-image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-flare",
+    "prompt": "A cozy reading nook by a rainy window, warm lamp light",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "quality": "medium",
+    "n": 1
+  }'
+```
+
+```bash Animation
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-flare",
+    "prompt": "A cartoon puppy raises one paw to wave, then returns to the starting pose. White background, fixed camera, seamless loop",
+    "output_format": "gif",
+    "quality": "medium",
+    "n": 1
+  }'
+```
+
+```bash Reference edit
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.6-sunburst",
+    "prompt": "Keep the product and packaging text, and replace the background with a soft off-white studio",
+    "images": ["https://example.com/product.png"],
+    "resolution": "2k",
+    "quality": "high"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>

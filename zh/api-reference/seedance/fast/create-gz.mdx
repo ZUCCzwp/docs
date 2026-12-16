@@ -2,6 +2,22 @@
 title: '创建 Seedance 2.0官转 Fast视频'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 示例请求
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-gz-fast-720p",
+    "prompt": "电影感产品展示，自然光，缓慢推镜",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "images": ["https://example.com/reference.png"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

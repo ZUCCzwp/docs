@@ -3,6 +3,58 @@ title: '创建 Kling V4 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "雨夜街道上一只纸船顺着水沟漂流",
+    "duration": 5,
+    "resolution": "720p",
+    "aspect_ratio": "9:16"
+  }'
+```
+
+```bash 图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "镜头缓缓推近",
+    "image_urls": ["https://example.com/start.png", "https://example.com/end.png"]
+  }'
+```
+
+```bash 视频编辑
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "把场景换成下雪的冬夜",
+    "generation_type": "edit",
+    "video_url": "https://example.com/in.mp4",
+    "image_urls": ["https://example.com/style.png"]
+  }'
+```
+
+```bash 视频续写
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "镜头继续向前推进，天色渐暗",
+    "generation_type": "extend",
+    "video_url": "https://example.com/in.mp4",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/kling/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

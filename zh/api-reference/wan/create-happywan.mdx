@@ -3,6 +3,23 @@ title: '创建 Happy Wan 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 请求示例
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "adaptive",
+    "videos": ["https://example.com/reference.mp4"],
+    "omni_reference_task_type": "extend"
+  }'
+```
+</RequestExample>
+
 将 `model` 设为 `happywan` 或 `happywan-prime`（优速版），可使用提示词、首尾帧或图像、视频、音频参考素材生成视频。提交后获取 `data.task_id`，并通过[查询视频任务](/zh/api-reference/common/query)轮询。任务完成后从 `data.result.video_url` 获取成片。
 
 ## 请求参数

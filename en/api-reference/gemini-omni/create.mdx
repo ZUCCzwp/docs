@@ -3,6 +3,20 @@ title: 'Create Gemini Omni Video'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Gemini-Omini",
+    "prompt": "Rainy neon street, slow lateral camera move",
+    "duration": 8,
+    "resolution": "720p"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/gemini/omni/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

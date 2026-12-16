@@ -3,6 +3,22 @@ title: '创建 MAGI-2 视频'
 openapi: 'POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 示例
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "magi-2",
+    "prompt": "日出时的电影感海浪，细节丰富",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "generate_audio": true,
+    "images": ["https://example.com/reference.jpg"]
+  }'
+```
+</RequestExample>
+
 <Note>
 提交 `model: "magi-2"` 到 `POST /api/v1/videos`。成功后返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 获取成片。
 </Note>

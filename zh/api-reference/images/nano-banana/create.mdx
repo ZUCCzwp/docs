@@ -2,6 +2,46 @@
 title: 'Nano Banana 图像生成'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-2",
+    "prompt": "A studio product photo of a ceramic banana, clean background, soft lighting",
+    "ratio": "1:1",
+    "resolution": "2k"
+  }'
+```
+
+```bash Nano Banana 2.1
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-2.1",
+    "prompt": "A studio product photo of a glass bottle on water, soft lighting",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash 参考图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-pro",
+    "prompt": "Keep the same style, enhance details, and change background to sunset beach",
+    "ratio": "16:9",
+    "resolution": "4k",
+    "images": ["https://example.com/ref.png"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

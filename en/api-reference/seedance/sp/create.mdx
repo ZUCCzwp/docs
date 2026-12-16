@@ -2,6 +2,53 @@
 title: 'Create Full Super-Resolution SP Video'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Full Super-Resolution SP — first-frame to video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "Rainy street at night, girl turns and smiles, cinematic dolly-in",
+    "duration": 5,
+    "resolution": "720p",
+    "ratio": "16:9",
+    "first_image": "https://example.com/start.png"
+  }'
+```
+
+```bash Reference images
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "Subject slowly turns head, gentle breeze in hair",
+    "duration": 6,
+    "resolution": "1080p",
+    "ratio": "9:16",
+    "images": [
+      "https://example.com/ref-1.jpg",
+      "https://example.com/ref-2.jpg"
+    ]
+  }'
+```
+
+```bash Using uploaded assets
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "sd2-sp",
+    "prompt": "Slow dolly in, subtle lighting change",
+    "duration": 8,
+    "ratio": "16:9",
+    "images": ["asset://your-asset-id-here"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

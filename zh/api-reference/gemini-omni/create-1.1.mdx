@@ -2,6 +2,21 @@
 title: '创建 Gemini Omni 1.1 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 文生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-omni-1.1",
+    "prompt": "清晨咖啡馆窗边，蒸汽缓缓升起",
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/gemini/omni/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

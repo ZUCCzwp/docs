@@ -2,6 +2,52 @@
 title: '创建Mini视频'
 openapi: 'POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash Mini — 参考图生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "人物缓缓转头，微风拂动发丝",
+    "duration": 6,
+    "resolution": "720p",
+    "ratio": "9:16",
+    "images": ["https://example.com/ref-1.jpg"]
+  }'
+```
+
+```bash Mini — 首尾帧图生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "雨夜街头，女孩回头微笑，电影感镜头推进",
+    "duration": 5,
+    "resolution": "1080p",
+    "ratio": "16:9",
+    "first_image": "https://example.com/start.png"
+  }'
+```
+
+```bash Mini 视频参考
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.0-mini",
+    "prompt": "延续参考视频的运动节奏与镜头语言",
+    "duration": 8,
+    "resolution": "720p",
+    "ratio": "16:9",
+    "images": ["https://example.com/ref.jpg"],
+    "reference_videos": ["https://example.com/motion.mp4"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

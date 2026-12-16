@@ -2,6 +2,21 @@
 title: '创建视频超分任务'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
+
+<RequestExample>
+```bash 示例
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "superResolution",
+    "resolution": "1080p",
+    "fps": "lowfps",
+    "video_url": "https://example.com/input-low-resolution.mp4"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/super-resolution/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

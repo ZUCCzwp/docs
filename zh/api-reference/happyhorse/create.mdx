@@ -3,6 +3,65 @@ title: '创建 Happy Horse 1.1 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "一个小女孩走在路上，电影感画面",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+```bash 首帧图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "让图片中的场景动起来",
+    "first_frame_image": "https://example.com/first_frame.png",
+    "resolution": "1080p",
+    "duration": 5
+  }'
+```
+
+```bash 参考图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "图1中的主角在图2的场景中奔跑，随后拿起图3中的道具。画面保持3D卡通风格，动作流畅。",
+    "image_urls": [
+      "https://example.com/img_01.jpg",
+      "https://example.com/img_02.png",
+      "https://example.com/img_03.jpeg"
+    ],
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+```bash 720p 节省额度
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "海浪拍打沙滩，日落时分",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

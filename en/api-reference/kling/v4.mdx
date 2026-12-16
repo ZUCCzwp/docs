@@ -3,6 +3,58 @@ title: 'Create a Kling V4 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "A paper boat drifts along a rainy street at night",
+    "duration": 5,
+    "resolution": "720p",
+    "aspect_ratio": "9:16"
+  }'
+```
+
+```bash Image to video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "The camera slowly pushes in",
+    "image_urls": ["https://example.com/start.png", "https://example.com/end.png"]
+  }'
+```
+
+```bash Video edit
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "Change the scene to a snowy winter night",
+    "generation_type": "edit",
+    "video_url": "https://example.com/in.mp4",
+    "image_urls": ["https://example.com/style.png"]
+  }'
+```
+
+```bash Video extend
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-v4",
+    "prompt": "The camera keeps moving forward as the sky darkens",
+    "generation_type": "extend",
+    "video_url": "https://example.com/in.mp4",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/kling/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>

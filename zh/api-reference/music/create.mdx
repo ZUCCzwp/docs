@@ -3,6 +3,39 @@ title: 'Suno 音乐生成'
 openapi: 'POST /api/v1/audios'
 ---
 
+<RequestExample>
+```bash 1. 生成一首歌
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a warm acoustic ballad about a rainy city night",
+    "tags": "acoustic, ballad, soft vocal"
+  }'
+```
+
+```bash 2. Max 模式
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "upbeat synthwave instrumental for a product trailer",
+    "tags": "synthwave, instrumental, energetic",
+    "max_mode": true
+  }'
+```
+
+```bash 3. 使用自定义模型
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "a bright pop chorus about summer road trips",
+    "custom_model_id": "your-custom-model-id"
+  }'
+```
+</RequestExample>
+
 创建 **Suno AI 音乐**异步生成任务（歌词或描述 + 风格标签，生成完整歌曲）。提交成功后返回 `task_id`，请使用 [查询音乐任务](/zh/api-reference/music/query) 轮询状态。
 
 完成后从 `result.audio_url` 获取音频地址；如任务返回视频或封面，分别在 `result.video_url`、`result.image_url` 中。

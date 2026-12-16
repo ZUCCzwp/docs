@@ -2,6 +2,53 @@
 title: 'Seedream 5.5 Image Generation'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash Text-to-image
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "prompt": "An orange cat sticker with clean edges",
+    "size": "2K",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+
+```bash Reference images
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "prompt": "Place the product from the first image into the scene from the second image",
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/setting.jpg"
+    ],
+    "size": "16:9",
+    "resolution": "1.5K",
+    "output_format": "png"
+  }'
+```
+
+```bash Layer decomposition
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-5",
+    "images": ["https://example.com/poster.png"],
+    "layer_decomposition": true,
+    "max_images": 10,
+    "text_recognition": true,
+    "size": "1K"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>

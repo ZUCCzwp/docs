@@ -3,6 +3,60 @@ title: 'Kling V4 Long Image'
 openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash E-commerce detail page (long + 2K)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "ecommerce",
+    "prompt": "Create a long product detail page using the front view in @Image1, side view in @Image2, and close-up in @Image3. Include key features, materials, use scenes, and care instructions.",
+    "images": [
+      "https://example.com/product-front.jpg",
+      "https://example.com/product-side.jpg",
+      "https://example.com/product-detail.png"
+    ],
+    "length": "long",
+    "resolution": "2K"
+  }'
+```
+
+```bash Webpage design (style + subject)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a product landing page using the visual style of @Image1 and preserving the product in @Image2. Include a hero section, features, and a call to action.",
+    "image_with_roles": [
+      {
+        "url": "https://example.com/style.png",
+        "role": "style"
+      },
+      {
+        "url": "https://example.com/product.jpg",
+        "role": "subject"
+      }
+    ],
+    "resolution": "2K"
+  }'
+```
+
+```bash Webpage design (prompt only)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-v4-long-image",
+    "skill": "webpage",
+    "prompt": "Design a welcoming coffee shop webpage with warm colors, a hero section, a menu, and store information",
+    "resolution": "1K"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility alias**: Legacy `/api/open-api/v1/images` remains supported with identical behavior. Prefer `POST /api/v1/images` for new integrations.
 </Note>

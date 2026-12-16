@@ -2,6 +2,34 @@
 title: 'Seedream 5.0 Pro 图像生成'
 openapi: 'POST /api/v1/images'
 ---
+
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-0-pro",
+    "prompt": "赛博朋克风格的城市夜景，霓虹灯反射在湿润街道上",
+    "ratio": "16:9",
+    "resolution": "2k"
+  }'
+```
+
+```bash 参考图生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "doubao-seedream-5-0-pro",
+    "prompt": "保持人物神态，背景换成日落海滩",
+    "ratio": "3:4",
+    "resolution": "1k",
+    "images": ["https://example.com/ref.jpg"]
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

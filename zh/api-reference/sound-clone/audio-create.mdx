@@ -2,6 +2,28 @@
 title: 'SoundClone - 提交音频生成任务'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/audios'
 ---
+
+<RequestExample>
+```bash 示例请求
+curl --request POST \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "sound-cloning-audio",
+    "modelId": "model_123456789",
+    "contentText": "欢迎使用声音克隆能力，这是一段用于生成正式音频的文本。",
+    "language": "Chinese",
+    "soundVersion": "v1",
+    "emotion": "neutral",
+    "speed": 1.0,
+    "vol": 1.0,
+    "pitch": 0,
+    "subtitleEnable": false
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：推荐使用 `POST /api/v1/audios`（传入 `model: "sound-cloning-audio"`）。旧路径 `POST /api/v1/soundCloning/audios` 与 `POST /api/open-api/v1/soundCloning/audios` 仍可用。
 </Note>

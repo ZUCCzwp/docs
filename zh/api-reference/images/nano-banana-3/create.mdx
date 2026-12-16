@@ -3,6 +3,65 @@ title: 'Nano Banana 3'
 openapi: 'POST /api/v1/images'
 ---
 
+<RequestExample>
+```bash 文生图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "A futuristic city sci-fi movie poster, soft cinematic lighting",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash 单张参考图编辑
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "保留杯子的外形、颜色和商标，只把背景换成浅灰色摄影棚，增加柔和接触阴影。",
+    "images": ["https://example.com/cup.png"],
+    "ratio": "4:5",
+    "resolution": "2k"
+  }'
+```
+
+```bash 多图融合
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "图1提供产品外形与商标，图2提供场景布局，图3提供色彩和光线。将图1的产品放入图2的场景，使用图3的暖色光影，保持产品结构一致。",
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/scene.jpg",
+      "https://example.com/style.webp"
+    ],
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+```bash 单张透明图
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "提取参考图中的产品主体，保留完整轮廓与自然边缘，输出透明背景素材。",
+    "images": ["https://example.com/product.png"],
+    "ratio": "1:1",
+    "resolution": "2k",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>

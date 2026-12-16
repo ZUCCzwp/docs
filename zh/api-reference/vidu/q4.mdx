@@ -3,6 +3,68 @@ title: '创建 Vidu Q4 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "清晨薄雾中的竹林小径，阳光穿透竹叶洒下斑驳光影，镜头缓缓向前推进",
+    "duration": 8,
+    "resolution": "2K",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```bash 首帧图生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "人物微笑转身，微风吹动发丝，镜头轻微环绕",
+    "image_urls": ["https://example.com/first.jpg"],
+    "duration": 6,
+    "resolution": "1080p"
+  }'
+```
+
+```bash 首尾帧
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "咖啡从壶中缓缓倒入玻璃杯，液面逐渐升高",
+    "first_frame_image": "https://example.com/start.jpg",
+    "last_frame_image": "https://example.com/end.jpg",
+    "duration": 6,
+    "resolution": "720p"
+  }'
+```
+
+```bash 多模态参考生视频
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vidu-q4",
+    "prompt": "让图1中的主角走进图2的咖啡馆并拿起桌上的杯子",
+    "image_urls": [
+      "https://example.com/character.jpg",
+      "https://example.com/cafe.jpg"
+    ],
+    "audio_urls": [
+      "https://example.com/bgm.mp3"
+    ],
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9"
+  }'
+```
+</RequestExample>
+
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>

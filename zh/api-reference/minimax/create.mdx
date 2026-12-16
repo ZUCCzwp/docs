@@ -3,6 +3,36 @@ title: '创建 MiniMax H3 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 示例请求
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "minimax-h3",
+    "prompt": "电影感产品展示，自然光，缓慢推镜",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "size": "2560x1440"
+  }'
+```
+
+```bash 示例请求 2
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "minimax-h3-768p",
+    "prompt": "角色沿参考视频的动作走路，音色参考音频",
+    "reference_images": ["https://example.com/char.png"],
+    "reference_videos": ["https://example.com/ref_motion.mp4"],
+    "reference_audios": ["https://example.com/ref_voice.mp3"],
+    "duration": 5,
+    "aspect_ratio": "adaptive"
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/minimax/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

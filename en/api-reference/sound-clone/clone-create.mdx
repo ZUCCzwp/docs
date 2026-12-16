@@ -2,6 +2,23 @@
 title: 'SoundClone - Create Preview Task'
 openapi: 'en/api-reference/openapi.json POST /api/v1/audios'
 ---
+
+<RequestExample>
+```bash Example
+curl --request POST \
+  --url 'https://api.viraltok.ai/api/v1/audios' \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "sound-cloning-clone",
+    "fileUrl": "https://example.com/source-audio.mp3",
+    "contentText": "A short preview sentence for voice cloning.",
+    "soundVersion": "v1",
+    "language": "Chinese"
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-clone"`. Legacy paths `POST /api/v1/soundCloning/clones` and `POST /api/open-api/v1/soundCloning/clones` still work.
 </Note>

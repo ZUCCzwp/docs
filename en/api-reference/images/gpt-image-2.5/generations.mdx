@@ -2,6 +2,34 @@
 title: 'GPT Image 2.5 Text-to-Image'
 openapi: 'POST /api/v1/images/generations'
 ---
+
+<RequestExample>
+```bash Examples
+curl -X POST 'https://api.viraltok.ai/api/v1/images/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.5-flare",
+    "prompt": "Cyberpunk city in the rain, neon signs, cinematic framing",
+    "size": "1024x1024",
+    "n": 1,
+    "response_format": "url"
+  }'
+```
+
+```bash Examples 2
+curl -X POST 'https://api.viraltok.ai/api/v1/images/generations' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2.5-sunburst",
+    "prompt": "Sunlight through leaves on a forest path, photorealistic",
+    "size": "1024x1024",
+    "n": 1
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility note**: `POST /api/open-api/v1/images/generations` still works and matches `POST /api/v1/images/generations`.
 </Note>

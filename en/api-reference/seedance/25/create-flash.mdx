@@ -3,6 +3,50 @@ title: 'Create Seedance 2.5 Flash Video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text to video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "A cinematic shot of a fox walking through a sunlit forest, camera slowly tracking",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash First and last frame
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "Smoothly transition from the first frame to the last frame",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg",
+    "aspect_ratio": "adaptive",
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+```bash Video edit
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "Edit @视频1: replace the cloudy sky with a clear sunset while keeping the camera move",
+    "reference_videos": ["https://example.com/source.mp4"],
+    "omni_reference_task_type": "edit",
+    "aspect_ratio": "adaptive",
+    "duration": -1
+  }'
+```
+</RequestExample>
+
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/seedance25/videos` still works and matches `POST /api/v1/videos`. Prefer the unified endpoint for new integrations.
 </Note>

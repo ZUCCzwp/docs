@@ -2,6 +2,22 @@
 title: 'GPT Image 2 Text-to-Image'
 openapi: 'POST /api/v1/images/generations'
 ---
+
+<RequestExample>
+```bash Text to image
+curl -X POST 'https://api.viraltok.ai/api/v1/images/generations' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gpt-image-2",
+    "prompt": "Cyberpunk city rain night, neon sign close-up",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1
+  }'
+```
+</RequestExample>
+
 <Note>
 **Compatibility note**: `POST /api/open-api/v1/images/generations` still works and matches `POST /api/v1/images/generations`.
 </Note>

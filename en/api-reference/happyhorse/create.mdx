@@ -3,6 +3,65 @@ title: 'Create a Happy Horse 1.1 video'
 openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash Text-to-video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "A little girl walking down the street, cinematic look",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+```bash First-frame image-to-video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "Bring the scene in the image to life",
+    "first_frame_image": "https://example.com/first_frame.png",
+    "resolution": "1080p",
+    "duration": 5
+  }'
+```
+
+```bash Reference-image video
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "The character from image 1 runs through the scene in image 2, then picks up the prop from image 3. Keep a 3D cartoon style with smooth motion.",
+    "image_urls": [
+      "https://example.com/img_01.jpg",
+      "https://example.com/img_02.png",
+      "https://example.com/img_03.jpeg"
+    ],
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+```bash 720p to save quota
+curl -X POST https://api.viraltok.ai/api/v1/videos \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "happyhorse-1.1",
+    "prompt": "Waves hitting the beach at sunset",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+</RequestExample>
+
 <Note>
 A successful create response returns `task_id`. Poll [Query a video task](/en/api-reference/common/query) until the task completes, then read `result.video_url`.
 </Note>

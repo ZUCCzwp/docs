@@ -3,6 +3,50 @@ title: '创建 Seedance 2.5 Flash 视频'
 openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 ---
 
+<RequestExample>
+```bash 文生视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "电影感镜头，一只狐狸穿过洒满阳光的树林，镜头缓慢跟随",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash 首尾帧
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "从首帧平滑过渡到尾帧",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg",
+    "aspect_ratio": "adaptive",
+    "duration": 5,
+    "resolution": "720p"
+  }'
+```
+
+```bash 视频编辑
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.5-flash",
+    "prompt": "编辑 @视频1：把阴天换成晴朗日落，保持运镜",
+    "reference_videos": ["https://example.com/source.mp4"],
+    "omni_reference_task_type": "edit",
+    "aspect_ratio": "adaptive",
+    "duration": -1
+  }'
+```
+</RequestExample>
+
 <Note>
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance25/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>

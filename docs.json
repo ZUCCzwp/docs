@@ -80,6 +80,7 @@
                   "en/api-reference/common/model-catalog",
                   "en/api-reference/common/model-status",
                   "en/api-reference/common/files-upload",
+                  "en/api-reference/common/files",
                   "en/api-reference/common/query",
                   "en/api-reference/images/query",
                   "en/api-reference/common/sound-clone-query"
@@ -333,6 +334,7 @@
                 "group": "Chat",
                 "pages": [
                   "en/api-reference/chat/completions",
+                  "en/api-reference/chat/responses",
                   "en/api-reference/chat/messages"
                 ]
               }
@@ -451,6 +453,7 @@
                   "zh/api-reference/common/model-catalog",
                   "zh/api-reference/common/model-status",
                   "zh/api-reference/common/files-upload",
+                  "zh/api-reference/common/files",
                   "zh/api-reference/common/query",
                   "zh/api-reference/images/query",
                   "zh/api-reference/common/sound-clone-query"
@@ -704,6 +707,7 @@
                 "group": "对话",
                 "pages": [
                   "zh/api-reference/chat/completions",
+                  "zh/api-reference/chat/responses",
                   "zh/api-reference/chat/messages"
                 ]
               }

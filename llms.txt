@@ -83,6 +83,10 @@
 
 - [Chat Completions](https://docs.viraltok.ai/en/api-reference/chat/completions.md): OpenAI-compatible LLM chat (`gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6.3-astra`, `claude-sonnet-5`, `deepseek-v4.1-flash`); pay-as-you-go token billing with cache read/write breakdown.
 - [Chat Completions](https://docs.viraltok.ai/zh/api-reference/chat/completions.md): 兼容 OpenAI 的 LLM 对话（`gpt-5.6-sol`、`gpt-5.6-terra`、`gpt-6.3-astra`、`claude-sonnet-5`、`deepseek-v4.1-flash`）；按 token 计费，支持缓存读/写分段。
+- [Responses](https://docs.viraltok.ai/en/api-reference/chat/responses.md): OpenAI-compatible Responses API. `gpt-6.3-astra` can understand video with `video_read` after you upload a file to `POST /api/v1/files`.
+- [Responses](https://docs.viraltok.ai/zh/api-reference/chat/responses.md): 兼容 OpenAI 的 Responses 接口。`gpt-6.3-astra` 可通过 `video_read` 理解视频，先调用 `POST /api/v1/files` 上传并获取 `file_id`。
+- [Files](https://docs.viraltok.ai/en/api-reference/common/files.md): OpenAI-compatible Files API. Upload with `purpose=user_data` to get a `file_id` for Responses `video_read`.
+- [Files](https://docs.viraltok.ai/zh/api-reference/common/files.md): 兼容 OpenAI 的 Files 接口。使用 `purpose=user_data` 上传后得到 `file_id`，供 Responses `video_read` 引用。
 - [Messages](https://docs.viraltok.ai/en/api-reference/chat/messages.md): Anthropic Messages API for `claude-opus-5-5` at `POST /api/open-api/v1/messages`. Not available on Chat Completions.
 - [Messages](https://docs.viraltok.ai/zh/api-reference/chat/messages.md): `claude-opus-5-5` 的 Anthropic Messages 接口，路径 `POST /api/open-api/v1/messages`，不走 Chat Completions。
 - [Probe model pricing](https://docs.viraltok.ai/en/api-reference/common/model-catalog.md): Public model catalog including `llm` billing models.

@@ -1,0 +1,95 @@
+---
+title: 'Responses'
+openapi: 'POST /api/v1/responses'
+---
+<Note>
+**Compatibility note**: `POST /api/open-api/v1/responses` still works and matches `POST /api/v1/responses`.
+</Note>
+
+OpenAI-compatible **Responses** API. Send `input`, receive model output, and optionally stream. Billing is **pay-as-you-go** from your JimiCoin balance using token counts in `usage`.
+
+`gpt-6.3-astra` can inspect video with `video_read`. Upload the video with [Files](/en/api-reference/common/files) to get a `file_id`, then reference that file here.
+
+<Info>
+**Agent tools such as Codex default to this endpoint.** See [Codex integration](/en/api-reference/llm/integrations/codex). Use [Chat Completions](/en/api-reference/chat/completions) when you need the `messages` format.
+</Info>
+
+<Note>
+Successful calls return the **Responses JSON or SSE body**. Platform errors (auth, balance, validation) use `{ "code", "msg" }` with HTTP 200. After authentication succeeds, Files and `file_id` errors use OpenAI-style HTTP 4xx and `{ "error": { "message" } }`.
+</Note>
+
+### Authentication
+
+```http
+Authorization: Bearer <API_KEY>
+```
+
+### Endpoint
+
+```http
+POST https://api.viraltok.ai/api/v1/responses
+Content-Type: application/json
+```
+
+### Supported models
+
+Same models as [Chat Completions](/en/api-reference/chat/completions). The default is `gpt-5.6-sol`. Video understanding with `video_read` is available on `gpt-6.3-astra`.
+
+### Text request example
+
+```json
+{
+  "model": "gpt-6.3-astra",
+  "input": "Say hello in one sentence."
+}
+```
+
+## Video understanding
+
+Only `gpt-6.3-astra` supports this. Prefer hosted mode: the platform reads the uploaded video and returns the analysis in one response.
+
+1. Call `POST /api/v1/files` with `purpose=user_data` and upload an MP4 / MOV / WebM video. Maximum size is 100 MB.
+2. Call this endpoint with `tools: [{ "type": "video_read", "execution": "server" }]` and include `input_video_reference` plus your question.
+
+```bash
+file_id=$(curl -sS https://api.viraltok.ai/api/v1/files \
+  -H "Authorization: Bearer $VIRALTOK_API_KEY" \
+  -F purpose=user_data \
+  -F file=@clip.mp4 | jq -r .id)
+
+curl -sS https://api.viraltok.ai/api/v1/responses \
+  -H "Authorization: Bearer $VIRALTOK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"gpt-6.3-astra\",
+    \"tools\": [{ \"type\": \"video_read\", \"execution\": \"server\" }],
+    \"input\": [{
+      \"role\": \"user\",
+      \"content\": [
+        { \"type\": \"input_video_reference\", \"execution\": \"server\", \"file_id\": \"$file_id\" },
+        { \"type\": \"input_text\", \"text\": \"Summarize the picture and soundtrack.\" }
+      ]
+    }]
+  }"
+```
+
+Read the answer from `output_text` on the `type=message` item. `output` can also include `video_metadata_call`, `video_read_call`, and their results.
+
+Client mode is also available: set `execution` to `client` on both the tool and `input_video_reference`, and identify the video with your own `video_id`. The model returns `video_metadata_call` / `video_read_call`; reply with metadata, frames, and audio for each `call_id`, then continue. Hosted mode does not require you to extract frames.
+
+The public URL from `POST /api/v1/files/upload` is not a `file_id`.
+
+### Usage and billing
+
+Billing uses the Responses token usage and follows the same rules as [Chat Completions](/en/api-reference/chat/completions#usage-and-billing). Video reads count the frames and audio the model actually inspected as input tokens. `gpt-6.3-astra` uses long-context pricing when input exceeds 272,000 tokens.
+
+When `stream=true`, hosted `video_read` returns the finished result as SSE after analysis completes.
+
+### Errors
+
+| Case | Behavior |
+| :--- | :--- |
+| Missing or invalid API key | `{ "code", "msg" }` with HTTP 200 |
+| Unknown `file_id` or file owned by another account | HTTP 404 |
+| File is not a video | HTTP 400 |
+| Insufficient balance or unavailable model | `{ "code", "msg" }` |

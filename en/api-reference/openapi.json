@@ -4756,6 +4756,384 @@
           }
         }
       }
+    },
+    "/api/v1/responses": {
+      "post": {
+        "summary": "Responses",
+        "description": "Prefer `POST /api/v1/responses`. OpenAI-compatible Responses API. Default model gpt-5.6-sol. gpt-6.3-astra can understand video with video_read after POST /api/v1/files with purpose=user_data. Billed from usage tokens. stream=true returns SSE.",
+        "operationId": "responsesV1En",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Billing model ID. Defaults to gpt-5.6-sol. Video understanding uses gpt-6.3-astra."
+                  },
+                  "input": {
+                    "description": "Responses input. For video_read, send a user message with input_video_reference and input_text."
+                  },
+                  "tools": {
+                    "type": "array",
+                    "description": "Optional tools. Hosted video understanding uses [{\"type\":\"video_read\",\"execution\":\"server\"}]."
+                  },
+                  "stream": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "examples": {
+                "videoRead": {
+                  "summary": "Video understanding",
+                  "value": {
+                    "model": "gpt-6.3-astra",
+                    "tools": [
+                      {
+                        "type": "video_read",
+                        "execution": "server"
+                      }
+                    ],
+                    "input": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "input_video_reference",
+                            "execution": "server",
+                            "file_id": "file-abc123"
+                          },
+                          {
+                            "type": "input_text",
+                            "text": "Summarize this video."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Responses JSON, or SSE when stream=true"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/responses": {
+      "post": {
+        "summary": "Responses (compatibility alias)",
+        "description": "Compatibility alias; prefer `/api/v1/responses`. OpenAI-compatible Responses API. Default model gpt-5.6-sol. gpt-6.3-astra can understand video with video_read after POST /api/v1/files with purpose=user_data. Billed from usage tokens. stream=true returns SSE.",
+        "operationId": "responsesAliasEn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Billing model ID. Defaults to gpt-5.6-sol. Video understanding uses gpt-6.3-astra."
+                  },
+                  "input": {
+                    "description": "Responses input. For video_read, send a user message with input_video_reference and input_text."
+                  },
+                  "tools": {
+                    "type": "array",
+                    "description": "Optional tools. Hosted video understanding uses [{\"type\":\"video_read\",\"execution\":\"server\"}]."
+                  },
+                  "stream": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "examples": {
+                "videoRead": {
+                  "summary": "Video understanding",
+                  "value": {
+                    "model": "gpt-6.3-astra",
+                    "tools": [
+                      {
+                        "type": "video_read",
+                        "execution": "server"
+                      }
+                    ],
+                    "input": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "input_video_reference",
+                            "execution": "server",
+                            "file_id": "file-abc123"
+                          },
+                          {
+                            "type": "input_text",
+                            "text": "Summarize this video."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Responses JSON, or SSE when stream=true"
+          }
+        }
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "summary": "Upload Files object",
+        "description": "OpenAI-compatible file upload. Returns a file_id for Responses video_read. Use purpose=user_data. Maximum size 100 MB. Unlike /files/upload, this does not return a public URL.",
+        "operationId": "createOpenAIFileEn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "example": "user_data"
+                  },
+                  "expires_after[seconds]": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File object with id"
+          }
+        }
+      },
+      "get": {
+        "summary": "List files",
+        "operationId": "listOpenAIFilesEn",
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File list"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files": {
+      "post": {
+        "summary": "Upload Files object (compatibility alias)",
+        "description": "Compatibility alias; prefer `/api/v1/files`. OpenAI-compatible file upload. Returns a file_id for Responses video_read. Use purpose=user_data. Maximum size 100 MB. Unlike /files/upload, this does not return a public URL.",
+        "operationId": "createOpenAIFileAliasEn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "example": "user_data"
+                  },
+                  "expires_after[seconds]": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File object with id"
+          }
+        }
+      },
+      "get": {
+        "summary": "List files",
+        "operationId": "listOpenAIFilesAliasEn",
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File list"
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}": {
+      "get": {
+        "summary": "Retrieve file",
+        "operationId": "retrieveOpenAIFileEn",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File object"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete file",
+        "operationId": "retrieveOpenAIFileEnDelete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files/{file_id}": {
+      "get": {
+        "summary": "Retrieve file",
+        "operationId": "retrieveOpenAIFileAliasEn",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "File object"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete file",
+        "operationId": "retrieveOpenAIFileAliasEnDelete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted"
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/content": {
+      "get": {
+        "summary": "Download file content",
+        "operationId": "openaiFileContentEn",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw file bytes"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files/{file_id}/content": {
+      "get": {
+        "summary": "Download file content",
+        "operationId": "openaiFileContentAliasEn",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw file bytes"
+          }
+        }
+      }
     }
   },
   "components": {

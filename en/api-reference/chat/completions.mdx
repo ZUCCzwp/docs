@@ -10,7 +10,7 @@ openapi: 'POST /api/v1/chat/completions'
 OpenAI-compatible **Chat Completions** for ViraltokAI LLM models. Send multi-turn `messages`, receive assistant replies, and optionally stream tokens. Billing is **pay-as-you-go** from your JimiCoin balance using token counts returned in `usage`.
 
 <Info>
-**Agent tools such as Codex default to the Responses API** (`POST /api/v1/responses`), not this Chat Completions page. See [Codex integration](/en/api-reference/llm/integrations/codex). Use this endpoint for scripts, backend SDKs, and integrations that require the `messages` format.
+**Agent tools such as Codex default to the Responses API** (`POST /api/v1/responses`), not this Chat Completions page. See [Responses](/en/api-reference/chat/responses) and [Codex integration](/en/api-reference/llm/integrations/codex). `gpt-6.3-astra` video understanding also uses Responses `video_read`. Use this endpoint for scripts, backend SDKs, and integrations that require the `messages` format.
 </Info>
 
 <Note>

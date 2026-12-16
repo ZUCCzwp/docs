@@ -1,0 +1,65 @@
+---
+title: 'Files'
+openapi: 'POST /api/v1/files'
+---
+<Note>
+**Compatibility note**: `/api/open-api/v1/files` matches `POST /api/v1/files`.
+</Note>
+
+OpenAI-compatible Files API. Upload a file to get a `file_id` for `video_read` on [Responses](/en/api-reference/chat/responses).
+
+This is different from [Upload file](/en/api-reference/common/files-upload). `/files/upload` returns a public URL for generation APIs. This endpoint returns a `file-...` ID.
+
+### Authentication
+
+```http
+Authorization: Bearer <API_KEY>
+```
+
+## Upload a file
+
+```http
+POST https://api.viraltok.ai/api/v1/files
+```
+
+Send `multipart/form-data`:
+
+| Field | Required | Description |
+| :--- | :--- | :--- |
+| `file` | Yes | File bytes. Maximum size is 100 MB |
+| `purpose` | Yes | Use `user_data` for video understanding |
+| `expires_after[seconds]` | No | Lifetime in seconds. Omit to keep the file until you delete it |
+
+```bash
+curl -sS https://api.viraltok.ai/api/v1/files \
+  -H "Authorization: Bearer $VIRALTOK_API_KEY" \
+  -F purpose=user_data \
+  -F file=@clip.mp4
+```
+
+Example success response:
+
+```json
+{
+  "id": "file-abc123",
+  "object": "file",
+  "bytes": 102400,
+  "created_at": 1797410000,
+  "filename": "clip.mp4",
+  "purpose": "user_data",
+  "status": "processed"
+}
+```
+
+Video understanding accepts common video formats such as `.mp4`, `.mov`, and `.webm`.
+
+## Other operations
+
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/v1/files` | List files for the current account. Filter with `purpose` |
+| `GET` | `/api/v1/files/{file_id}` | Retrieve file metadata |
+| `GET` | `/api/v1/files/{file_id}/content` | Download file bytes |
+| `DELETE` | `/api/v1/files/{file_id}` | Delete a file |
+
+Files are visible only to the owning account. After deletion, the `file_id` can no longer be used with `video_read`.

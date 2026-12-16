@@ -269,12 +269,21 @@
                   },
                   "thinking_level": {
                     "type": "string",
-                    "enum": ["minimal", "medium", "high"],
+                    "enum": [
+                      "minimal",
+                      "medium",
+                      "high"
+                    ],
                     "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
                   },
                   "media_resolution": {
                     "type": "string",
-                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "ultra_high"
+                    ],
                     "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
                   },
                   "google_search": {
@@ -296,7 +305,9 @@
                   "document_urls": {
                     "type": "array",
                     "maxItems": 10,
-                    "items": {"type": "string"},
+                    "items": {
+                      "type": "string"
+                    },
                     "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
                   },
                   "video_url": {
@@ -306,7 +317,9 @@
                   "video_urls": {
                     "type": "array",
                     "maxItems": 10,
-                    "items": {"type": "string"},
+                    "items": {
+                      "type": "string"
+                    },
                     "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
                   },
                   "watermark": {
@@ -3647,12 +3660,21 @@
                   },
                   "thinking_level": {
                     "type": "string",
-                    "enum": ["minimal", "medium", "high"],
+                    "enum": [
+                      "minimal",
+                      "medium",
+                      "high"
+                    ],
                     "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
                   },
                   "media_resolution": {
                     "type": "string",
-                    "enum": ["low", "medium", "high", "ultra_high"],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "ultra_high"
+                    ],
                     "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
                   },
                   "google_search": {
@@ -3674,7 +3696,9 @@
                   "document_urls": {
                     "type": "array",
                     "maxItems": 10,
-                    "items": {"type": "string"},
+                    "items": {
+                      "type": "string"
+                    },
                     "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
                   },
                   "video_url": {
@@ -3684,7 +3708,9 @@
                   "video_urls": {
                     "type": "array",
                     "maxItems": 10,
-                    "items": {"type": "string"},
+                    "items": {
+                      "type": "string"
+                    },
                     "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
                   },
                   "watermark": {
@@ -4913,6 +4939,384 @@
           }
         }
       }
+    },
+    "/api/v1/responses": {
+      "post": {
+        "summary": "Responses",
+        "description": "推荐 `POST /api/v1/responses`。兼容 OpenAI Responses。默认模型 gpt-5.6-sol。gpt-6.3-astra 可通过 video_read 理解视频：先 POST /api/v1/files 上传 purpose=user_data，再在 input 中引用 file_id。按 usage token 计费。stream=true 返回 SSE。",
+        "operationId": "responsesV1Zh",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "计费模型 ID。默认 gpt-5.6-sol。视频理解使用 gpt-6.3-astra。"
+                  },
+                  "input": {
+                    "description": "Responses input。视频理解时传入含 input_video_reference 与 input_text 的 user 消息。"
+                  },
+                  "tools": {
+                    "type": "array",
+                    "description": "可选工具。hosted 视频理解使用 [{\"type\":\"video_read\",\"execution\":\"server\"}]。"
+                  },
+                  "stream": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "examples": {
+                "videoRead": {
+                  "summary": "视频理解",
+                  "value": {
+                    "model": "gpt-6.3-astra",
+                    "tools": [
+                      {
+                        "type": "video_read",
+                        "execution": "server"
+                      }
+                    ],
+                    "input": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "input_video_reference",
+                            "execution": "server",
+                            "file_id": "file-abc123"
+                          },
+                          {
+                            "type": "input_text",
+                            "text": "请总结这段视频。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Responses JSON；stream=true 时为 SSE"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/responses": {
+      "post": {
+        "summary": "Responses（兼容别名）",
+        "description": "兼容别名，推荐改用 `/api/v1/responses`。 兼容 OpenAI Responses。默认模型 gpt-5.6-sol。gpt-6.3-astra 可通过 video_read 理解视频：先 POST /api/v1/files 上传 purpose=user_data，再在 input 中引用 file_id。按 usage token 计费。stream=true 返回 SSE。",
+        "operationId": "responsesAliasZh",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "计费模型 ID。默认 gpt-5.6-sol。视频理解使用 gpt-6.3-astra。"
+                  },
+                  "input": {
+                    "description": "Responses input。视频理解时传入含 input_video_reference 与 input_text 的 user 消息。"
+                  },
+                  "tools": {
+                    "type": "array",
+                    "description": "可选工具。hosted 视频理解使用 [{\"type\":\"video_read\",\"execution\":\"server\"}]。"
+                  },
+                  "stream": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "examples": {
+                "videoRead": {
+                  "summary": "视频理解",
+                  "value": {
+                    "model": "gpt-6.3-astra",
+                    "tools": [
+                      {
+                        "type": "video_read",
+                        "execution": "server"
+                      }
+                    ],
+                    "input": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "input_video_reference",
+                            "execution": "server",
+                            "file_id": "file-abc123"
+                          },
+                          {
+                            "type": "input_text",
+                            "text": "请总结这段视频。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Responses JSON；stream=true 时为 SSE"
+          }
+        }
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "summary": "上传 Files 文件",
+        "description": "OpenAI 兼容 Files 上传。返回 file_id，供 Responses video_read 使用。purpose 请用 user_data。单文件最大 100 MB。这与 /files/upload 返回公网 URL 不同。",
+        "operationId": "createOpenAIFileZh",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "example": "user_data"
+                  },
+                  "expires_after[seconds]": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回含 id 的 File 对象"
+          }
+        }
+      },
+      "get": {
+        "summary": "列出文件",
+        "operationId": "listOpenAIFilesZh",
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件列表"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files": {
+      "post": {
+        "summary": "上传 Files 文件（兼容别名）",
+        "description": "兼容别名，推荐 `/api/v1/files`。 OpenAI 兼容 Files 上传。返回 file_id，供 Responses video_read 使用。purpose 请用 user_data。单文件最大 100 MB。这与 /files/upload 返回公网 URL 不同。",
+        "operationId": "createOpenAIFileAliasZh",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "example": "user_data"
+                  },
+                  "expires_after[seconds]": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回含 id 的 File 对象"
+          }
+        }
+      },
+      "get": {
+        "summary": "列出文件",
+        "operationId": "listOpenAIFilesAliasZh",
+        "parameters": [
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件列表"
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}": {
+      "get": {
+        "summary": "查询文件",
+        "operationId": "retrieveOpenAIFileZh",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件对象"
+          }
+        }
+      },
+      "delete": {
+        "summary": "删除文件",
+        "operationId": "retrieveOpenAIFileZhDelete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已删除"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files/{file_id}": {
+      "get": {
+        "summary": "查询文件",
+        "operationId": "retrieveOpenAIFileAliasZh",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件对象"
+          }
+        }
+      },
+      "delete": {
+        "summary": "删除文件",
+        "operationId": "retrieveOpenAIFileAliasZhDelete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已删除"
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/content": {
+      "get": {
+        "summary": "下载文件内容",
+        "operationId": "openaiFileContentZh",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件字节"
+          }
+        }
+      }
+    },
+    "/api/open-api/v1/files/{file_id}/content": {
+      "get": {
+        "summary": "下载文件内容",
+        "operationId": "openaiFileContentAliasZh",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件字节"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5209,12 +5613,21 @@
           },
           "thinking_level": {
             "type": "string",
-            "enum": ["minimal", "medium", "high"],
+            "enum": [
+              "minimal",
+              "medium",
+              "high"
+            ],
             "description": "nano-banana-3 思考程度。省略时按 medium。超分不能传。"
           },
           "media_resolution": {
             "type": "string",
-            "enum": ["low", "medium", "high", "ultra_high"],
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "ultra_high"
+            ],
             "description": "nano-banana-3 参考图输入精度。省略时按 high。文生图和超分不能传；SVG 只能省略或传 high。"
           },
           "google_search": {
@@ -5236,7 +5649,9 @@
           "document_urls": {
             "type": "array",
             "maxItems": 10,
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "description": "nano-banana-3 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑。"
           },
           "video_url": {
@@ -5246,7 +5661,9 @@
           "video_urls": {
             "type": "array",
             "maxItems": 10,
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "description": "nano-banana-3 参考视频 URL 列表，与 video_url 相同。"
           },
           "watermark": {

@@ -1,0 +1,95 @@
+---
+title: 'Responses'
+openapi: 'POST /api/v1/responses'
+---
+<Note>
+**备注（兼容路径）**：`POST /api/open-api/v1/responses` 仍可用，行为与 `POST /api/v1/responses` 相同。
+</Note>
+
+兼容 OpenAI 的 **Responses** 接口。传入 `input` 获取模型输出，可选流式。按响应 `usage` 中的 token **按量计费**，从账户吉米币（JimiCoin）扣减。
+
+`gpt-6.3-astra` 可通过 `video_read` 理解视频。先用 [Files](/zh/api-reference/common/files) 上传视频拿到 `file_id`，再在本接口引用该文件。
+
+<Info>
+**Codex 等 Agent 工具默认走本接口。** 详见 [Codex 集成](/zh/api-reference/llm/integrations/codex)。需要 `messages` 格式时，改用 [Chat Completions](/zh/api-reference/chat/completions)。
+</Info>
+
+<Note>
+成功时响应体为 **Responses 原始 JSON 或 SSE**。平台侧错误（鉴权、余额、参数）仍返回 `{ "code", "msg" }` 且 HTTP 200。已通过鉴权后，Files 与 `file_id` 相关错误按 OpenAI 风格返回 HTTP 4xx 与 `{ "error": { "message" } }`。
+</Note>
+
+### 鉴权
+
+```http
+Authorization: Bearer <API_KEY>
+```
+
+### 接口地址
+
+```http
+POST https://api.viraltok.ai/api/v1/responses
+Content-Type: application/json
+```
+
+### 支持的模型
+
+与 [Chat Completions](/zh/api-reference/chat/completions) 相同，默认 `gpt-5.6-sol`。视频理解目前仅 `gpt-6.3-astra` 支持 `video_read`。
+
+### 文本请求示例
+
+```json
+{
+  "model": "gpt-6.3-astra",
+  "input": "用一句话打个招呼。"
+}
+```
+
+## 视频理解
+
+仅 `gpt-6.3-astra` 支持。推荐 hosted 模式：平台读取你上传的视频，并在一次响应里返回分析结果。
+
+1. `POST /api/v1/files`，`purpose` 设为 `user_data`，上传 MP4 / MOV / WebM 等视频，单文件不超过 100 MB。
+2. 调用本接口，设置 `tools: [{ "type": "video_read", "execution": "server" }]`，并在 `input` 里放入 `input_video_reference` 与问题文本。
+
+```bash
+file_id=$(curl -sS https://api.viraltok.ai/api/v1/files \
+  -H "Authorization: Bearer $VIRALTOK_API_KEY" \
+  -F purpose=user_data \
+  -F file=@clip.mp4 | jq -r .id)
+
+curl -sS https://api.viraltok.ai/api/v1/responses \
+  -H "Authorization: Bearer $VIRALTOK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{
+    \"model\": \"gpt-6.3-astra\",
+    \"tools\": [{ \"type\": \"video_read\", \"execution\": \"server\" }],
+    \"input\": [{
+      \"role\": \"user\",
+      \"content\": [
+        { \"type\": \"input_video_reference\", \"execution\": \"server\", \"file_id\": \"$file_id\" },
+        { \"type\": \"input_text\", \"text\": \"请总结这段视频的画面和声音。\" }
+      ]
+    }]
+  }"
+```
+
+成功后从 `output` 里 `type=message` 的 `output_text` 读取答案。`output` 中也可能包含 `video_metadata_call`、`video_read_call` 及其结果。
+
+也可以使用 client 模式：将 tool 与 `input_video_reference` 的 `execution` 设为 `client`，用你自己的 `video_id` 标识视频。模型会返回 `video_metadata_call` / `video_read_call`，你需要按 `call_id` 回传元数据、帧和音频后再继续请求。hosted 模式不需要你自己抽帧。
+
+`POST /api/v1/files/upload` 返回的是公网 URL，不能当作 `file_id` 使用。
+
+### 用量与计费
+
+按该次 Responses 的 token 用量计费，规则与 [Chat Completions](/zh/api-reference/chat/completions#用量与计费) 相同。视频理解会计入模型实际读取的帧和音频对应的输入 token。`gpt-6.3-astra` 在输入超过 272,000 token 时按长上下文计价。
+
+`stream=true` 时，hosted `video_read` 会在分析完成后以 SSE 返回最终结果。
+
+### 错误说明
+
+| 情况 | 行为 |
+| :--- | :--- |
+| API Key 缺失或无效 | `{ "code", "msg" }`，HTTP 200 |
+| `file_id` 不存在或不属于当前账号 | HTTP 404 |
+| 文件不是视频 | HTTP 400 |
+| 余额不足或模型不可用 | `{ "code", "msg" }` |

@@ -10,7 +10,7 @@ openapi: 'POST /api/v1/chat/completions'
 兼容 OpenAI 的 **Chat Completions** 对话接口，支持 ViraltokAI LLM 模型。传入多轮 `messages` 获取助手回复，可选流式输出。按响应 `usage` 中的 token **按量计费**，从账户吉米币（JimiCoin）扣减。
 
 <Info>
-**Codex 等 Agent 工具默认请走 Responses API**（`POST /api/v1/responses`），而非本页 Chat Completions。详见 [Codex 集成](/zh/api-reference/llm/integrations/codex)。本接口适用于脚本、后端 SDK 及需要 `messages` 格式的集成。
+**Codex 等 Agent 工具默认请走 Responses API**（`POST /api/v1/responses`），而非本页 Chat Completions。详见 [Responses](/zh/api-reference/chat/responses) 与 [Codex 集成](/zh/api-reference/llm/integrations/codex)。`gpt-6.3-astra` 的视频理解也走 Responses `video_read`。本接口适用于脚本、后端 SDK 及需要 `messages` 格式的集成。
 </Info>
 
 <Note>

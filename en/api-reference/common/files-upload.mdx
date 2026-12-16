@@ -5,6 +5,8 @@ openapi: 'POST /api/v1/files/upload'
 
 Upload an image, video, or audio file and receive a publicly accessible URL. Use the returned URL as reference media in video generation, image editing, and other API endpoints.
 
+Responses `video_read` needs a `file_id`. Use [Files](/en/api-reference/common/files) for that.
+
 <Note>
 Maximum file size is **100 MB**. The form field name must be `file`, sent as `multipart/form-data`.
 </Note>

@@ -4190,6 +4190,73 @@
         }
       }
     },
+    "/api/v1/status": {
+      "get": {
+        "summary": "Model availability status",
+        "description": "Return live availability and 30-day daily success-rate history for all active models. No API key is required.",
+        "operationId": "listModelStatusV1",
+        "security": [],
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "cURL",
+            "source": "curl -X GET 'https://api.viraltok.ai/api/v1/status'"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelStatusApiResponse"
+                },
+                "examples": {
+                  "success": {
+                    "summary": "Success",
+                    "value": {
+                      "code": 20000,
+                      "msg": "ok",
+                      "data": {
+                        "models": {
+                          "seed-audio-1.5": {
+                            "status": "operational",
+                            "success_rate": 100,
+                            "avg_duration": 6.2,
+                            "sample_count": 12,
+                            "history": [
+                              {
+                                "date": "2026-12-11",
+                                "success_rate": 100,
+                                "sample_count": 12
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/upload": {
       "post": {
         "summary": "Upload File",
@@ -10422,6 +10489,81 @@
           },
           "data": {
             "$ref": "#/components/schemas/ModelCatalogData"
+          }
+        }
+      },
+      "AvailabilityPoint": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Date in YYYY-MM-DD",
+            "example": "2026-12-11"
+          },
+          "success_rate": {
+            "type": "number",
+            "description": "Daily success rate (0-100)"
+          },
+          "sample_count": {
+            "type": "integer",
+            "description": "Daily sample count"
+          }
+        }
+      },
+      "ModelAvailability": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Current status: operational, degraded, or outage",
+            "example": "operational"
+          },
+          "success_rate": {
+            "type": "number",
+            "description": "Recent sliding-window success rate (0-100)"
+          },
+          "avg_duration": {
+            "type": "number",
+            "description": "Recent average task duration in seconds"
+          },
+          "sample_count": {
+            "type": "integer",
+            "description": "Recent sample count"
+          },
+          "history": {
+            "type": "array",
+            "description": "30-day daily history",
+            "items": {
+              "$ref": "#/components/schemas/AvailabilityPoint"
+            }
+          }
+        }
+      },
+      "ModelStatusData": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "object",
+            "description": "Availability keyed by billing model name",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelAvailability"
+            }
+          }
+        }
+      },
+      "ModelStatusApiResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ModelStatusData"
           }
         }
       },

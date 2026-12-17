@@ -78,7 +78,7 @@ curl --request GET \
 
 图片任务使用 `GET /api/v1/images/{taskId}`。
 
-调用失败时请同时看 HTTP 状态码和 JSON `code`，示例见 [错误码](/zh/api-reference/common/errors)。
+调用失败时请同时看 HTTP 状态码和 JSON `code`，示例见 [错误码](/zh/api-reference/common/errors)。反馈问题时请提供响应头 `X-Viraltok-Request-Id`，异步任务再附上 `task_id`。
 
 ## 下一步
 

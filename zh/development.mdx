@@ -19,6 +19,19 @@ icon: 'terminal'
 </Step>
 </Steps>
 
+## 请求编号
+
+每个接口的响应头都会带 `X-Viraltok-Request-Id`。它相当于这次 HTTP 调用的追踪编号。
+
+反馈问题时请一并提供这个编号。视频、图片等异步任务请再附上 `task_id`。
+
+可用 `curl -i` 查看响应头：
+
+```bash
+curl -i https://api.viraltok.ai/api/v1/videos/{taskId} \
+  -H "Authorization: Bearer <token>"
+```
+
 ## 错误处理
 
 OpenAPI 请同时看 HTTP 状态码和 JSON `code`。完整对照表和 curl 示例见 [错误码](/zh/api-reference/common/errors)。
@@ -58,7 +71,7 @@ OpenAPI 请同时看 HTTP 状态码和 JSON `code`。完整对照表和 curl 示
 
 ## 支持
 
-如果您在开发过程中遇到问题，可以通过以下方式获取帮助：
+如果您在开发过程中遇到问题，可以通过以下方式获取帮助。请同时提供响应头里的 `X-Viraltok-Request-Id`；异步任务再附上 `task_id`。
 
 * 📧 邮件支持：[business@viralwave.ai](mailto:business@viralwave.ai)
 * 💬 在线客服：访问我们的网站

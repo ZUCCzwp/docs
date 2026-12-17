@@ -31,7 +31,7 @@ Welcome to our FAQ page. If you can't find the answer to your question here, ple
     2. Your account balance is insufficient to cover the cost.
     3. High server load or temporary third-party interruptions.
     
-    If the create request fails, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors). If the task was created and later failed, query the task and read `error_message`.
+    If the create request fails, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors). If the task was created and later failed, query the task and read `error_message`. When you report an issue, include the `X-Viraltok-Request-Id` response header and the `task_id`.
   </Accordion>
   <Accordion title="How do I retrieve my generated results?" icon="magnifying-glass">
     Because most generation tasks (especially video and high-res images) take time to process, our API uses an asynchronous model.

@@ -77,7 +77,7 @@ curl --request GET \
 
 For image tasks, use `GET /api/v1/images/{taskId}`.
 
-If a call fails, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors).
+If a call fails, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors). When you report an issue, include the `X-Viraltok-Request-Id` response header, and add `task_id` for async tasks.
 
 ## Next Steps
 

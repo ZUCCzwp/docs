@@ -7,6 +7,8 @@ description: 'OpenAPI 的 HTTP 状态码、业务码，以及对应的 curl 示�
 
 成功时 HTTP 为 `200`，`code` 为 `20000`。参数校验、任务不存在、鉴权、余额、额度、限流、容量不足、模型暂不可用失败时，JSON `code` 与 HTTP 状态码相同。
 
+每个响应的响应头都带 `X-Viraltok-Request-Id`。反馈问题时请一并提供；异步任务再附上 `task_id`。
+
 ## HTTP 状态码
 
 | HTTP | 含义 | 响应体 |

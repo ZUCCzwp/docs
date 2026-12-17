@@ -31,7 +31,7 @@ icon: 'circle-question'
     2. 您的账户余额不足以支付当前请求。
     3. 服务端暂时处于高负载状态。
     
-    创建请求失败时，请同时看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。任务已经创建后失败，请查询任务并读取 `error_message`。
+    创建请求失败时，请同时看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。任务已经创建后失败，请查询任务并读取 `error_message`。反馈问题时请提供响应头 `X-Viraltok-Request-Id`，并附上 `task_id`。
   </Accordion>
   <Accordion title="如何获取生成成功后的结果？" icon="magnifying-glass">
     由于大多数生成任务（特别是视频生成和高清图像生成）较为耗时，API 设计为异步模式。

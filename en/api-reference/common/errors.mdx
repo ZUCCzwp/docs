@@ -7,6 +7,8 @@ Most video and image endpoints require both the **HTTP status** and the JSON `co
 
 A successful call returns HTTP `200` and `code` `20000`. For parameter validation, a missing task, auth, balance, quota, rate-limit, exhausted capacity, and temporarily unavailable model failures, JSON `code` matches the HTTP status.
 
+Every response includes the `X-Viraltok-Request-Id` header. Include it when you report an issue. For async tasks, also include the `task_id`.
+
 ## HTTP status codes
 
 | HTTP | Meaning | Body |

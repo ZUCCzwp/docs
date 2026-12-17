@@ -19,6 +19,19 @@ Obtain the generation results once the task is complete
 </Step>
 </Steps>
 
+## Request ID
+
+Every API response includes the `X-Viraltok-Request-Id` header. Treat it as the trace ID for that HTTP call.
+
+When you report an issue, include this ID. For async video or image tasks, also include the `task_id`.
+
+Use `curl -i` to inspect response headers:
+
+```bash
+curl -i https://api.viraltok.ai/api/v1/videos/{taskId} \
+  -H "Authorization: Bearer <token>"
+```
+
 ## Error Handling
 
 For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors) for the full tables and curl examples.
@@ -58,7 +71,7 @@ For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](
 
 ## Support
 
-If you encounter any issues during development, you can get help through the following channels:
+If you encounter any issues during development, you can get help through the following channels. Include the `X-Viraltok-Request-Id` response header, and add `task_id` for async tasks.
 
 * 📧 Email Support: [business@viralwave.ai](mailto:business@viralwave.ai)
 * 💬 Live Chat: Visit our website

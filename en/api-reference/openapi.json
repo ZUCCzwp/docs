@@ -2876,7 +2876,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create video",
-        "description": "Unified async video create. For Midjourney image-to-video set model to midjourney-video or midjourney-video-720p.",
+        "description": "Unified async video create.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"

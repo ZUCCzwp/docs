@@ -2989,7 +2989,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "创建视频",
-        "description": "统一异步视频创建入口。Midjourney 图生视频将 model 设为 midjourney-video 或 midjourney-video-720p。",
+        "description": "统一异步视频创建入口。",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"

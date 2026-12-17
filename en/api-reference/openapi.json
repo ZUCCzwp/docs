@@ -6945,10 +6945,20 @@
     },
     "/api/v1/audios": {
       "post": {
-        "summary": "Create Suno music generation task",
-        "description": "Create an async Suno AI music generation task. Poll GET /api/v1/audios/{task_id} for the result.",
+        "summary": "Create audio",
+        "description": "Unified async audio create endpoint. Set model to seed-audio-1.5 for Seed Audio 1.5. Suno music and SoundClone also use this path. Poll GET /api/v1/audios/{id} for the result.",
         "operationId": "createMusicGenerationsV1",
         "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Seed Audio text reading",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"seed-audio-1.5\",\n    \"scenario\": \"text-reading\",\n    \"voice_id\": \"7595874585833116170\",\n    \"prompt\": \"Welcome to Seed Audio 1.5 natural speech synthesis.\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Seed Audio multimodal dubbing",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"seed-audio-1.5\",\n    \"scenario\": \"omni-dubbing\",\n    \"prompt\": \"Generate a tense, cinematic narration matched to the pacing of the scene, with subtle ambient sound effects on transitions.\",\n    \"video_urls\": [\"https://example.com/scene.mp4\"]\n  }'"
+          },
           {
             "lang": "bash",
             "label": "Generate a song",
@@ -6963,6 +6973,26 @@
                 "$ref": "#/components/schemas/MusicGenerationRequest"
               },
               "examples": {
+                "seed_audio_text_reading": {
+                  "summary": "Seed Audio text reading",
+                  "value": {
+                    "model": "seed-audio-1.5",
+                    "scenario": "text-reading",
+                    "voice_id": "7595874585833116170",
+                    "prompt": "Welcome to Seed Audio 1.5 natural speech synthesis."
+                  }
+                },
+                "seed_audio_omni_dubbing": {
+                  "summary": "Seed Audio multimodal dubbing",
+                  "value": {
+                    "model": "seed-audio-1.5",
+                    "scenario": "omni-dubbing",
+                    "prompt": "Generate a tense, cinematic narration matched to the pacing of the scene, with subtle ambient sound effects on transitions.",
+                    "video_urls": [
+                      "https://example.com/scene.mp4"
+                    ]
+                  }
+                },
                 "generate": {
                   "summary": "Generate a song",
                   "value": {
@@ -11561,11 +11591,11 @@
       },
       "MusicGenerationRequest": {
         "type": "object",
-        "description": "Music generation request body. Other fields are passed through unchanged",
+        "description": "Audio create request body, routed by model. Suno may omit model; Seed Audio 1.5 uses seed-audio-1.5. Extra fields are forwarded as-is.",
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "Lyrics or a creative description"
+            "description": "Lyrics, a creative description, or Seed Audio reading / dubbing text"
           },
           "tags": {
             "type": "string",
@@ -11574,7 +11604,7 @@
           "model": {
             "type": "string",
             "default": "suno",
-            "description": "Model name, defaults to suno"
+            "description": "Model name. Suno defaults to suno; Seed Audio 1.5 uses seed-audio-1.5; SoundClone uses sound-cloning-audio"
           },
           "max_mode": {
             "type": "boolean",
@@ -11583,6 +11613,43 @@
           "custom_model_id": {
             "type": "string",
             "description": "Custom model ID"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "text-reading",
+              "omni-dubbing"
+            ],
+            "description": "seed-audio-1.5 scenario: text-reading or omni-dubbing"
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "seed-audio-1.5 voice ID. Required for text-reading, optional for omni-dubbing"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing reference image, max 1; mutually exclusive with audio/video"
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing reference audio, max 6; mutually exclusive with images"
+          },
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing reference video, max 1; mutually exclusive with images"
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for terminal task states"
           }
         },
         "additionalProperties": true

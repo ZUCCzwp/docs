@@ -1,6 +1,33 @@
 ---
 title: 'Seed Audio 1.5 speech & dubbing'
+openapi: 'en/api-reference/openapi.json POST /api/v1/audios'
 ---
+
+<RequestExample>
+```bash Text reading
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "text-reading",
+    "voice_id": "7595874585833116170",
+    "prompt": "Welcome to Seed Audio 1.5 natural speech synthesis."
+  }'
+```
+
+```bash Multimodal dubbing
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "omni-dubbing",
+    "prompt": "Generate a tense, cinematic narration matched to the pacing of the scene, with subtle ambient sound effects on transitions.",
+    "video_urls": ["https://example.com/scene.mp4"]
+  }'
+```
+</RequestExample>
 
 <Note>
 A successful submit returns `task_id`. Poll `GET /api/v1/audios/{task_id}` and read the finished audio from `data.result.audio_url`, along with `data.result.duration` and `data.result.billing_seconds`.

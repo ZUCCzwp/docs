@@ -7229,10 +7229,20 @@
     },
     "/api/v1/audios": {
       "post": {
-        "summary": "创建 Suno 音乐生成任务",
-        "description": "异步生成 Suno AI 音乐。提交成功后使用 GET /api/v1/audios/{task_id} 查询结果。",
+        "summary": "创建音频",
+        "description": "统一异步音频创建入口。Seed Audio 1.5 将 model 设为 seed-audio-1.5；Suno 音乐与 SoundClone 也使用同一路径。提交成功后使用 GET /api/v1/audios/{id} 查询结果。",
         "operationId": "createMusicGenerationsV1",
         "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Seed Audio 文本朗读",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"seed-audio-1.5\",\n    \"scenario\": \"text-reading\",\n    \"voice_id\": \"7595874585833116170\",\n    \"prompt\": \"大家好，欢迎体验 Seed Audio 1.5 高自然度语音合成服务。\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Seed Audio 多模态配音",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"seed-audio-1.5\",\n    \"scenario\": \"omni-dubbing\",\n    \"prompt\": \"请根据画面节奏配一段充满张力的悬疑旁白，并在转场处加入低沉的环境音效。\",\n    \"video_urls\": [\"https://example.com/scene.mp4\"]\n  }'"
+          },
           {
             "lang": "bash",
             "label": "生成一首歌",
@@ -7247,6 +7257,26 @@
                 "$ref": "#/components/schemas/MusicGenerationRequest"
               },
               "examples": {
+                "seed_audio_text_reading": {
+                  "summary": "Seed Audio 文本朗读",
+                  "value": {
+                    "model": "seed-audio-1.5",
+                    "scenario": "text-reading",
+                    "voice_id": "7595874585833116170",
+                    "prompt": "大家好，欢迎体验 Seed Audio 1.5 高自然度语音合成服务。"
+                  }
+                },
+                "seed_audio_omni_dubbing": {
+                  "summary": "Seed Audio 多模态配音",
+                  "value": {
+                    "model": "seed-audio-1.5",
+                    "scenario": "omni-dubbing",
+                    "prompt": "请根据画面节奏配一段充满张力的悬疑旁白，并在转场处加入低沉的环境音效。",
+                    "video_urls": [
+                      "https://example.com/scene.mp4"
+                    ]
+                  }
+                },
                 "generate": {
                   "summary": "生成一首歌",
                   "value": {
@@ -11855,11 +11885,11 @@
       },
       "MusicGenerationRequest": {
         "type": "object",
-        "description": "音乐生成请求体，其他字段原样透传",
+        "description": "音频创建请求体，按 model 路由。Suno 可不传 model；Seed Audio 1.5 传 seed-audio-1.5。其他字段原样透传。",
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "歌词或创作描述"
+            "description": "歌词、创作描述，或 Seed Audio 朗读 / 配音文本"
           },
           "tags": {
             "type": "string",
@@ -11868,7 +11898,7 @@
           "model": {
             "type": "string",
             "default": "suno",
-            "description": "模型名，默认 suno"
+            "description": "模型名。Suno 默认 suno；Seed Audio 1.5 填 seed-audio-1.5；SoundClone 填 sound-cloning-audio"
           },
           "max_mode": {
             "type": "boolean",
@@ -11877,6 +11907,43 @@
           "custom_model_id": {
             "type": "string",
             "description": "自定义模型 ID"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "text-reading",
+              "omni-dubbing"
+            ],
+            "description": "seed-audio-1.5 场景：text-reading 或 omni-dubbing"
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "seed-audio-1.5 音色 ID。text-reading 必填，omni-dubbing 可选"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing 参考图，最多 1 张；与音视频互斥"
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing 参考音频，最多 6 条；与图片互斥"
+          },
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "seed-audio-1.5 omni-dubbing 参考视频，最多 1 条；与图片互斥"
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "任务终态回调地址"
           }
         },
         "additionalProperties": true

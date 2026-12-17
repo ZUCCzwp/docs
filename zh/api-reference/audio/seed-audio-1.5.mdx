@@ -1,6 +1,33 @@
 ---
 title: 'Seed Audio 1.5 语音生成与配音'
+openapi: 'zh/api-reference/openapi.json POST /api/v1/audios'
 ---
+
+<RequestExample>
+```bash 文本朗读
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "text-reading",
+    "voice_id": "7595874585833116170",
+    "prompt": "大家好，欢迎体验 Seed Audio 1.5 高自然度语音合成服务。"
+  }'
+```
+
+```bash 多模态配音
+curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seed-audio-1.5",
+    "scenario": "omni-dubbing",
+    "prompt": "请根据画面节奏配一段充满张力的悬疑旁白，并在转场处加入低沉的环境音效。",
+    "video_urls": ["https://example.com/scene.mp4"]
+  }'
+```
+</RequestExample>
 
 <Note>
 提交成功后会返回 `task_id`。请使用 `GET /api/v1/audios/{task_id}` 轮询任务状态，完成后从 `data.result.audio_url` 获取音频直链，从 `data.result.duration` 与 `data.result.billing_seconds` 读取实际时长与计费秒数。

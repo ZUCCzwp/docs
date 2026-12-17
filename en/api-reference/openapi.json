@@ -1022,7 +1022,7 @@
     "/api/open-api/v1/muse/videos": {
       "post": {
         "summary": "Create Muse Video",
-        "description": "Compatibility alias of `/api/v1/videos`. model). This path is a compatibility alias. Create a Muse video task (`muse-videos`). Text-to-video or up to 9 reference images; ~10s 720p with audio. Poll GET /api/v1/videos/{taskId} for results.",
+        "description": "Compatibility alias of `/api/v1/videos`. model). This path is a compatibility alias. Create a Muse video task (`muse-videos`). Text-to-video or up to 9 reference images; 4-30s (default 10s), 720p with audio. Poll GET /api/v1/videos/{taskId} for results.",
         "operationId": "createMuseVideo",
         "requestBody": {
           "required": true,
@@ -3073,7 +3073,9 @@
                   "value": {
                     "model": "midjourney-video-720p",
                     "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": ["https://example.com/cat.png"],
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
                     "motion": "high",
                     "batch_size": 1,
                     "video_type": "vid_1.1_i2v_720"
@@ -8996,10 +8998,9 @@
           "duration": {
             "type": "integer",
             "default": 10,
-            "enum": [
-              10
-            ],
-            "description": "Video duration in seconds. Fixed at about 10 seconds. Defaults to 10."
+            "description": "Video duration in seconds. Integer from 4 to 30. Defaults to 10.",
+            "minimum": 4,
+            "maximum": 30
           },
           "aspect_ratio": {
             "type": "string",

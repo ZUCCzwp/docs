@@ -1022,7 +1022,7 @@
     "/api/open-api/v1/muse/videos": {
       "post": {
         "summary": "创建 Muse 视频",
-        "description": "兼容别名（推荐 `/api/v1/videos`）。本路径为兼容别名。 创建 Muse（`muse-videos`）视频任务。文生视频或最多 9 张参考图；约 10 秒、720p、带声音。提交后使用 GET /api/v1/videos/{taskId} 查询结果。",
+        "description": "兼容别名（推荐 `/api/v1/videos`）。本路径为兼容别名。 创建 Muse（`muse-videos`）视频任务。文生视频或最多 9 张参考图；4-30 秒（默认 10 秒）、720p、带声音。提交后使用 GET /api/v1/videos/{taskId} 查询结果。",
         "operationId": "createMuseVideo",
         "requestBody": {
           "required": true,
@@ -3186,7 +3186,9 @@
                   "value": {
                     "model": "midjourney-video-720p",
                     "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": ["https://example.com/cat.png"],
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
                     "motion": "high",
                     "batch_size": 1,
                     "video_type": "vid_1.1_i2v_720"
@@ -9280,10 +9282,9 @@
           "duration": {
             "type": "integer",
             "default": 10,
-            "enum": [
-              10
-            ],
-            "description": "视频时长，单位秒。固定约 10 秒。默认 10。"
+            "description": "视频时长，单位秒。可选 4-30 秒的整数，默认 10。",
+            "minimum": 4,
+            "maximum": 30
           },
           "aspect_ratio": {
             "type": "string",

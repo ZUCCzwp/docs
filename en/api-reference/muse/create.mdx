@@ -14,7 +14,7 @@ This endpoint is async. Save the `task_id` from the create response, then poll [
 
 | model | Notes |
 |-------|-------|
-| `muse-videos` | Muse video. Text-to-video or up to 9 reference images. Each request returns one ~10s, 720p, audio-on MP4. Billed per task. |
+| `muse-videos` | Muse video. Text-to-video or up to 9 reference images. Each request returns one 4-30s (default 10s), 720p, audio-on MP4. Billed per second. |
 
 Aliases such as `muse` and `muse-video` normalize to `muse-videos`.
 
@@ -22,7 +22,7 @@ Aliases such as `muse` and `muse-video` normalize to `muse-videos`.
 
 - **Prompt**: Required. Must be non-empty after trimming. Still required when you send reference images.
 - **Reference images**: `images` or `image_urls`, up to 9 public URLs. Omit or send an empty list for text-to-video. References guide generation; they are not guaranteed pixel-identical first frames.
-- **Duration**: Fixed at about 10 seconds. Omit, or pass `10`.
+- **Duration**: `duration` is an integer from 4 to 30 seconds. Defaults to `10`.
 - **Resolution**: `720p` only (default).
 - **Aspect ratio**: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`. Text-to-video defaults to `16:9`. Image-to-video follows the reference composition when omitted. `size` is a compatibility alias and also accepts `auto`. When both are valid, `aspect_ratio` wins.
 - **Audio**: Output includes audio by default. Do not send `audio`.
@@ -31,7 +31,7 @@ Aliases such as `muse` and `muse-video` normalize to `muse-videos`.
 ## Billing
 
 - Request model: `muse-videos`
-- Billing model: `muse-videos`, `per_task`. Unit price is set in the console.
+- Billing model: `muse-videos`, `per_second`. Cost = per-second price × `duration`. Unit price is set in the console.
 
 <RequestExample>
 ```bash Text-to-video

@@ -5,7 +5,7 @@ description: 'HTTP status codes, business codes, and curl examples for the OpenA
 
 Most video and image endpoints require both the **HTTP status** and the JSON `code`. Chat Completions, Messages, and Responses use `{ "code", "msg" }` for platform errors. After authentication, Files uses OpenAI-style HTTP 4xx responses.
 
-A successful call returns HTTP `200` and `code` `20000`. For parameter validation, a missing task, auth, balance, quota, rate-limit, exhausted capacity, and temporarily unavailable model failures, JSON `code` matches the HTTP status.
+A successful call returns HTTP `200` and `code` `20000`. For parameter validation, a missing task, auth, balance, quota, idempotency conflict, rate-limit, exhausted capacity, and temporarily unavailable model failures, JSON `code` matches the HTTP status.
 
 Every response includes the `X-Viraltok-Request-Id` header. Include it when you report an issue. For async tasks, also include the `task_id`.
 
@@ -18,6 +18,7 @@ Every response includes the `X-Viraltok-Request-Id` header. Include it when you 
 | `401` | API key missing, invalid, disabled, or expired | `{ "code": 401, "msg": "…" }` |
 | `402` | Account JimiCoin is insufficient | `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
 | `403` | API key quota exhausted | `{ "code": 403, "msg": "API密钥额度已用尽" }` |
+| `409` | The same `Idempotency-Key` was reused with a different request, or the first request is still running | `{ "code": 409, "msg": "…" }` |
 | `404` | Unknown path, or a Files `file_id` that does not exist | Unknown path: plain text `404 page not found`. Files: `{ "error": { "message", "type" } }` |
 | `429` | Rate limited | `{ "code": 429, "msg": "请求过于频繁" }` |
 | `503` | Capacity is exhausted, or the model / service is temporarily unavailable | `{ "code": 503, "msg": "…" }` |
@@ -32,6 +33,7 @@ Every response includes the `X-Viraltok-Request-Id` header. Include it when you 
 | `401` | `401` | API key missing, invalid, disabled, or expired | Check `Authorization: Bearer <API_KEY>` |
 | `402` | `402` | Account JimiCoin is insufficient | Recharge, then retry |
 | `403` | `403` | API key quota exhausted | Raise the key quota or use another key |
+| `409` | `409` | Idempotency key conflict, or the same idempotency key is still in progress | Use a new `Idempotency-Key`, or retry later with the original body |
 | `429` | `429` | Too many requests | Retry after slowing down |
 | `503` | `503` | `渠道用量达到上限`, `<model> 暂不可用`, or `服务暂不可用` | Retry later, or switch to a model that is currently available |
 | `-1` | `200` | Business failure | Retry later using `msg` |

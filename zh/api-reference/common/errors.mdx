@@ -5,7 +5,7 @@ description: 'OpenAPI 的 HTTP 状态码、业务码，以及对应的 curl 示�
 
 多数视频 / 图片接口用 **HTTP 状态码 + JSON `code`** 一起判断结果。Chat Completions、Messages、Responses 的平台错误也走 `{ "code", "msg" }`。Files 在鉴权通过后改用 OpenAI 风格的 HTTP 4xx。
 
-成功时 HTTP 为 `200`，`code` 为 `20000`。参数校验、任务不存在、鉴权、余额、额度、限流、容量不足、模型暂不可用失败时，JSON `code` 与 HTTP 状态码相同。
+成功时 HTTP 为 `200`，`code` 为 `20000`。参数校验、任务不存在、鉴权、余额、额度、幂等冲突、限流、容量不足、模型暂不可用失败时，JSON `code` 与 HTTP 状态码相同。
 
 每个响应的响应头都带 `X-Viraltok-Request-Id`。反馈问题时请一并提供；异步任务再附上 `task_id`。
 
@@ -18,6 +18,7 @@ description: 'OpenAPI 的 HTTP 状态码、业务码，以及对应的 curl 示�
 | `401` | API Key 缺失、无效、已禁用或已过期 | `{ "code": 401, "msg": "…" }` |
 | `402` | 账户吉米币不足 | `{ "code": 402, "msg": "平台余额不足，请充值后重试" }` |
 | `403` | API Key 额度已用尽 | `{ "code": 403, "msg": "API密钥额度已用尽" }` |
+| `409` | 相同 `Idempotency-Key` 对应不同请求，或第一次请求仍在处理中 | `{ "code": 409, "msg": "…" }` |
 | `404` | 路径不存在；或 Files 的 `file_id` 不存在 | 路径错误为纯文本 `404 page not found`；Files 为 `{ "error": { "message", "type" } }` |
 | `429` | 触发限流 | `{ "code": 429, "msg": "请求过于频繁" }` |
 | `503` | 容量不足，或模型 / 服务暂不可用 | `{ "code": 503, "msg": "…" }` |
@@ -32,6 +33,7 @@ description: 'OpenAPI 的 HTTP 状态码、业务码，以及对应的 curl 示�
 | `401` | `401` | API Key 缺失、无效、已禁用或已过期 | 检查 `Authorization: Bearer <API_KEY>` |
 | `402` | `402` | 账户吉米币不足 | 充值后再试 |
 | `403` | `403` | API Key 额度已用尽 | 提高该 Key 的额度，或换一把 Key |
+| `409` | `409` | 幂等键冲突，或相同幂等键的请求仍在处理中 | 换新的 `Idempotency-Key`，或用原来的请求体稍后重试 |
 | `429` | `429` | 请求过于频繁 | 降低频率后重试 |
 | `503` | `503` | `渠道用量达到上限`、`<model> 暂不可用` 或 `服务暂不可用` | 稍后重试，或换一个当前可用的模型 |
 | `-1` | `200` | 业务失败 | 按 `msg` 稍后重试 |

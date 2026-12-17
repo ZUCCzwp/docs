@@ -40,6 +40,8 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 
 创建 **GPT Image 2** 异步图片生成任务。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态，完成后从 `result.image_url` 获取图片地址。
 
+网络超时后可以用同一个 `Idempotency-Key` 重试，拿到原来的 `task_id`。用法见 [开发指南](/zh/development)。
+
 <Note>
 将 `model` 设为 `gpt-image-2`。
 

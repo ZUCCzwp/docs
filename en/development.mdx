@@ -32,6 +32,32 @@ curl -i https://api.viraltok.ai/api/v1/videos/{taskId} \
   -H "Authorization: Bearer <token>"
 ```
 
+## Idempotent retries
+
+When you create an async task, you can send the `Idempotency-Key` header. If the same API key retries with the same idempotency key and the same request body within 24 hours, the API returns the original successful create result and does not charge again.
+
+This applies to create calls that return a `task_id`, such as `POST /api/v1/videos`, `POST /api/v1/images`, `POST /api/v1/audios`, and other async creates such as background removal, upscale, and voice clone. Query, balance, Chat / Messages / Responses, and the sync image endpoints `/images/generations` and `/images/edits` ignore this header.
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "A cat walking in sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+- If you omit `Idempotency-Key`, create behavior stays the same: each successful call creates a new task.
+- Same key and same body: the original success body is returned. A replay includes `Idempotent-Replayed: true`.
+- Same key and a different body: HTTP `409`, `code` `409`.
+- If the first request is still running, a retry may wait briefly. If it is still unfinished, the API returns HTTP `409`. Retry later with the same key.
+- If the first request fails before a task is created, the key is released and you can retry with the same key.
+- The key can be at most 255 characters. Keep the method, path, and body unchanged when you retry.
+
 ## Error Handling
 
 For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors) for the full tables and curl examples.
@@ -46,6 +72,7 @@ For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](
 | 402 | Account balance is insufficient |
 | 403 | API key quota exhausted |
 | 404 | Unknown path, or a Files `file_id` that does not exist |
+| 409 | The same `Idempotency-Key` was reused with a different request, or the first request is still running |
 | 429 | Too many requests |
 | 503 | Capacity is exhausted, or the model / service is temporarily unavailable |
 
@@ -58,6 +85,7 @@ For OpenAPI calls, read both the HTTP status and JSON `code`. See [Error codes](
 | 401 | API key missing, invalid, disabled, or expired | Check `Authorization: Bearer <API_KEY>` |
 | 402 | Account balance is insufficient | Recharge, then retry |
 | 403 | API key quota exhausted | Raise the key quota or use another key |
+| 409 | Idempotency key conflict, or the same idempotency key is still in progress | Use a new key, or retry later with the original body |
 | 429 | Too many requests | Retry after slowing down |
 | 503 | Capacity is exhausted, or the model / service is temporarily unavailable | Retry later, or switch to a model that is currently available |
 | -1 | Business failure | Retry later using `msg` |

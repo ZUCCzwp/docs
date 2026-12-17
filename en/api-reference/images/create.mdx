@@ -40,6 +40,8 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 
 Create an async **GPT Image 2** image task. After submission you receive a `task_id`. Poll via [Query Image Task](/en/api-reference/images/query) and read `result.image_url` when completed.
 
+If the network times out, retry with the same `Idempotency-Key` to get the original `task_id`. See the [Development Guide](/en/development).
+
 <Note>
 Set `"model": "gpt-image-2"`.
 

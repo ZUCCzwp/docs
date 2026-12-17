@@ -36,5 +36,6 @@ Welcome to our FAQ page. If you can't find the answer to your question here, ple
   <Accordion title="How do I retrieve my generated results?" icon="magnifying-glass">
     Because most generation tasks (especially video and high-res images) take time to process, our API uses an asynchronous model.
     Upon submitting a task, you will receive a `taskId`. You should periodically poll the **Status Query API** with this ID. Once the task status changes to `completed` or `success`, the response will include the generated `url` or `mediaUrl`.
+    If a create request times out, retry with the same `Idempotency-Key` to get the original `task_id`. See the [Development Guide](/en/development).
   </Accordion>
 </AccordionGroup>

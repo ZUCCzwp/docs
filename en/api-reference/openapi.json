@@ -2881,6 +2881,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and the same body within 24 hours returns the original successful create result and does not charge again."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3622,6 +3634,18 @@
         "summary": "Create image",
         "description": "Unified async image create. For Midjourney set model to midjourney and use action for Imagine or follow-ups.",
         "operationId": "createImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and the same body within 24 hours returns the original successful create result and does not charge again."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {

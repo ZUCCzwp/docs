@@ -5,10 +5,10 @@
 ## Getting Started
 
 - [Quickstart](https://docs.viraltok.ai/en/index.md): Get your API key, recharge your account, and send your first video generation request.
-- [Development Guide](https://docs.viraltok.ai/en/development.md): Integration patterns and best practices for building with the JimmyAI API.
+- [Development Guide](https://docs.viraltok.ai/en/development.md): Integration patterns and best practices for building with the JimmyAI API. Async creates accept `Idempotency-Key` so a retry can return the original `task_id`.
 - [Error codes](https://docs.viraltok.ai/en/api-reference/common/errors.md): HTTP status codes, OpenAPI business codes, and curl examples. Every response includes `X-Viraltok-Request-Id`.
 - [快速入门](https://docs.viraltok.ai/zh/index.md): 获取 API 密钥、充值账户并发送首个视频生成请求。
-- [开发指南](https://docs.viraltok.ai/zh/development.md): 在应用程序中集成 JimmyAI API 的指南。
+- [开发指南](https://docs.viraltok.ai/zh/development.md): 在应用程序中集成 JimmyAI API 的指南。异步创建可带 `Idempotency-Key`，重试时返回原来的 `task_id`。
 - [错误码](https://docs.viraltok.ai/zh/api-reference/common/errors.md): OpenAPI 的 HTTP 状态码、业务码与 curl 示例。每个响应头都带 `X-Viraltok-Request-Id`。
 
 ## FAQ

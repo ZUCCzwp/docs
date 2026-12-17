@@ -2994,6 +2994,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内用相同 Key 和相同请求体重试时，返回第一次成功创建的任务，不会再次扣费。"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3735,6 +3747,18 @@
         "summary": "创建图片",
         "description": "统一异步图片创建入口。Midjourney 将 model 设为 midjourney，并用 action 指定 Imagine 或二次操作。",
         "operationId": "createImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内用相同 Key 和相同请求体重试时，返回第一次成功创建的任务，不会再次扣费。"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {

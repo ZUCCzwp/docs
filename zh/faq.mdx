@@ -36,5 +36,6 @@ icon: 'circle-question'
   <Accordion title="如何获取生成成功后的结果？" icon="magnifying-glass">
     由于大多数生成任务（特别是视频生成和高清图像生成）较为耗时，API 设计为异步模式。
     创建任务后，您将获得一个 `taskId`，您需要通过我们的**状态查询接口**定时轮询该任务。当任务状态变为 `completed` 或 `success` 时，响应中会包含生成的 `url` 或 `mediaUrl`。
+    如果创建请求超时，可以用同一个 `Idempotency-Key` 重试，拿到原来的 `task_id`。详见 [开发指南](/zh/development)。
   </Accordion>
 </AccordionGroup>

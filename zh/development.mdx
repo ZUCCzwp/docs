@@ -32,6 +32,32 @@ curl -i https://api.viraltok.ai/api/v1/videos/{taskId} \
   -H "Authorization: Bearer <token>"
 ```
 
+## 幂等重试
+
+创建异步任务时，可以带请求头 `Idempotency-Key`。同一把 API Key 在 24 小时内用相同的 Key 和相同的请求体重试，会返回第一次成功创建的任务，不会再次扣费。
+
+适用于会返回 `task_id` 的创建接口，例如 `POST /api/v1/videos`、`POST /api/v1/images`、`POST /api/v1/audios`，以及抠图、放大、声音克隆等异步创建。查询、余额、Chat / Messages / Responses、同步生图 `/images/generations` 和 `/images/edits` 不使用这个请求头。
+
+```bash
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  -d '{
+    "model": "seedance-2.5",
+    "prompt": "一只猫在阳光下走动",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+- 不传 `Idempotency-Key` 时，行为与现在相同，每次成功创建都会得到新任务。
+- 同一个 Key、同一个请求体：返回原来的成功响应。重放时响应头会带 `Idempotent-Replayed: true`。
+- 同一个 Key、不同请求体：HTTP `409`，`code` `409`。
+- 第一次请求还在处理中时再次提交：可能短暂等待；若仍未完成，返回 HTTP `409`。请用同一个 Key 稍后重试。
+- 第一次请求在创建任务前失败：该 Key 会释放，可以用同一个 Key 重试。
+- Key 最长 255 个字符。重试时请保持方法、路径和请求体不变。
+
 ## 错误处理
 
 OpenAPI 请同时看 HTTP 状态码和 JSON `code`。完整对照表和 curl 示例见 [错误码](/zh/api-reference/common/errors)。
@@ -46,6 +72,7 @@ OpenAPI 请同时看 HTTP 状态码和 JSON `code`。完整对照表和 curl 示
 | 402 | 账户余额不足 |
 | 403 | API Key 额度已用尽 |
 | 404 | 路径不存在，或 Files 的 `file_id` 不存在 |
+| 409 | 相同 `Idempotency-Key` 对应不同请求，或第一次请求仍在处理中 |
 | 429 | 请求过于频繁 |
 | 503 | 容量不足，或模型 / 服务暂不可用 |
 
@@ -58,6 +85,7 @@ OpenAPI 请同时看 HTTP 状态码和 JSON `code`。完整对照表和 curl 示
 | 401 | API Key 缺失、无效、已禁用或已过期 | 检查 `Authorization: Bearer <API_KEY>` |
 | 402 | 账户余额不足 | 充值后再试 |
 | 403 | API Key 额度已用尽 | 提高该 Key 额度，或更换 Key |
+| 409 | 幂等键冲突，或相同幂等键的请求仍在处理中 | 换新的 Key，或用原来的请求体稍后重试 |
 | 429 | 请求过于频繁 | 降低频率后重试 |
 | 503 | 容量不足，或模型 / 服务暂不可用 | 稍后重试，或换一个当前可用的模型 |
 | -1 | 业务失败 | 按 `msg` 稍后重试 |

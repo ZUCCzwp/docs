@@ -169,6 +169,11 @@
 - [SP 提交真人加白](https://docs.viraltok.ai/zh/api-reference/seedance/sp/realperson-submit.md): 提交真人图片进行加白处理。
 - [SP 查询真人加白状态](https://docs.viraltok.ai/zh/api-reference/seedance/sp/realperson-status.md): 查询真人加白处理状态。
 
+### TTS
+
+- [TTS text to speech](https://docs.viraltok.ai/en/api-reference/audio/tts.md): Convert text to speech with POST /api/v1/audios. Success returns binary audio.
+- [TTS 文字转语音](https://docs.viraltok.ai/zh/api-reference/audio/tts.md): 调用 POST /api/v1/audios 将文本转为语音，成功时直接返回音频数据。
+
 ### Seed Audio
 
 - [Seed Audio 1.5](https://docs.viraltok.ai/en/api-reference/audio/seed-audio-1.5.md): Create Seed Audio 1.5 speech or dubbing tasks via POST /api/v1/audios; poll GET /api/v1/audios/{task_id}.

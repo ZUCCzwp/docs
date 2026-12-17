@@ -74,7 +74,7 @@ openapi: 'GET /api/v1/models'
 | `per_task` | 按次/按任务固定计费（默认） |
 | `per_second` | 单价 × 视频时长（秒） |
 | `per_million_tokens` | 单价 × token 数 ÷ 1,000,000 |
-| `per_10k_char` | 按每 1 万字符计费（SoundClone） |
+| `per_10k_char` | 按每 1 万字符计费（SoundClone、TTS） |
 | `pay_as_you_go` | 按实际用量（token 等）后结算 |
 
 任务实际费用以创建/查询接口返回的 `cost` 为准。

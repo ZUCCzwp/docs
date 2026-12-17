@@ -243,3 +243,17 @@
 - 状态值与代码一致：`queued`、`in_progress`、`completed`、`failed`。
 - 已知代码问题：Suno 仅返回音频（无视频和图片）时，任务会一直停在 `in_progress`，不会变为 `completed`。文档描述的是目标行为，代码修复前不应发布。
 - 回滚方式：删除 `zh/api-reference/music/`、`en/api-reference/music/`，并还原 `docs.json`、`llms.txt`、两个 `openapi.json` 中本次新增的内容。
+
+## 2026-12-17 - Task: 同步 TTS 统一音频入口
+### What was done
+更新双语调用说明、模型必填要求和统一入口的同步响应。
+### Testing
+解析两份 OpenAPI JSON，核对模型必填字段、音频响应类型和旧路径清理。
+### Notes
+- llms.txt：更新索引。
+- progress.md：追加验证记录。
+- en/api-reference/openapi.json：更新接口定义。
+- en/api-reference/audio/tts.mdx：更新调用说明。
+- zh/api-reference/openapi.json：更新接口定义。
+- zh/api-reference/audio/tts.mdx：更新调用说明。
+- 回滚：在 docs 仓库根目录执行 `cp -R "/var/folders/bd/7tqz6m611k540w61n1468gjr0000gn/T/docs-tts-tupptxoj/." .` 恢复本轮前的文件。

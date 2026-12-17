@@ -369,6 +369,12 @@
                 ]
               },
               {
+                "group": "TTS",
+                "pages": [
+                  "en/api-reference/audio/tts"
+                ]
+              },
+              {
                 "group": "SoundClone",
                 "pages": [
                   "en/api-reference/sound-clone/clone-create",
@@ -740,6 +746,12 @@
                 "group": "Seed Audio 1.5",
                 "pages": [
                   "zh/api-reference/audio/seed-audio-1.5"
+                ]
+              },
+              {
+                "group": "TTS",
+                "pages": [
+                  "zh/api-reference/audio/tts"
                 ]
               },
               {

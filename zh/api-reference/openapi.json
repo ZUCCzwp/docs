@@ -7254,7 +7254,7 @@
     "/api/v1/audios": {
       "post": {
         "summary": "创建音频",
-        "description": "统一异步音频创建入口。Seed Audio 1.5 将 model 设为 seed-audio-1.5；Suno 音乐与 SoundClone 也使用同一路径。提交成功后使用 GET /api/v1/audios/{id} 查询结果。",
+        "description": "GPT-4o mini TTS 同步返回音频。Seed Audio、Suno 和声音克隆返回任务 ID，可通过 GET /api/v1/audios/{id} 查询。",
         "operationId": "createMusicGenerationsV1",
         "x-codeSamples": [
           {
@@ -7271,6 +7271,11 @@
             "lang": "bash",
             "label": "生成一首歌",
             "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer <your-api-key>' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"prompt\": \"a warm acoustic ballad about a rainy city night\",\n    \"tags\": \"acoustic, ballad, soft vocal\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "GPT-4o mini TTS",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/audios' \\\n  -H 'Authorization: Bearer sk_xxx' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"gpt-4o-mini-tts\",\n    \"input\": \"今天天气真好，适合出去散步。\",\n    \"voice\": \"alloy\",\n    \"response_format\": \"wav\",\n    \"speed\": 1.0\n  }' \\\n  --output speech.wav"
           }
         ],
         "requestBody": {
@@ -7278,7 +7283,60 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MusicGenerationRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/MusicGenerationRequest"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "input",
+                      "voice"
+                    ],
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "gpt-4o-mini-tts"
+                        ]
+                      },
+                      "input": {
+                        "type": "string",
+                        "description": "要转换的文本，最长 4096 个字符",
+                        "maxLength": 4096
+                      },
+                      "voice": {
+                        "type": "string",
+                        "enum": [
+                          "alloy",
+                          "echo",
+                          "fable",
+                          "onyx",
+                          "nova",
+                          "shimmer"
+                        ]
+                      },
+                      "response_format": {
+                        "type": "string",
+                        "enum": [
+                          "wav",
+                          "opus",
+                          "aac",
+                          "flac",
+                          "pcm"
+                        ],
+                        "description": "默认 wav"
+                      },
+                      "speed": {
+                        "type": "number",
+                        "minimum": 0.25,
+                        "maximum": 4,
+                        "description": "语速，默认 1.0"
+                      }
+                    }
+                  }
+                ]
               },
               "examples": {
                 "seed_audio_text_reading": {
@@ -7315,6 +7373,13 @@
                     "tags": "synthwave, instrumental, energetic",
                     "max_mode": true
                   }
+                },
+                "tts": {
+                  "value": {
+                    "model": "gpt-4o-mini-tts",
+                    "input": "你好",
+                    "voice": "alloy"
+                  }
                 }
               }
             }
@@ -7322,7 +7387,7 @@
         },
         "responses": {
           "200": {
-            "description": "任务已创建。成功时 code 为 20000。",
+            "description": "TTS 返回音频，异步模型返回任务信息。",
             "content": {
               "application/json": {
                 "schema": {
@@ -7335,6 +7400,36 @@
                     "task_id": "task_xxx",
                     "status": "queued"
                   }
+                }
+              },
+              "audio/wav": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/opus": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/aac": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/flac": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/pcm": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             }

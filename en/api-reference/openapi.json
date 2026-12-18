@@ -1022,7 +1022,7 @@
     "/api/open-api/v1/muse/videos": {
       "post": {
         "summary": "Create Muse Video",
-        "description": "Compatibility alias of `/api/v1/videos`. model). This path is a compatibility alias. Create a Muse video task (`muse-videos`). Text-to-video or up to 9 reference images; 4-30s (default 10s), 720p with audio. Poll GET /api/v1/videos/{taskId} for results.",
+        "description": "Compatibility alias of `/api/v1/videos`. This path is a compatibility alias. Create a Muse video task (`muse-videos`) supporting text-to-video, first/last frames, multimodal references (images/videos/audios/PDFs, max 10 attachments), editing, and extension; 4-30s (default 10s), 720p/auto, optional audio. Poll GET /api/v1/videos/{taskId} for results.",
         "operationId": "createMuseVideo",
         "requestBody": {
           "required": true,
@@ -8988,17 +8988,29 @@
             "enum": [
               "muse-videos"
             ],
-            "description": "Canonical model is muse-videos. Aliases muse and muse-video are accepted."
+            "description": "Canonical model is muse-videos. Aliases such as muse, muse-video, muse-video-ext, and muse-video-2-ext are accepted."
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
-            "description": "Text prompt for video generation. Required even with reference images."
+            "description": "Text prompt for video generation. Required in all modes; supports @Image1, @Video1, @Audio1, @File1 references."
           },
           "duration": {
             "type": "integer",
             "default": 10,
             "description": "Video duration in seconds. Integer from 4 to 30. Defaults to 10.",
+            "minimum": 4,
+            "maximum": 30
+          },
+          "seconds": {
+            "type": "integer",
+            "description": "Compatibility alias for duration; must match duration if both are provided.",
+            "minimum": 4,
+            "maximum": 30
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "description": "Compatibility alias for duration; must match duration if both are provided.",
             "minimum": 4,
             "maximum": 30
           },
@@ -9011,9 +9023,11 @@
               "4:3",
               "3:4",
               "3:2",
-              "2:3"
+              "2:3",
+              "21:9",
+              "auto"
             ],
-            "description": "Output aspect ratio. Text-to-video defaults to 16:9. Image-to-video follows the reference when omitted. Takes precedence over size."
+            "description": "Output aspect ratio. Text-to-video defaults to 16:9. With visual/video inputs, omitting or passing auto follows the input composition. Takes precedence over size."
           },
           "ratio": {
             "type": "string",
@@ -9024,7 +9038,9 @@
               "4:3",
               "3:4",
               "3:2",
-              "2:3"
+              "2:3",
+              "21:9",
+              "auto"
             ],
             "description": "Alias for aspect_ratio when aspect_ratio is empty."
           },
@@ -9038,6 +9054,7 @@
               "3:4",
               "3:2",
               "2:3",
+              "21:9",
               "auto"
             ],
             "description": "Compatibility alias for aspect ratio. auto means unspecified. Illegal size is rejected even if aspect_ratio is valid."
@@ -9046,25 +9063,184 @@
             "type": "string",
             "default": "720p",
             "enum": [
-              "720p"
+              "720p",
+              "auto"
             ],
-            "description": "Output resolution. 720p only."
+            "description": "Output resolution. Supports 720p or auto (defaults to 720p)."
+          },
+          "output_format": {
+            "type": "string",
+            "default": "mp4",
+            "enum": [
+              "mp4"
+            ],
+            "description": "Output format; supports mp4."
+          },
+          "n": {
+            "type": "integer",
+            "default": 1,
+            "enum": [
+              1
+            ],
+            "description": "Number of outputs; only 1 is supported."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to generate audio track (default true). Pass false for silent MP4. Aliases: with_audio, audio."
+          },
+          "with_audio": {
+            "type": "boolean",
+            "description": "Compatibility alias for generate_audio; must match if both are provided."
+          },
+          "audio": {
+            "type": "boolean",
+            "description": "Compatibility alias for generate_audio; must match if both are provided."
+          },
+          "nsfw_check": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to run content moderation before submission (default false)."
+          },
+          "generation_type": {
+            "type": "string",
+            "enum": [
+              "text_to_video",
+              "t2v",
+              "frame",
+              "first_frame",
+              "first_last",
+              "transition",
+              "frames",
+              "image_to_video",
+              "i2v",
+              "reference",
+              "r2v",
+              "video_to_video",
+              "v2v",
+              "edit",
+              "extend"
+            ],
+            "description": "Video generation mode; omit to auto-select from inputs."
+          },
+          "video_mode": {
+            "type": "string",
+            "description": "Compatibility alias for generation_type; must map to the same mode if both are provided."
           },
           "images": {
             "type": "array",
-            "maxItems": 9,
+            "maxItems": 10,
             "items": {
               "type": "string"
             },
-            "description": "Reference image URL list. Max 9 public URLs. Omit or [] for text-to-video."
+            "description": "Reference image URL list (total attachments across all media types capped at 10)."
           },
           "image_urls": {
             "type": "array",
-            "maxItems": 9,
+            "maxItems": 10,
             "items": {
               "type": "string"
             },
-            "description": "Alias for images when images is empty."
+            "description": "Compatibility alias for images."
+          },
+          "reference_images": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for images."
+          },
+          "first_frame_url": {
+            "type": "string",
+            "description": "First frame image URL (alias first_frame_image)."
+          },
+          "last_frame_url": {
+            "type": "string",
+            "description": "Last frame image URL (alias last_frame_image); requires first frame."
+          },
+          "image_with_roles": {
+            "type": "array",
+            "description": "Images with explicit roles (first_frame / last_frame / reference_image).",
+            "items": {
+              "type": "object",
+              "required": [
+                "url"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "first_frame",
+                    "last_frame",
+                    "reference_image"
+                  ]
+                }
+              }
+            }
+          },
+          "videos": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference/source video URL list (MP4/MOV/WebM/3GP, max 120s each). Mutually exclusive with extend_from_task_id."
+          },
+          "video_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for videos."
+          },
+          "reference_videos": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for videos."
+          },
+          "audios": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference audio URL list (MP3/WAV/M4A/OGG/FLAC/AAC)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for audios."
+          },
+          "reference_audios": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Compatibility alias for audios."
+          },
+          "document_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference PDF document URL list; referenced as @File1, @File2 in prompt."
+          },
+          "extend_from_task_id": {
+            "type": "string",
+            "description": "Completed Muse video task ID to extend/edit; mutually exclusive with video_urls."
           }
         },
         "example": {

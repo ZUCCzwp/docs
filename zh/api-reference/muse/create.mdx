@@ -14,19 +14,26 @@ openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
 
 | model | 说明 |
 |-------|------|
-| `muse-videos` | Muse 视频。支持文生视频和最多 9 张参考图生视频。每次返回 1 段 4-30 秒（默认 10 秒）、720p、带声音的 MP4。按秒计费。 |
+| `muse-videos` | Muse 视频。支持文生视频、首尾帧、图片/视频/音频/PDF 多模态参考、视频编辑与续拍。每次返回 1 段 4-30 秒（默认 10 秒）、720p 档 MP4（可关闭音轨）。按秒计费。 |
 
-`muse`、`muse-video` 等别名会归一化为 `muse-videos`。
+`muse`、`muse-video`、`muse-video-ext`、`muse-video-2-ext` 等别名会归一化为 `muse-videos`。
 
 ## 参数限制
 
-- **提示词（prompt）**：必填，去除首尾空白后不能为空。带参考图时也必填。
-- **参考图片**：`images` 或 `image_urls`，最多 9 张公网 URL。省略或传空为纯文字生成。参考图用于指导生成，不保证成为逐像素一致的首帧。
-- **时长**：`duration` 可选 4-30 秒的整数，默认 `10`。
-- **分辨率**：仅支持 `720p`（默认）。
-- **比例**：支持 `1:1`、`16:9`、`9:16`、`4:3`、`3:4`、`3:2`、`2:3`。文生视频默认 `16:9`；参考图生视频省略时跟随参考图构图。`size` 为比例兼容字段，可传上述比例或 `auto`；两者均合法时 `aspect_ratio` 优先。
-- **声音**：输出默认带声音，无需传入 `audio`。
-- 不支持参考视频、参考音频、遮罩、首尾帧、续写或 remix。
+- **提示词（prompt）**：所有模式均必填，去除首尾空白后不能为空。支持使用 `@Image1`、`@Video1`、`@Audio1`、`@File1` 等按数组顺序引用对应素材。
+- **输入素材总数**：单次请求最多传 **10 个附件**（含 `images`/`image_urls`、`videos`/`video_urls`、`audios`/`audio_urls`、`document_urls`、首尾帧、`image_with_roles` 以及 `extend_from_task_id`）。
+- **参考图片**：`images` / `image_urls` / `reference_images`（兼容单图 `image`、`reference_image`、`input_reference`，其中 `image` 与 `reference_image` 二选一），支持公网 HTTP(S) URL 或 Data URL。
+- **参考视频**：`videos` / `video_urls` / `reference_videos`，支持 MP4、MOV、WebM、3GP（每段最多 120 秒）。与 `extend_from_task_id` 二选一。
+- **参考音频**：`audios` / `audio_urls` / `reference_audios`，支持 MP3、WAV、M4A、OGG、FLAC、AAC。可搭配 `generate_audio: false` 使用。
+- **参考文档**：`document_urls`，有效 PDF 数组（建议每份 9 页以内）。
+- **首尾帧与角色图**：`first_frame_url` / `first_frame_image`、`last_frame_url` / `last_frame_image`（传入尾帧时必须同时传入首帧）；`image_with_roles` 支持 `first_frame`、`last_frame`、`reference_image` 角色标记，首帧或尾帧各最多 1 张。
+- **续拍任务**：`extend_from_task_id` 复用已完成的 Muse 视频任务继续生成，与 `video_urls` 互斥。
+- **生成模式**：`generation_type`（兼容 `video_mode`），可选 `text_to_video`/`t2v`、`frame`/`first_frame`、`first_last`/`transition`、`frames`、`image_to_video`/`i2v`、`reference`/`r2v`、`video_to_video`/`v2v`、`edit`、`extend`；省略时根据输入自动选择。
+- **时长**：`duration`（兼容 `seconds`、`duration_seconds`）可选 4-30 秒的整数，默认 `10`。
+- **分辨率**：支持 `720p`（默认）或 `auto`。
+- **比例**：支持 `1:1`、`16:9`、`9:16`、`4:3`、`3:4`、`3:2`、`2:3`、`21:9`、`auto`。纯文生视频默认 `16:9`；带视觉/视频素材时省略或传 `auto` 跟随输入构图。`size` 为比例兼容字段，两者均合法时 `aspect_ratio` 优先。
+- **音轨与格式**：`generate_audio`（兼容 `with_audio`、`audio`）默认 `true`，传 `false` 生成无音轨 MP4；`output_format` 仅支持 `mp4`；`n` 仅支持 `1`；`nsfw_check` 默认 `false`。
+- 不支持遮罩、`seed`、`negative_prompt`。
 
 ## 计费
 
@@ -41,22 +48,55 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -d '{
     "model": "muse-videos",
     "prompt": "日落时海浪轻拍沙滩，镜头缓慢平移，保留自然海浪声，无文字",
-    "aspect_ratio": "16:9",
+    "aspect_ratio": "21:9",
     "duration": 10,
     "resolution": "720p"
   }'
 ```
 
-```bash 参考图生视频
+```bash 参考视频与音频
 curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "muse-videos",
-    "prompt": "让参考图中的狐狸缓慢抬头，微风吹动毛发，镜头轻轻推进",
+    "prompt": "参考 @Video1 的运镜节奏与 @Audio1 的配乐氛围，让 @Image1 中的狐狸在雪林中奔跑",
+    "generation_type": "video_to_video",
     "images": ["https://example.com/fox.png"],
+    "videos": ["https://example.com/camera-ref.mp4"],
+    "audios": ["https://example.com/bgm.mp3"],
     "duration": 10,
     "resolution": "720p"
+  }'
+```
+
+```bash 首尾帧（关闭音轨）
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "muse-videos",
+    "prompt": "由晨雾中的湖面平滑过渡到落日",
+    "generation_type": "first_last",
+    "first_frame_url": "https://example.com/start.png",
+    "last_frame_url": "https://example.com/end.png",
+    "aspect_ratio": "16:9",
+    "duration": 5,
+    "generate_audio": false
+  }'
+```
+
+```bash 续拍已有视频
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "muse-videos",
+    "prompt": "延续上一段镜头，让蓝色方块慢慢变成星星",
+    "generation_type": "extend",
+    "extend_from_task_id": "mt_task_01K...",
+    "duration": 5,
+    "generate_audio": false
   }'
 ```
 </RequestExample>

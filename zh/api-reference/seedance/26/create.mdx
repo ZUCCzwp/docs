@@ -52,9 +52,9 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 - **画幅比例（aspect_ratio / ratio）**：`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`、`adaptive`，默认 `16:9`。
   - `adaptive` 仅在携带参考视频、且未传首尾帧、且分辨率不为 `1080p` 时可用。
 - **首尾帧（first_frame_url / last_frame_url）**：传 `last_frame_url` 时必须同时传 `first_frame_url`；首尾帧不可与参考图 / 参考视频 / 参考音频同时使用。
-- **参考图（images / reference_images）**：最多 **30** 张公网 `http(s)` URL。
-- **参考视频（videos / reference_videos）**：最多 **10** 条公网 `http(s)` URL。
-- **参考音频（audios / reference_audios）**：最多 **10** 条公网 `http(s)` URL。
+- **参考素材上限**：
+  - `sd2.6`：参考图最多 **30** 张、参考视频最多 **10** 条、参考音频最多 **10** 条，参考素材总数最多 **50** 个（均为公网 `http(s)` URL）。
+  - `sd2.6-flash`：参考图最多 **10** 张、参考视频最多 **5** 条、参考音频最多 **5** 条，参考素材总数最多 **20** 个（均为公网 `http(s)` URL）。
 
 ## 请求参数
 
@@ -68,9 +68,9 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 | `resolution` | string | 否 | `sd2.6` 支持 `720p` / `1080p` / `4k`；`sd2.6-flash` 支持 `720p` / `1080p`；默认 `720p` |
 | `first_frame_url` | string | 否 | 首帧图公网 URL |
 | `last_frame_url` | string | 否 | 尾帧图公网 URL（须配合 `first_frame_url`） |
-| `images` | string[] | 否 | 参考图 URL 列表（最多 30 张）；兼容 `reference_images` |
-| `videos` | string[] | 否 | 参考视频 URL 列表（最多 10 条）；兼容 `reference_videos` |
-| `audios` | string[] | 否 | 参考音频 URL 列表（最多 10 条）；兼容 `reference_audios` |
+| `images` | string[] | 否 | 参考图 URL 列表（`sd2.6` 最多 30 张，`sd2.6-flash` 最多 10 张）；兼容 `reference_images` |
+| `videos` | string[] | 否 | 参考视频 URL 列表（`sd2.6` 最多 10 条，`sd2.6-flash` 最多 5 条）；兼容 `reference_videos` |
+| `audios` | string[] | 否 | 参考音频 URL 列表（`sd2.6` 最多 10 条，`sd2.6-flash` 最多 5 条）；兼容 `reference_audios` |
 | `generate_audio` | boolean | 否 | 是否生成音频 |
 | `watermark` | boolean | 否 | 是否添加水印，默认 `false` |
 | `output_format` | string | 否 | 输出格式 |

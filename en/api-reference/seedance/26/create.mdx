@@ -52,9 +52,9 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 - **Aspect Ratio (`aspect_ratio` / `ratio`)**: `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `adaptive` (default `16:9`).
   - `adaptive` is only allowed when at least one reference video is provided, no first/last frame is set, and `resolution` is not `1080p`.
 - **First / Last Frame (`first_frame_url` / `last_frame_url`)**: `last_frame_url` requires `first_frame_url`, and frame inputs cannot be combined with reference images, videos, or audio.
-- **Reference Images (`images` / `reference_images`)**: Up to **30** public `http(s)` URLs.
-- **Reference Videos (`videos` / `reference_videos`)**: Up to **10** public `http(s)` URLs.
-- **Reference Audio (`audios` / `reference_audios`)**: Up to **10** public `http(s)` URLs.
+- **Reference Media Limits** (all public `http(s)` URLs):
+  - `sd2.6`: up to **30** images, **10** videos, **10** audio clips, and **50** total reference items.
+  - `sd2.6-flash`: up to **10** images, **5** videos, **5** audio clips, and **20** total reference items.
 
 ## Request Parameters
 
@@ -68,9 +68,9 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 | `resolution` | string | No | `720p` / `1080p` / `4k` for `sd2.6`; `720p` / `1080p` for `sd2.6-flash`; default `720p` |
 | `first_frame_url` | string | No | First frame public URL |
 | `last_frame_url` | string | No | Last frame public URL (requires `first_frame_url`) |
-| `images` | string[] | No | Reference image URLs (max 30); alias `reference_images` |
-| `videos` | string[] | No | Reference video URLs (max 10); alias `reference_videos` |
-| `audios` | string[] | No | Reference audio URLs (max 10); alias `reference_audios` |
+| `images` | string[] | No | Reference image URLs (max 30 for `sd2.6`, 10 for `sd2.6-flash`); alias `reference_images` |
+| `videos` | string[] | No | Reference video URLs (max 10 for `sd2.6`, 5 for `sd2.6-flash`); alias `reference_videos` |
+| `audios` | string[] | No | Reference audio URLs (max 10 for `sd2.6`, 5 for `sd2.6-flash`); alias `reference_audios` |
 | `generate_audio` | boolean | No | Whether to generate audio |
 | `watermark` | boolean | No | Whether to include watermark, default `false` |
 | `output_format` | string | No | Output format |

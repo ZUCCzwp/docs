@@ -280,6 +280,12 @@
                 ]
               },
               {
+                "group": "SD 2.6",
+                "pages": [
+                  "en/api-reference/seedance/26/create"
+                ]
+              },
+              {
                 "group": "Seedance 2.5",
                 "pages": [
                   "en/api-reference/seedance/25/create",
@@ -657,6 +663,12 @@
                 "group": "VEO",
                 "pages": [
                   "zh/api-reference/veo/create-frames"
+                ]
+              },
+              {
+                "group": "SD 2.6",
+                "pages": [
+                  "zh/api-reference/seedance/26/create"
                 ]
               },
               {

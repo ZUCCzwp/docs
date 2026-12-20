@@ -1,0 +1,133 @@
+---
+title: 'Create Seedance 2.6 Video'
+openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+---
+
+<RequestExample>
+```bash Text-to-Video
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.6",
+    "prompt": "A cinematic shot of a fox walking through a sunlit forest, slow tracking camera",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash First & Last Frame
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.6",
+    "prompt": "Smooth transition from the first frame to the last frame with a slow push-in",
+    "first_frame_url": "https://example.com/first.jpg",
+    "last_frame_url": "https://example.com/last.jpg",
+    "aspect_ratio": "adaptive",
+    "duration": 5,
+    "resolution": "1080p"
+  }'
+```
+
+```bash Video Edit
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedance2.6",
+    "prompt": "Edit @Video1: replace the overcast sky with a clear sunset while keeping the camera motion",
+    "videos": ["https://example.com/source.mp4"],
+    "omni_reference_task_type": "edit",
+    "aspect_ratio": "adaptive",
+    "duration": -1,
+    "output_format": "mov"
+  }'
+```
+</RequestExample>
+
+<Note>
+A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/common/query) until completion, read the video URL from `result.video_url`, and inspect `completion_tokens` / `total_tokens` in `data.usage`.
+</Note>
+
+## Supported Models
+
+| model | Supported Resolutions | Default | Description |
+|-------|-----------------------|---------|-------------|
+| `seedance2.6` | `720p`, `1080p`, `4k` | `720p` | Seedance 2.6: text-to-video, multimodal reference (images / videos / audio), first/last frame, video edit, and video extend |
+
+`seedance-2.6`, `seedance-2-6`, `doubao-seedance-2-6`, and `seedance26` normalize to `seedance2.6`. You can also pass a resolution or video-tier billing model name directly (e.g. `seedance2.6-1080p`, `seedance2.6-video-4k`); if `resolution` is also specified, it must match the model name.
+
+<Warning>
+`480p` resolution and draft mode (`draft` / `draft_task_id`) are not supported.
+</Warning>
+
+## Constraints
+
+- **Prompt (`prompt`)**: Required. Use `@Image1` / `@Video1` / `@Audio1` (1-based) to reference media assets.
+- **Duration (`duration`)**: `4–30` seconds, or `-1` for adaptive duration. Defaults to `5` when omitted; `edit` tasks only accept `-1` or omitted duration.
+- **Aspect Ratio (`aspect_ratio` / `ratio` / `size`)**: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `adaptive` (default `adaptive`).
+  - First/last frame (`first_frame` / `last_frame`), `edit`, and `extend` tasks only support `adaptive`.
+- **Resolution (`resolution`)**: `720p` (default), `1080p`, `4k`.
+- **Reference Media Limits** (public `http(s)` URLs):
+  - Images: up to **30** total across `images` and `image_with_roles`.
+  - Videos: up to **10** (2–30s each, ≤30s total; `edit` source video must be 4–30s).
+  - Audio: up to **10** clips (2–30s each, ≤30s total; audio-only reference is supported).
+- **Frame Exclusivity**: `first_frame` / `last_frame` inputs cannot be combined with `videos` or `audios`.
+- **omni_reference_task_type**: Only valid when reference media is provided (`auto`, `reference`, `edit`, `extend`); `edit` and `extend` require at least 1 reference video.
+
+## Request Parameters
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `model` | string | Yes | `seedance2.6` or a billing tier model name |
+| `prompt` | string | Yes | Text prompt |
+| `duration` | integer | No | Duration in seconds (`4–30` or `-1`), default `5` |
+| `aspect_ratio` | string | No | Aspect ratio, default `adaptive` (aliases: `ratio`, `size`) |
+| `resolution` | string | No | Output resolution: `720p` (default), `1080p`, `4k` |
+| `first_frame_url` | string | No | First frame URL (alias: `first_image`) |
+| `last_frame_url` | string | No | Last frame URL (alias: `last_image`) |
+| `images` | string[] | No | Reference image URLs (aliases: `image_urls`, `reference_images`) |
+| `image_with_roles` | object[] | No | Role-tagged images: `{"url": "...", "role": "first_frame|last_frame|reference_image"}` |
+| `videos` | string[] | No | Reference video URLs (aliases: `video_urls`, `reference_videos`) |
+| `audios` | string[] | No | Reference audio URLs (aliases: `audio_urls`, `reference_audios`) |
+| `omni_reference_task_type` | string | No | Sub-task type: `auto` / `reference` / `edit` / `extend` |
+| `generate_audio` | boolean | No | Whether to generate audio, default `true` (alias: `audio`) |
+| `watermark` | boolean | No | Whether to add watermark, default `false` |
+| `seed` | integer | No | Random seed |
+| `output_format` | string | No | Output container: `mp4` (default) / `mov` |
+| `nsfw_check` | boolean | No | Pre-submission moderation check, default `false` |
+| `return_last_frame` | boolean | No | Return last frame image URL on completion, default `false` |
+| `web_search` | boolean | No | Enable web search during generation, default `false` |
+| `tools` | object[] | No | Tool list, e.g. `[{"type": "web_search"}]` |
+
+## Billing
+
+Pre-deducted **per second** on submission and settled by **`completion_tokens`** on completion (difference refunded or charged):
+
+- **Pre-deduction (`per_second`)**: Matched by resolution and whether reference videos are provided; defaults to **5s** when `duration` is omitted, and **30s** when `duration = -1` or `edit` omits duration.
+- **Settlement (`per_million_tokens`)**: Settled using `completion_tokens` against the corresponding resolution/video-ref token rate; failed tasks are refunded in full.
+
+| Resolution | Standard Pre-deduct | With Video Ref Pre-deduct | Standard Token Settle | With Video Ref Token Settle |
+|------------|---------------------|---------------------------|-----------------------|-----------------------------|
+| `720p` | `seedance2.6-720p` | `seedance2.6-video-720p` | `seedance2.6-720p-token` | `seedance2.6-video-720p-token` |
+| `1080p` | `seedance2.6-1080p` | `seedance2.6-video-1080p` | `seedance2.6-1080p-token` | `seedance2.6-video-1080p-token` |
+| `4k` | `seedance2.6-4k` | `seedance2.6-video-4k` | `seedance2.6-4k-token` | `seedance2.6-video-4k-token` |
+
+## Response Example
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "task_id": "task_abc123",
+    "status": "queued",
+    "model": "seedance2.6-720p",
+    "created_at": 1710000000,
+    "cost": 4.0
+  }
+}
+```

@@ -8452,6 +8452,109 @@
           }
         }
       }
+    },
+    "/api/v1/billing/estimate": {
+      "post": {
+        "summary": "费用估算",
+        "description": "在提交任务前预估图片或视频生成所需的 JimiCoin 费用，不会扣减余额或创建任务。",
+        "operationId": "estimateCostV1",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CostEstimateReq"
+              },
+              "examples": {
+                "image": {
+                  "summary": "图片生成估算",
+                  "value": {
+                    "model": "gpt-image-2.5-flare",
+                    "quantity": 2,
+                    "resolution": "1k",
+                    "quality": "medium",
+                    "inputs": {
+                      "image_count": 2
+                    }
+                  }
+                },
+                "video": {
+                  "summary": "视频生成估算",
+                  "value": {
+                    "model": "happywan",
+                    "quantity": 2,
+                    "duration": 10,
+                    "resolution": "720p",
+                    "inputs": {
+                      "video_durations_sec": [
+                        6.4
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "估算成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CostEstimateApiResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "model": "happywan",
+                    "billing_model": "happywan-720p",
+                    "quantity": 2,
+                    "currency": "JimiCoin",
+                    "unit_cost": "0.80",
+                    "total_cost": "1.60",
+                    "estimate_type": "estimated",
+                    "price_mode": "per_second",
+                    "unit_price": "0.05",
+                    "billing_seconds": 16
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -12314,6 +12417,126 @@
           "msg": {
             "type": "string",
             "example": "缺少API密钥"
+          }
+        }
+      },
+      "CostEstimateInputs": {
+        "type": "object",
+        "properties": {
+          "image_count": {
+            "type": "integer"
+          },
+          "video_count": {
+            "type": "integer"
+          },
+          "video_durations_sec": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "CostEstimateReq": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "seconds": {
+            "type": "integer"
+          },
+          "layer_decomposition": {
+            "type": "boolean"
+          },
+          "max_images": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/CostEstimateInputs"
+          }
+        }
+      },
+      "CostEstimateData": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "billing_model": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "unit_cost": {
+            "type": "string"
+          },
+          "total_cost": {
+            "type": "string"
+          },
+          "estimate_type": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "estimated"
+            ]
+          },
+          "price_mode": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "string"
+          },
+          "billing_seconds": {
+            "type": "integer"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CostEstimateApiResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CostEstimateData"
           }
         }
       }

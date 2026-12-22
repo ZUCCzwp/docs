@@ -92,6 +92,7 @@
                 "pages": [
                   "en/api-reference/common/user-balance",
                   "en/api-reference/common/key-balance",
+                  "en/api-reference/common/billing-estimate",
                   "en/api-reference/common/balance-webhook"
                 ]
               }
@@ -479,6 +480,7 @@
                 "pages": [
                   "zh/api-reference/common/user-balance",
                   "zh/api-reference/common/key-balance",
+                  "zh/api-reference/common/billing-estimate",
                   "zh/api-reference/common/balance-webhook"
                 ]
               }

@@ -90,7 +90,7 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 | `first_frame_url` | string | No | First frame URL (alias: `first_image`) |
 | `last_frame_url` | string | No | Last frame URL (alias: `last_image`) |
 | `images` | string[] | No | Reference image URLs (aliases: `image_urls`, `reference_images`) |
-| `image_with_roles` | object[] | No | Role-tagged images: `{"url": "...", "role": "first_frame|last_frame|reference_image"}` |
+| `image_with_roles` | object[] | No | Role-tagged images (`{"url": "...", "role": "..."}`), where `role` is `first_frame`, `last_frame`, or `reference_image` |
 | `videos` | string[] | No | Reference video URLs (aliases: `video_urls`, `reference_videos`) |
 | `audios` | string[] | No | Reference audio URLs (aliases: `audio_urls`, `reference_audios`) |
 | `omni_reference_task_type` | string | No | Sub-task type: `auto` / `reference` / `edit` / `extend` |

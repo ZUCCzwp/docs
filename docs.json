@@ -284,7 +284,8 @@
                 "group": "SD 2.6",
                 "pages": [
                   "en/api-reference/seedance/26/create",
-                  "en/api-reference/seedance/26/create-seedance26"
+                  "en/api-reference/seedance/26/create-seedance26",
+                  "en/api-reference/seedance/26/create-seedance26-flash"
                 ]
               },
               {
@@ -672,7 +673,8 @@
                 "group": "SD 2.6",
                 "pages": [
                   "zh/api-reference/seedance/26/create",
-                  "zh/api-reference/seedance/26/create-seedance26"
+                  "zh/api-reference/seedance/26/create-seedance26",
+                  "zh/api-reference/seedance/26/create-seedance26-flash"
                 ]
               },
               {

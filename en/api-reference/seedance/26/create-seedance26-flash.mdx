@@ -56,12 +56,12 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 
 | model | Supported Resolutions | Default | Description |
 |-------|-----------------------|---------|-------------|
-| `seedance2.6-flash` | `480p`, `720p`, `1080p` | `720p` | Seedance 2.6 Flash: text-to-video, multimodal reference (images / videos / audio), first/last frame, video edit, and video extend |
+| `seedance2.6-flash` | `720p`, `1080p` | `720p` | Seedance 2.6 Flash: text-to-video, multimodal reference (images / videos / audio), first/last frame, video edit, and video extend |
 
 `seedance-2.6-flash`, `seedance-2-6-flash`, `doubao-seedance-2-6-flash`, and `seedance26-flash` normalize to `seedance2.6-flash`. You can also pass a resolution or video-tier billing model name directly (e.g. `seedance2.6-flash-1080p`, `seedance2.6-flash-video-720p`); if `resolution` is also specified, it must match the model name.
 
 <Warning>
-`4k` / `2k` resolutions and draft mode (`draft` / `draft_task_id`) are not supported.
+`480p`, `4k`, and `2k` resolutions and draft mode (`draft` / `draft_task_id`) are not supported.
 </Warning>
 
 ## Constraints
@@ -70,7 +70,7 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 - **Duration (`duration`)**: `4–30` seconds, or `-1` for adaptive duration. Defaults to `5` when omitted; `edit` tasks only accept `-1` or omitted duration.
 - **Aspect Ratio (`aspect_ratio` / `ratio` / `size`)**: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `adaptive` (default `adaptive`).
   - First/last frame (`first_frame` / `last_frame`), `edit`, and `extend` tasks only support `adaptive`.
-- **Resolution (`resolution`)**: `480p`, `720p` (default), `1080p`.
+- **Resolution (`resolution`)**: `720p` (default), `1080p`.
 - **Reference Media Limits** (public `http(s)` URLs):
   - Images: up to **10** total across `images` and `image_with_roles`.
   - Videos: up to **5** (2–30s each, ≤30s total; `edit` source video must be 4–30s).
@@ -86,7 +86,7 @@ A `task_id` is returned on success. Poll [Query Video Task](/en/api-reference/co
 | `prompt` | string | Yes | Text prompt |
 | `duration` | integer | No | Duration in seconds (`4–30` or `-1`), default `5` |
 | `aspect_ratio` | string | No | Aspect ratio, default `adaptive` (aliases: `ratio`, `size`) |
-| `resolution` | string | No | Output resolution: `480p`, `720p` (default), `1080p` |
+| `resolution` | string | No | Output resolution: `720p` (default), `1080p` |
 | `first_frame_url` | string | No | First frame URL (alias: `first_image`) |
 | `last_frame_url` | string | No | Last frame URL (alias: `last_image`) |
 | `images` | string[] | No | Reference image URLs (aliases: `image_urls`, `reference_images`) |
@@ -112,7 +112,6 @@ Pre-deducted **per second** on submission and settled by **`completion_tokens`**
 
 | Resolution | Standard Pre-deduct | With Video Ref Pre-deduct | Standard Token Settle | With Video Ref Token Settle |
 |------------|---------------------|---------------------------|-----------------------|-----------------------------|
-| `480p` | `seedance2.6-flash-480p` | `seedance2.6-flash-video-480p` | `seedance2.6-flash-480p-token` | `seedance2.6-flash-video-480p-token` |
 | `720p` | `seedance2.6-flash-720p` | `seedance2.6-flash-video-720p` | `seedance2.6-flash-720p-token` | `seedance2.6-flash-video-720p-token` |
 | `1080p` | `seedance2.6-flash-1080p` | `seedance2.6-flash-video-1080p` | `seedance2.6-flash-1080p-token` | `seedance2.6-flash-video-1080p-token` |
 

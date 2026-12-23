@@ -3479,6 +3479,34 @@
                 }
               }
             }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
           }
         }
       }
@@ -3486,7 +3514,7 @@
     "/api/v1/images": {
       "post": {
         "summary": "Create image",
-        "description": "Unified async image create. For Midjourney set model to midjourney and use action for Imagine or follow-ups.",
+        "description": "Unified async image create.",
         "operationId": "createImageV1",
         "parameters": [
           {
@@ -3854,6 +3882,34 @@
                 }
               }
             }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -3961,6 +4017,100 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity is exhausted, or the model / service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "Model temporarily unavailable",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "Capacity limit reached",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4025,6 +4175,100 @@
                 "example": {
                   "code": 429,
                   "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity is exhausted, or the model / service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "Model temporarily unavailable",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "Capacity limit reached",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }
@@ -4145,6 +4389,34 @@
                 }
               }
             }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
           }
         }
       }
@@ -4229,6 +4501,60 @@
                       "msg": "渠道用量达到上限"
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
                 }
               }
             }
@@ -4318,6 +4644,60 @@
                       "msg": "渠道用量达到上限"
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
                 }
               }
             }
@@ -4441,6 +4821,34 @@
                       "msg": "渠道用量达到上限"
                     }
                   }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
                 }
               }
             }
@@ -6086,6 +6494,34 @@
                 }
               }
             }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
           }
         }
       }
@@ -6185,6 +6621,34 @@
                       "msg": "渠道用量达到上限"
                     }
                   }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
                 }
               }
             }
@@ -7486,6 +7950,60 @@
                 "example": {
                   "code": 429,
                   "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity is exhausted, or the model / service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "Model temporarily unavailable",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "Capacity limit reached",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
                 }
               }
             }

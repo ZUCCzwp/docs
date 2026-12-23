@@ -119,65 +119,6 @@ curl -X GET https://api.viraltok.ai/api/v1/audios/task_xxx \
 }
 ```
 
-
-## 错误示例
-
-创建失败时，HTTP 状态码与 JSON `code` 相同。
-
-缺少 API Key：
-
-```json
-{
-  "code": 401,
-  "msg": "缺少API密钥"
-}
-```
-
-参数校验失败：
-
-```json
-{
-  "code": 400,
-  "msg": "prompt 不能为空"
-}
-```
-
-余额不足：
-
-```json
-{
-  "code": 402,
-  "msg": "平台余额不足，请充值后重试"
-}
-```
-
-API Key 额度已用尽：
-
-```json
-{
-  "code": 403,
-  "msg": "API密钥额度已用尽"
-}
-```
-
-请求过于频繁：
-
-```json
-{
-  "code": 429,
-  "msg": "请求过于频繁"
-}
-```
-
-服务暂不可用：
-
-```json
-{
-  "code": 503,
-  "msg": "服务暂不可用"
-}
-```
-
 ## 常用音色参考
 
 | 音色名称 | `voice_id` | 风格 |

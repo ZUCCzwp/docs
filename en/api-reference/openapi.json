@@ -8434,195 +8434,67 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Model ID such as `gpt-image-2` or `nano-banana`. See each model docs page."
+            "description": "Model ID such as `gpt-image-2`, `muse-images`, or `nano-banana`. See each model docs page."
           },
           "prompt": {
             "type": "string",
-            "description": "Text prompt for image generation"
+            "description": "Text prompt for image generation."
           },
           "ratio": {
             "type": "string",
-            "description": "Aspect ratio. Supported values: auto, 1:1, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5, 16:9, 9:16, 2:1, 1:2, 3:1, 1:3, 21:9, 9:21. doubao-seedream-5-0-pro only supports 1:1, 4:3, 3:4, 16:9, 9:16, 3:2, 2:3, 21:9, auto. doubao-seedream-5-5 accepts 1K, 1.5K, 2K, an aspect ratio, or exact pixels via ratio or size; see that model's page.",
-            "enum": [
-              "auto",
-              "1:1",
-              "3:2",
-              "2:3",
-              "4:3",
-              "3:4",
-              "5:4",
-              "4:5",
-              "16:9",
-              "9:16",
-              "2:1",
-              "1:2",
-              "3:1",
-              "1:3",
-              "21:9",
-              "9:21"
-            ],
-            "default": "auto"
+            "description": "Aspect ratio (or use `aspect_ratio`). See each model docs page for supported values and defaults."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "Aspect ratio, equivalent to `ratio`. See each model docs page for supported values."
+          },
+          "size": {
+            "type": "string",
+            "description": "Size or aspect ratio compatibility field. See each model docs page for supported values."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Output resolution tier or exact pixel size. See each model docs page for supported values."
           },
           "images": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Reference image URLs or base64 strings. doubao-seedream-5-0-pro and doubao-seedream-5-5: max 10; per image: jpeg/png/webp/bmp/tiff/gif/heic/heif, aspect ratio [1/16,16], sides >14px, ≤30MB, pixels ≤6000×6000. Seedream 5.5 uses image_urls when images is empty, and bills every reference image"
-          },
-          "resolution": {
-            "type": "string",
-            "description": "Image resolution. doubao-seedream-5-0-pro: 1k, 2k (default 2k), 4k not supported. doubao-seedream-5-5: 1K, 1.5K, 2K, omitted size bills as 2K, 3K and 4K are not supported. gpt-image-2, nano-banana-2.1, etc.: 1k, 2k, 4k. nano-banana-2: 0.5k, 1k (default), 2k, 4k, billed separately by resolution. nano-banana-3: 1k-4k share `nano-banana-3`, 8k is billed separately as `nano-banana-3-8k`. nano-banana-pro 4k is billed as `nano-banana-pro-4k`. Note: gpt-image-2 with 4K only supports aspect ratios 16:9 / 9:16 / 2:1 / 1:2 / 21:9 / 9:21.",
-            "enum": [
-              "1k",
-              "2k",
-              "4k"
-            ],
-            "default": "1k"
-          },
-          "quality": {
-            "type": "string",
-            "description": "Image quality. gpt-image-2: low, medium, high, auto. Async gpt-image-2.6 also accepts xhigh and max; auto, low, medium, high, xhigh, and max each have their own price. Sync gpt-image-2.6 bills by model name.",
-            "enum": [
-              "low",
-              "medium",
-              "high",
-              "auto"
-            ],
-            "default": "low"
-          },
-          "n": {
-            "type": "integer",
-            "description": "Number of images. Some models allow 1–4 (clamped). doubao-seedream-5-0-pro and doubao-seedream-5-5 require 1.",
-            "minimum": 1,
-            "maximum": 4,
-            "default": 1
-          },
-          "background": {
-            "type": "string",
-            "description": "Background mode. doubao-seedream-5-5 and nano-banana-3: auto / opaque / transparent. Use png with transparent. nano-banana-3 defaults to png when output_format is omitted. Do not send background for Seedream 5.5 layer decomposition. nano-banana-3 transparent layers may send background.",
-            "enum": [
-              "auto",
-              "opaque",
-              "transparent"
-            ],
-            "default": "auto"
-          },
-          "moderation": {
-            "type": "string",
-            "description": "Moderation strength: auto / low.",
-            "enum": [
-              "auto",
-              "low"
-            ],
-            "default": "auto"
-          },
-          "output_format": {
-            "type": "string",
-            "description": "Output format. doubao-seedream-5-5: png / jpeg. Async gpt-image-2.6 also accepts webp / gif. gif is an animation: text-to-image only, n is 1, omit ratio or send auto, and do not send images or mask_url.",
-            "enum": [
-              "png",
-              "jpeg"
-            ],
-            "default": "png"
-          },
-          "mask_url": {
-            "type": "string",
-            "description": "Inpainting mask URL; requires images."
-          },
-          "size": {
-            "type": "string",
-            "description": "Size used by doubao-seedream-5-5 when ratio is omitted. Accepts 1K, 1.5K, 2K, auto, an aspect ratio, or exact pixels."
+            "description": "Reference image URLs or base64 strings. See each model docs page for limits."
           },
           "image_urls": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Reference image URLs. doubao-seedream-5-5 uses this when images is empty."
+            "description": "Reference image URLs (alias of `images`)."
           },
-          "layer_decomposition": {
-            "type": "boolean",
-            "description": "doubao-seedream-5-5 layer decomposition. When true, send exactly one input image and do not send background."
-          },
-          "max_images": {
+          "n": {
             "type": "integer",
-            "description": "doubao-seedream-5-5 layer output cap, including the base image. 2–100, default 30.",
-            "minimum": 2,
-            "maximum": 100
+            "description": "Number of images to generate. See each model docs page for supported range.",
+            "default": 1,
+            "minimum": 1
           },
-          "text_recognition": {
-            "type": "boolean",
-            "description": "Request text recognition during doubao-seedream-5-5 layer decomposition. The query response returns image URLs."
-          },
-          "layer": {
-            "type": "boolean",
-            "description": "nano-banana-3 layer output. Set true to return separate layers. n must be 1. Other models ignore this field."
-          },
-          "layer_max_count": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 6,
-            "description": "nano-banana-3 layer cap when layer is true. 1-6, default 4. You are charged for the number of images actually returned."
-          },
-          "thinking_level": {
+          "quality": {
             "type": "string",
-            "enum": [
-              "minimal",
-              "medium",
-              "high"
-            ],
-            "description": "nano-banana-3 thinking effort. Omitted requests use medium. Do not send it for upscale."
+            "description": "Image quality tier. See each model docs page for supported values."
           },
-          "media_resolution": {
+          "background": {
             "type": "string",
-            "enum": [
-              "low",
-              "medium",
-              "high",
-              "ultra_high"
-            ],
-            "description": "nano-banana-3 reference-image detail. Omitted requests use high. Do not send it for text-to-image or upscale. SVG accepts only omission or high."
+            "description": "Background mode (supported by select models). See the model docs page."
           },
-          "google_search": {
-            "type": "boolean",
-            "description": "nano-banana-3 web search. true searches the web before generating. Normal generation and reference edit only, with n set to 1."
-          },
-          "image_search": {
-            "type": "boolean",
-            "description": "nano-banana-3 image search. true also turns on web search. google_image_search is an alias. Same limits as google_search."
-          },
-          "google_image_search": {
-            "type": "boolean",
-            "description": "Alias of image_search."
-          },
-          "system_instruction": {
+          "moderation": {
             "type": "string",
-            "description": "nano-banana-3 system instruction, up to 20000 characters. Normal generation and reference edit only."
+            "description": "Moderation strength (supported by select models)."
           },
-          "document_urls": {
-            "type": "array",
-            "maxItems": 10,
-            "items": {
-              "type": "string"
-            },
-            "description": "nano-banana-3 reference PDF or text http(s) links. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only."
-          },
-          "video_url": {
+          "output_format": {
             "type": "string",
-            "description": "nano-banana-3 single reference-video http(s) URL. Use video_urls for multiple. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only."
+            "description": "Output image format (supported by select models). See the model docs page."
           },
-          "video_urls": {
-            "type": "array",
-            "maxItems": 10,
-            "items": {
-              "type": "string"
-            },
-            "description": "nano-banana-3 reference video URLs. Same as video_url."
-          },
-          "watermark": {
-            "type": "boolean",
-            "description": "Whether doubao-seedream-5-5 adds a watermark. Default false."
+          "mask_url": {
+            "type": "string",
+            "description": "Inpainting mask URL (supported by select models; requires reference images)."
           }
         }
       },

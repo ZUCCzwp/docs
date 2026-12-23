@@ -1,11 +1,10 @@
 ---
 title: 'Create video-translate task'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/video-translate.json POST /api/v1/videos'
 ---
 <Note>
 **Note (compatibility)**: The legacy path `/api/open-api/v1/video-translate/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>
-
 
 Submit a video translation task: translate spoken audio into a target language and produce a dubbed video. On success you get a `task_id`. Poll with [Query video task](/en/api-reference/common/query), then read `result.video_url`. If captions were requested, also read `result.caption_url`.
 
@@ -17,21 +16,6 @@ Source video max length is **8 minutes**. `video_url` must be a public URL that 
 |-------|-------|
 | `video-translate-precision` | Higher-quality translation (default) |
 | `video-translate-speed` | Faster translation |
-
-## Request fields
-
-| Field | Type | Required | Notes |
-|-------|------|----------|-------|
-| `model` | string | no | `video-translate-precision` (default) or `video-translate-speed` |
-| `video_url` | string | yes | Public URL of the source video |
-| `output_language` | string | yes | Target language; see [Target languages](#target-languages-output_language) for the full enum |
-| `translate_audio_only` | boolean | no | Translate the voice track only (no lip sync) |
-| `speaker_num` | integer | no | Number of speakers (≥ 1) |
-| `enable_dynamic_duration` | boolean | no | Stretch/shrink duration for speaking rate; default `true` |
-| `srt_url` | string | no | Public URL of a custom SRT file |
-| `srt_role` | string | no | `input` (source captions) or `output` (target captions) |
-| `enable_caption` | boolean | no | Generate an SRT; returned as `result.caption_url` |
-| `brand_glossary_id` | string | no | Brand glossary ID for custom term translations |
 
 ## Target languages (`output_language`)
 

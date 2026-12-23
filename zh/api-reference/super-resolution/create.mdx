@@ -1,6 +1,6 @@
 ---
 title: '创建视频超分任务'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/super-resolution.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -21,7 +21,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/super-resolution/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建视频超分任务，将公网可访问的低分辨率视频增强为更高清视频。提交成功后返回 `task_id`，请使用 [查询视频任务](/zh/api-reference/common/query) 轮询状态，完成后从 `result.video_url` 获取结果。
 
 ## 模型
@@ -32,15 +31,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 |------|------|------|--------|
 | `resolution` | `720p`、`1080p`、`2k`、`4k` | `1080p` | |
 | `fps` | `lowfps`（30 FPS）、`highfps`（120 FPS） | `lowfps` | `superResolution-{resolution}-{fps}` |
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `superResolution` |
-| `video_url` | string | 是 | 待超分视频的公网 URL，任务处理期间须保持可访问 |
-| `resolution` | string | 否 | `720p`、`1080p`（默认）、`2k`、`4k` |
-| `fps` | string | 否 | `lowfps`（默认，30 FPS）或 `highfps`（120 FPS） |
 
 ## 计费说明
 

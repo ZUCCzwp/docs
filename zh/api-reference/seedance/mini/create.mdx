@@ -1,6 +1,6 @@
 ---
 title: '创建Mini视频'
-openapi: 'POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/seedance-mini.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -52,7 +52,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/seedance/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建 Seedance **2.0 Mini** 视频生成任务。提交成功后返回 `task_id`，请使用 [查询视频任务](/zh/api-reference/common/query) 轮询状态，完成后从 `result.video_url` 获取视频地址。
 
 <Note>
@@ -77,21 +76,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 <Note>
 实际单价因分辨率与用户专属定价而异，提交前可在控制台查看当前报价。
 </Note>
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `seedance2.0-mini` |
-| `prompt` | string | 是 | 视频生成提示词 |
-| `duration` | int | 是 | 时长（秒），4–15，默认 5 |
-| `resolution` | string | 否 | 输出分辨率：`480p`、`720p`（默认）、`1080p` |
-| `ratio` | string | 否 | 画面比例，如 `16:9`、`9:16`、`1:1` |
-| `images` | string[] | 否 | 参考图列表 |
-| `first_image` | string | 否 | 首帧图片 |
-| `last_image` | string | 否 | 尾帧图片 |
-| `reference_videos` | string[] | 否 | 参考视频。传入后按视频参考计费名结算 |
-| `reference_audios` | string[] | 否 | 参考音频；须搭配参考图、参考视频或首尾帧 |
 
 ## 素材说明
 

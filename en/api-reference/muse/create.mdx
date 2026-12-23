@@ -1,6 +1,6 @@
 ---
 title: 'Create Muse Video'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/muse-videos.json POST /api/v1/videos'
 ---
 
 <Note>
@@ -17,23 +17,6 @@ This endpoint is async. Save the `task_id` from the create response, then poll [
 | `muse-videos` | Muse video. Supports text-to-video, first/last frames, multimodal references (images/videos/audios/PDFs), video editing, and extension. Returns one 4-30s (default 10s), 720p MP4 (audio optional). Billed per second. |
 
 Aliases such as `muse`, `muse-video`, `muse-video-ext`, and `muse-video-2-ext` normalize to `muse-videos`.
-
-## Parameter constraints
-
-- **Prompt**: Required in all modes and must be non-empty after trimming. Use `@Image1`, `@Video1`, `@Audio1`, `@File1` to reference assets in array order.
-- **Total attachments**: Up to **10 attachments** per request (counted across `images`/`image_urls`, `videos`/`video_urls`, `audios`/`audio_urls`, `document_urls`, first/last frames, `image_with_roles`, and `extend_from_task_id`).
-- **Reference images**: `images` / `image_urls` / `reference_images` (single-image aliases `image`, `reference_image`, `input_reference`; `image` and `reference_image` are mutually exclusive). Supports public HTTP(S) URLs or Data URLs.
-- **Reference videos**: `videos` / `video_urls` / `reference_videos` (MP4, MOV, WebM, 3GP, max 120s each). Mutually exclusive with `extend_from_task_id`.
-- **Reference audios**: `audios` / `audio_urls` / `reference_audios` (MP3, WAV, M4A, OGG, FLAC, AAC). Can be combined with `generate_audio: false`.
-- **Reference documents**: `document_urls` (array of valid PDFs, recommended up to 9 pages each).
-- **First/last frames & roles**: `first_frame_url` / `first_frame_image` and `last_frame_url` / `last_frame_image` (last frame requires first frame); `image_with_roles` accepts `first_frame`, `last_frame`, and `reference_image` (at most 1 first frame and 1 last frame).
-- **Extension**: `extend_from_task_id` reuses a completed Muse video task; mutually exclusive with `video_urls`.
-- **Generation mode**: `generation_type` (alias `video_mode`): `text_to_video`/`t2v`, `frame`/`first_frame`, `first_last`/`transition`, `frames`, `image_to_video`/`i2v`, `reference`/`r2v`, `video_to_video`/`v2v`, `edit`, `extend`. Omit to auto-select from inputs.
-- **Duration**: `duration` (aliases `seconds`, `duration_seconds`) is an integer from 4 to 30 seconds. Defaults to `10`.
-- **Resolution**: `720p` (default) or `auto`.
-- **Aspect ratio**: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9`, `auto`. Text-to-video defaults to `16:9`. With visual/video inputs, omitting or passing `auto` follows the input composition. `size` is a compatibility alias; when both are valid, `aspect_ratio` wins.
-- **Audio & format**: `generate_audio` (aliases `with_audio`, `audio`) defaults to `true`; pass `false` for a silent MP4. `output_format` supports `mp4`; `n` supports `1`; `nsfw_check` defaults to `false`.
-- Masks, `seed`, and `negative_prompt` are not supported.
 
 ## Billing
 

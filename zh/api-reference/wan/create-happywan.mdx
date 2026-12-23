@@ -1,6 +1,6 @@
 ---
 title: '创建 Happy Wan 视频'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/happywan.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -21,27 +21,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 </RequestExample>
 
 将 `model` 设为 `happywan` 或 `happywan-prime`（优速版），可使用提示词、首尾帧或图像、视频、音频参考素材生成视频。提交后获取 `data.task_id`，并通过[查询视频任务](/zh/api-reference/common/query)轮询。任务完成后从 `data.result.video_url` 获取成片。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| `model` | string | 是 | `happywan` 或 `happywan-prime`。也可直接传分辨率计费型号 |
-| `prompt` | string | 是 | 1–20000 字符，可用 `@图1`、`@视频1`、`@音频1` 指代素材 |
-| `duration` | integer | 否 | 输出秒数，4–45，默认 5。延长模式下表示新增片段时长 |
-| `resolution` | string | 否 | `480p`、`720p`、`1080p`，默认 `720p` |
-| `aspect_ratio` | string | 否 | `21:9`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`。带参考视频时可传 `adaptive`；省略时跟随参考视频，无参考视频时默认 `16:9` |
-| `images` | string[] | 否 | 最多 50 张参考图 |
-| `videos` | string[] | 否 | 最多 10 段参考视频，每段 2–45 秒，使用可匿名访问的公网 MP4 或 MOV 直链 |
-| `audios` | string[] | 否 | 最多 10 段参考音频，须搭配参考图或参考视频 |
-| `first_frame_url` | string | 否 | 首帧图片 URL |
-| `last_frame_url` | string | 否 | 尾帧图片 URL，须同时提供首帧 |
-| `omni_reference_task_type` | string | 否 | `auto`（默认）、`reference`、`edit`、`extend`。延长须提供参考视频，成片为新增片段 |
-| `generate_audio` | boolean | 否 | 是否生成同步音频 |
-| `seed` | integer | 否 | 随机种子 |
-| `watermark` | boolean | 否 | 是否添加水印 |
-
-首尾帧与参考图、视频、音频不可混用。同类素材按数组顺序从 1 开始编号。
 
 ## 请求示例
 

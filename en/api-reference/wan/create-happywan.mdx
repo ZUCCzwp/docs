@@ -1,6 +1,6 @@
 ---
 title: 'Create a Happy Wan video'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/happywan.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -21,27 +21,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 </RequestExample>
 
 Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video from a prompt, first and last frames, or image, video, and audio references. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
-
-## Request fields
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `model` | string | Yes | `happywan`, `happywan-prime`, or a resolution billing model |
-| `prompt` | string | Yes | 1–20,000 characters. Use `@图1`, `@视频1`, and `@音频1` to refer to the first image, video, and audio clip |
-| `duration` | integer | No | Output duration in seconds, from 4 to 45. Default: 5. In extend mode, this is the duration of the new segment |
-| `resolution` | string | No | `480p`, `720p`, or `1080p`. Default: `720p` |
-| `aspect_ratio` | string | No | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, or `9:16`. With a reference video, use `adaptive` or omit the field to match the reference. Otherwise, the default is `16:9` |
-| `images` | string[] | No | Up to 50 reference images |
-| `videos` | string[] | No | Up to 10 reference videos of 2–45 seconds each. Use direct, publicly accessible MP4 or MOV URLs |
-| `audios` | string[] | No | Up to 10 audio references. Include a reference image or video |
-| `first_frame_url` | string | No | First frame image URL |
-| `last_frame_url` | string | No | Last frame image URL. Requires a first frame |
-| `omni_reference_task_type` | string | No | `auto` (default), `reference`, `edit`, or `extend`. Extend requires a reference video and returns the new segment |
-| `generate_audio` | boolean | No | Whether to generate synchronized audio |
-| `seed` | integer | No | Random seed |
-| `watermark` | boolean | No | Whether to add a watermark |
-
-Frame inputs cannot be combined with reference media. References of each type are numbered from 1 in array order.
 
 ## Request example
 

@@ -1,6 +1,6 @@
 ---
 title: '创建 MAGI-2 视频'
-openapi: 'POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/magi-2.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -30,26 +30,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 | `magi-2` | MAGI-2 视频。固定 1080p，可同步生成音频。支持文生视频，也可带参考图、参考视频和参考音频。 |
 
 `magi2`、`magi_2`、`magi-2.0` 会归一化为 `magi-2`。
-
-## 参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `magi-2` |
-| `prompt` | string | 是 | 描述画面，以及每段参考素材的用途 |
-| `images` | string[] | 否 | 参考图 URL，最多 10 张 |
-| `videos` | string[] | 否 | 参考视频 URL，最多 5 个 |
-| `audios` | string[] | 否 | 参考音频 URL，最多 5 段 |
-| `aspect_ratio` | string | 否 | `16:9`（默认）、`9:16`、`1:1`、`4:3`、`3:4`、`21:9` |
-| `duration` | int | 否 | 4–30 秒，默认 5 |
-| `generate_audio` | bool | 否 | 是否同时生成音频，默认 `true`。关闭后价格不变 |
-| `seed` | int | 否 | 随机种子，范围 0–2147483647。不传则随机 |
-
-仍可使用别名：`image_urls` / `reference_images`（→ `images`），`video_urls` / `reference_videos`（→ `videos`），`audio_urls` / `reference_audios`（→ `audios`），`ratio`（→ `aspect_ratio`）。
-
-参考视频和参考音频单段建议 2–30 秒，合计不超过 30 秒。更长的片段会被截断。
-
-输出固定 1080p。不要传 `resolution`。
 
 ## 计费
 

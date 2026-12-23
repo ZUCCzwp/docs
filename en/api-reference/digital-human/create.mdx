@@ -1,6 +1,6 @@
 ---
 title: 'Create digital human task'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/digital-human.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -21,7 +21,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/digital-human/videos` still works and matches `POST /api/v1/videos`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create a digital-human lip-sync video from a face video and a driving audio track. After submission you receive a `task_id`. Poll via [Query Video Task](/en/api-reference/common/query) and read `result.video_url` when completed.
 
 ## Supported models
@@ -29,17 +28,6 @@ Create a digital-human lip-sync video from a face video and a driving audio trac
 | model | Description |
 |-------|-------------|
 | `digitalHuman` | Digital human lip-sync (default) |
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | No | Model name, default `digitalHuman` |
-| `audio_url` | string | Yes | Public URL of the driving audio. Supported: `mp4`, `mp3`, `wav`, `m4a`, etc. Avoid non-ASCII characters in the URL; must remain accessible while processing |
-| `video_url` | string | Yes | Public URL of the face video. Avoid non-ASCII characters in the URL; must remain accessible while processing |
-| `model_version` | integer | No | Model version: `1` clearer teeth (better for large-face shots); `2` better lip sync and faster articulation (recommended default) |
-| `side_face` | integer | No | Side-face optimization: set `1` for strong side profiles; omit or `0` otherwise |
-| `tilted_face` | integer | No | Tilted-face optimization: set `1` when the face is frontal but tilted / mouth skewed; omit or `0` otherwise |
 
 ## Billing
 

@@ -177,26 +177,6 @@
                     "description": "Number of images to generate. See each model docs page for supported range.",
                     "default": 1,
                     "minimum": 1
-                  },
-                  "quality": {
-                    "type": "string",
-                    "description": "Image quality tier. See each model docs page for supported values."
-                  },
-                  "background": {
-                    "type": "string",
-                    "description": "Background mode (supported by select models). See the model docs page."
-                  },
-                  "moderation": {
-                    "type": "string",
-                    "description": "Moderation strength (supported by select models)."
-                  },
-                  "output_format": {
-                    "type": "string",
-                    "description": "Output image format (supported by select models). See the model docs page."
-                  },
-                  "mask_url": {
-                    "type": "string",
-                    "description": "Inpainting mask URL (supported by select models; requires reference images)."
                   }
                 }
               }
@@ -3573,26 +3553,6 @@
                     "description": "Number of images to generate. See each model docs page for supported range.",
                     "default": 1,
                     "minimum": 1
-                  },
-                  "quality": {
-                    "type": "string",
-                    "description": "Image quality tier. See each model docs page for supported values."
-                  },
-                  "background": {
-                    "type": "string",
-                    "description": "Background mode (supported by select models). See the model docs page."
-                  },
-                  "moderation": {
-                    "type": "string",
-                    "description": "Moderation strength (supported by select models)."
-                  },
-                  "output_format": {
-                    "type": "string",
-                    "description": "Output image format (supported by select models). See the model docs page."
-                  },
-                  "mask_url": {
-                    "type": "string",
-                    "description": "Inpainting mask URL (supported by select models; requires reference images)."
                   }
                 }
               },
@@ -8187,26 +8147,6 @@
             "description": "Number of images to generate. See each model docs page for supported range.",
             "default": 1,
             "minimum": 1
-          },
-          "quality": {
-            "type": "string",
-            "description": "Image quality tier. See each model docs page for supported values."
-          },
-          "background": {
-            "type": "string",
-            "description": "Background mode (supported by select models). See the model docs page."
-          },
-          "moderation": {
-            "type": "string",
-            "description": "Moderation strength (supported by select models)."
-          },
-          "output_format": {
-            "type": "string",
-            "description": "Output image format (supported by select models). See the model docs page."
-          },
-          "mask_url": {
-            "type": "string",
-            "description": "Inpainting mask URL (supported by select models; requires reference images)."
           }
         }
       },

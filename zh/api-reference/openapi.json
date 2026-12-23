@@ -177,26 +177,6 @@
                     "description": "生成张数，具体支持范围见各模型文档页。",
                     "default": 1,
                     "minimum": 1
-                  },
-                  "quality": {
-                    "type": "string",
-                    "description": "画质档位，具体支持的值见各模型文档页。"
-                  },
-                  "background": {
-                    "type": "string",
-                    "description": "背景模式（部分模型支持），详见对应模型文档页。"
-                  },
-                  "moderation": {
-                    "type": "string",
-                    "description": "内容审核强度（部分模型支持）。"
-                  },
-                  "output_format": {
-                    "type": "string",
-                    "description": "输出图片格式（部分模型支持），详见对应模型文档页。"
-                  },
-                  "mask_url": {
-                    "type": "string",
-                    "description": "局部重绘遮罩图 URL（部分模型支持，需配合参考图）。"
                   }
                 }
               }
@@ -3686,26 +3666,6 @@
                     "description": "生成张数，具体支持范围见各模型文档页。",
                     "default": 1,
                     "minimum": 1
-                  },
-                  "quality": {
-                    "type": "string",
-                    "description": "画质档位，具体支持的值见各模型文档页。"
-                  },
-                  "background": {
-                    "type": "string",
-                    "description": "背景模式（部分模型支持），详见对应模型文档页。"
-                  },
-                  "moderation": {
-                    "type": "string",
-                    "description": "内容审核强度（部分模型支持）。"
-                  },
-                  "output_format": {
-                    "type": "string",
-                    "description": "输出图片格式（部分模型支持），详见对应模型文档页。"
-                  },
-                  "mask_url": {
-                    "type": "string",
-                    "description": "局部重绘遮罩图 URL（部分模型支持，需配合参考图）。"
                   }
                 }
               },
@@ -8471,26 +8431,6 @@
             "description": "生成张数，具体支持范围见各模型文档页。",
             "default": 1,
             "minimum": 1
-          },
-          "quality": {
-            "type": "string",
-            "description": "画质档位，具体支持的值见各模型文档页。"
-          },
-          "background": {
-            "type": "string",
-            "description": "背景模式（部分模型支持），详见对应模型文档页。"
-          },
-          "moderation": {
-            "type": "string",
-            "description": "内容审核强度（部分模型支持）。"
-          },
-          "output_format": {
-            "type": "string",
-            "description": "输出图片格式（部分模型支持），详见对应模型文档页。"
-          },
-          "mask_url": {
-            "type": "string",
-            "description": "局部重绘遮罩图 URL（部分模型支持，需配合参考图）。"
           }
         }
       },

@@ -1,6 +1,6 @@
 ---
 title: 'GPT Image 2.6 Image Generation'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/gpt-image-2.6.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -49,7 +49,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create an async **GPT Image 2.6** image task. The response includes a `task_id`. Poll with [Query Image Task](/en/api-reference/images/query). When the task completes, read `result.image_url`. When `n > 1`, `result.image_urls` lists every image.
 
 <Note>
@@ -92,28 +91,6 @@ Async billing models:
 | `max` | `gpt-image-2.6-flare-max` | `gpt-image-2.6-sunburst-max` |
 
 Unit prices follow the console / pricing page. They are independent from sync prices.
-
-## Request fields
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | Yes | `gpt-image-2.6-flare` or `gpt-image-2.6-sunburst` |
-| `prompt` | string | Yes | Generation or edit prompt |
-| `ratio` | string | No | Aspect ratio, exact pixels, or `auto`. Omitted text-to-image requests use `auto`. Omitted edits follow the first reference image and `resolution` |
-| `resolution` | string | No | `1k` / `2k` / `4k`. Default `1k` |
-| `quality` | string | No | `auto` / `low` / `medium` / `high` / `xhigh` / `max`. Omitted requests are billed as `auto` |
-| `n` | int | No | Number of images, `1`–`4`. Default `1` |
-| `images` | string[] | No | Reference image URLs, up to 16. Turns the request into an edit |
-| `mask_url` | string | No | Inpainting mask. Requires `images` |
-| `background` | string | No | `transparent` / `opaque` / `auto` |
-| `output_format` | string | No | `png` / `jpeg` / `webp` / `gif`. `gif` is an animation |
-| `moderation` | string | No | `auto` / `low` |
-
-<Warning>
-`background: "transparent"` only works with `output_format` `png` or `webp`. Exact pixel `ratio` values must use widths and heights that are multiples of 16.
-
-Animations (`output_format: "gif"`) are text-to-image only: `n` must be `1`, do not send `images` or `mask_url`, and omit `ratio` or set it to `auto`. Billing is still that quality's unit price × 1. Describe the motion and whether it should loop in `prompt`.
-</Warning>
 
 ## Examples
 

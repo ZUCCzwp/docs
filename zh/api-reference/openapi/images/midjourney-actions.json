@@ -1,0 +1,359 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/images": {
+      "post": {
+        "summary": "Midjourney 二次操作",
+        "description": "对已完成的 Midjourney 任务执行放大、变体、扩图、重绘、混合、图生文等二次操作。",
+        "operationId": "createImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内用相同 Key 和相同请求体重试时，返回第一次成功创建的任务，不会再次扣费。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "action"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "固定为 `midjourney`。",
+                    "enum": [
+                      "midjourney"
+                    ]
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "操作类型，如 `upscale`、`variation`、`reroll`、`zoom`、`pan`、`inpaint`、`blend`、`describe`、`edits` 等。"
+                  },
+                  "task_id": {
+                    "type": "string",
+                    "description": "源任务 ID（基于已有四宫格操作时必填）。"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "四宫格序号 `1`–`4`（`upscale`、`variation` 等动作必填）。",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "custom_id": {
+                    "type": "string",
+                    "description": "MJ 原生按钮 `custom_id`（优先于 `index`）。"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "部分动作（`inpaint`/`edits`/`remix` 等）需要的提示词。"
+                  },
+                  "images": {
+                    "type": "array",
+                    "description": "图片 URL 列表（`blend`/`describe`/`edits` 等动作使用）。",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "direction": {
+                    "type": "string",
+                    "description": "`pan` 扩图方向：`up`/`down`/`left`/`right`。",
+                    "enum": [
+                      "up",
+                      "down",
+                      "left",
+                      "right"
+                    ]
+                  },
+                  "zoom_ratio": {
+                    "type": "number",
+                    "description": "`zoom` 缩放倍率（如 `1.5`、`2`）。"
+                  },
+                  "mask": {
+                    "type": "string",
+                    "description": "`inpaint` 蒙版（base64 或 URL）。"
+                  },
+                  "speed": {
+                    "type": "string",
+                    "description": "`relax`/`fast`/`turbo`。",
+                    "enum": [
+                      "relax",
+                      "fast",
+                      "turbo"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "midjourney_imagine": {
+                  "summary": "Midjourney Imagine",
+                  "value": {
+                    "model": "midjourney",
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                },
+                "gpt_image_26_flare": {
+                  "summary": "GPT Image 2.6 Flare",
+                  "value": {
+                    "model": "gpt-image-2.6-flare",
+                    "prompt": "A cozy reading nook with warm lamp light",
+                    "aspect_ratio": "1:1",
+                    "quality": "high"
+                  }
+                },
+                "gpt_image_26_sunburst": {
+                  "summary": "GPT Image 2.6 Sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "Product photo of sneakers on marble",
+                    "aspect_ratio": "1:1"
+                  }
+                },
+                "nano_banana": {
+                  "summary": "Nano Banana",
+                  "value": {
+                    "model": "nano-banana",
+                    "prompt": "Watercolor mountain lake",
+                    "aspect_ratio": "1:1"
+                  }
+                },
+                "muse_images": {
+                  "summary": "Muse Images",
+                  "value": {
+                    "model": "muse-images",
+                    "prompt": "Soft portrait, cinematic lighting",
+                    "aspect_ratio": "3:4"
+                  }
+                },
+                "seedream_55": {
+                  "summary": "Seedream 5.5",
+                  "value": {
+                    "model": "doubao-seedream-5-5",
+                    "prompt": "Chinese ink landscape",
+                    "aspect_ratio": "16:9"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "任务已创建。成功时 code 为 20000。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "img_task_123",
+                    "status": "queued",
+                    "model": "gpt-image-2",
+                    "created_at": 1710000000,
+                    "cost": 12
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Images"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/images \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"gpt-image-2\",\n  \"prompt\": \"赛博朋克城市雨夜，霓虹招牌特写，电影画幅\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2k\",\n  \"quality\": \"auto\",\n  \"n\": 1\n}'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ImageGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "20000"
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "cost": {
+                "type": "number",
+                "format": "double",
+                "description": "本次任务扣费金额（吉米币）。若控制台配置了用户定制单价，则按定制价计费。"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

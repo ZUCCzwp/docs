@@ -1,6 +1,6 @@
 ---
 title: 'GPT Image 2.5 Image Generation'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/gpt-image-2.5.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -54,7 +54,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create a **GPT Image 2.5** async image task. On success you get a `task_id`; poll [Query Image Task](/en/api-reference/images/query) until completion, then read `result.image_url` (and `result.image_urls` when `n > 1`).
 
 <Note>
@@ -93,25 +92,6 @@ cost = async billing unit price × n
 ```
 
 Unit prices follow the console / pricing page. Independent from sync generations/edits.
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | Yes | `gpt-image-2.5-flare` or `gpt-image-2.5-sunburst` |
-| `prompt` | string | Yes | Generation or edit prompt |
-| `ratio` | string | No | Aspect ratio, exact pixels, or `auto`; omit for img2img to infer from references + `resolution` |
-| `resolution` | string | No | `1k` / `2k` / `4k`, default `1k` |
-| `quality` | string | No | `auto` / `low` / `medium` / `high` / `xhigh` / `max` |
-| `n` | int | No | Image count, `1`–`4`, default `1` |
-| `images` | string[] | No | Reference image URLs, up to 16; enables edit mode |
-| `background` | string | No | `transparent` / `opaque` / `auto` |
-| `output_format` | string | No | `png` / `jpeg` / `webp` |
-| `moderation` | string | No | `auto` / `low` |
-
-<Warning>
-`background: "transparent"` only works with `output_format` `png` or `webp`.
-</Warning>
 
 ## Examples
 

@@ -1,6 +1,6 @@
 ---
 title: 'Kling V4 Long Image'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/kling-v4-long-image.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -85,24 +85,6 @@ Each request is billed as **output tier price + reference image count × referen
 | E-commerce | `long` | `kling-v4-long-image-1k-long` | `kling-v4-long-image-2k-long` |
 | Webpage | Omit `length` | `kling-v4-long-image-1k-webpage` | `kling-v4-long-image-2k-webpage` |
 | Reference image (each) | — | `kling-v4-long-image-input` | `kling-v4-long-image-input` |
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | Yes | Fixed to `kling-v4-long-image` |
-| `skill` | string | Yes | `ecommerce` or `webpage` (case-insensitive) |
-| `prompt` | string | Yes | Non-empty description of layout, sections, copy, style, and subject |
-| `length` | string | No | `ecommerce` only: `short` (~2–5 sections), `medium` (default, ~6–10 sections), or `long` (~11–18 sections). Must be omitted for `webpage` |
-| `resolution` | string | No | `1K` (default, 1024 px width) or `2K` (2048 px width); height varies with content. `4K` is not supported |
-| `images` | string[] | Required for `ecommerce` | `ecommerce` only (alias `image_urls`): 1–3 publicly accessible image URLs. Must be omitted for `webpage` |
-| `image_with_roles` | object[] | No | `webpage` only: array of `{ "url": "...", "role": "style" \| "subject" }`, max 1 per role. Must be omitted for `ecommerce` |
-| `nsfw_check` | boolean | No | Enable content moderation before submission, default `false` |
-| `n` | int | No | Always generates 1 long image; omit or pass `1` |
-
-<Warning>
-Do not pass `size`, `aspect_ratio`, `ratio`, or `mask_url`. Passing these fields returns a validation error.
-</Warning>
 
 ## Reference image rules
 

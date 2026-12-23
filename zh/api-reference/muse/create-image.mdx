@@ -1,6 +1,6 @@
 ---
 title: '创建 Muse 图片'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/muse-images.json POST /api/v1/images'
 ---
 
 <Note>
@@ -17,21 +17,6 @@ openapi: 'zh/api-reference/openapi.json POST /api/v1/images'
 | `muse-images` | Muse 图片。支持文生图及图片/视频/音频/PDF 多模态参考生图（合计最多 10 个附件），支持 `1K` / `2K` / `4MP` 与精确像素尺寸。每次返回 1 张 WebP。按次计费。 |
 
 `muse-image`、`muse-image-ext`、`muse-image-2-ext` 等别名会归一化为 `muse-images`。
-
-## 参数限制
-
-- **提示词（prompt）**：必填，去除首尾空白后不能为空。带素材时也必填，可通过 `@Image1`、`@Video1`、`@Audio1`、`@File1` 引用对应素材。
-- **输入素材（合计最多 10 个附件）**：
-  - **参考图片**：`image_urls` / `images` / `reference_images`（或单图 `image` / `reference_image` / `input_reference`，其中 `image` 与 `reference_image` 二选一）。省略或传空为纯文字生成。
-  - **参考视频**：`video_urls` / `videos` / `reference_videos`，支持 MP4、MOV、WebM、3GP（每段最多 120 秒）。
-  - **参考音频**：`audio_urls` / `audios` / `reference_audios`，支持 MP3、WAV、M4A、OGG、FLAC、AAC。
-  - **参考文档**：`document_urls`，有效 PDF 数组（建议每份 9 页以内）。
-- **比例（aspect_ratio / size）**：支持 `1:1`、`16:9`、`9:16`、`4:3`、`3:4`、`3:2`、`2:3`、`21:9`、`auto` 以及 `1:4` 至 `4:1` 之间的自定义正整数比（如 `4:5`）。无素材且未指定 `size` 或精确尺寸时，默认 `1:1`；带素材省略或传 `auto` 时跟随参考图构图。`size` 为比例兼容字段，也支持像素尺寸（如 `1792x1024`）；`aspect_ratio` 优先于 `size`。
-- **分辨率（resolution）**：默认 `1K`。支持 `1K`、`2K`、`4MP`、`auto`，或 `1536x1536` 形式的精确像素尺寸（宽高比须在 `1:4` 至 `4:1` 之间，原始总像素至少 `262144`，宽高各自向上对齐到 16 的倍数后总像素不超过 `4608000`）。
-- **数量（n）**：每次只生成 1 张。可省略 `n`，或显式传 `1`。
-- **内容审核（nsfw_check）**：布尔值，默认 `false`。设为 `true` 时在提交前审核提示词和输入图片。
-- **语言（language）**：可选错误文案语言，支持 `zh`、`en`、`ja`、`ko`、`ru`、`fr`、`de`、`id`、`pt`、`es`。
-- 不支持遮罩、首尾帧、续写、remix 或任何时长字段；同步接口 `/images/generations`、`/images/edits` 不支持本模型。
 
 ## 计费
 

@@ -1,6 +1,6 @@
 ---
 title: 'Midjourney 二次操作'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/midjourney-actions.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -63,17 +63,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | 弱重塑 | `remix_subtle` | `midjourney` | 仅 v8.1 / v8.2 |
 
 表中为普通价，`fast` 与此相同；`speed=turbo` 统一按 `midjourney-turbo` 计费（高于普通价）。完整对照见 [计费参考](/zh/api-reference/images/midjourney/create#计费参考)。
-
-## 公共字段
-
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| `model` | string | 固定为 `midjourney` |
-| `action` | string | 见上表 |
-| `task_id` | string | 父任务 ID（须为 `completed` 状态） |
-| `index` | int | 选第几张，范围 `1`–`4` |
-| `custom_id` | string | 查询结果里 `buttons[].customId`，与 `index` 二选一，同时传入时 `custom_id` 优先 |
-| `speed` | string | `relax`（默认）/ `fast` / `turbo` |
 
 ## 示例
 

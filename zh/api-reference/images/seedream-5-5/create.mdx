@@ -1,6 +1,6 @@
 ---
 title: 'Seedream 5.5 图像生成'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/seedream-5-5.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -53,7 +53,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建 **Seedream 5.5** 异步图片任务。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态。
 
 <Note>
@@ -101,23 +100,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 <Info>
 **单次一张成品**：图片生成的 `n` 必须为 `1`。图层数量用 `max_images` 控制，范围 `2`–`100`。图层拆分可能需要数分钟，请保存 `task_id` 并持续查询，不要重复提交。
 </Info>
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `doubao-seedream-5-5` |
-| `prompt` | string | 图片生成必填 | 图层拆分可省略 |
-| `ratio` | string | 否 | 尺寸。也可用 `size`，未传 `ratio` 时生效 |
-| `resolution` | string | 否 | 与宽高比配合：`1K`、`1.5K`、`2K`。宽高比未传分辨率时按 `2K` |
-| `images` | string[] | 否 | 参考图 URL 或 Data URI。未传时使用 `image_urls`。图片生成最多 10 张 |
-| `background` | string | 否 | `auto`、`opaque`、`transparent`。`transparent` 必须输出 PNG |
-| `output_format` | string | 否 | `png`（默认）或 `jpeg` |
-| `watermark` | boolean | 否 | 是否加水印，默认 `false` |
-| `n` | int | 否 | 必须为 `1` |
-| `layer_decomposition` | boolean | 否 | `true` 时拆分图层 |
-| `max_images` | int | 否 | 仅图层拆分。`2`–`100`，默认 `30`，包含底图 |
-| `text_recognition` | boolean | 否 | 仅图层拆分。请求文字图层识别；查询结果仍返回图片 |
 
 ## 尺寸写法
 

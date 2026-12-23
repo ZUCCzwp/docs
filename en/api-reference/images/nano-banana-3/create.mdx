@@ -1,6 +1,6 @@
 ---
 title: 'Nano Banana 3'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/nano-banana-3.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -84,30 +84,6 @@ The sync endpoints [GPT Image 2 text-to-image](/en/api-reference/images/generati
 | Billing | Billed by resolution: `1k` (default) bills as `nano-banana-3`, `2k` as `nano-banana-3-2k`, `4k` as `nano-banana-3-4k`, and `8k` as `nano-banana-3-8k`. Normal images cost unit price × `n`; batch upscale bills by input image count; editable layered SVG bills as 2 images at the selected tier; layer billing is below |
 
 You can send up to 14 reference images. Unit prices come from the console. The `model` on the task is the billing model for that request.
-
-## Request fields
-
-| Field | Type | Required | Description |
-|------|------|----------|-------------|
-| `model` | string | Yes | `nano-banana-3` |
-| `prompt` | string | No | Image prompt. Required for normal generation and text-to-SVG. Optional for batch upscale and reference-to-SVG |
-| `generation_type` | string | No | Task mode. Omit for normal generation; `upscale` for batch upscaling; `svg_layering` for editable layered SVG |
-| `ratio` | string | No | Aspect ratio. Default `auto`. Omit for batch upscale (original aspect ratio is preserved) |
-| `resolution` | string | No | `1k` / `2k` / `4k` / `8k`. Upscale supports `2k` / `4k` / `8k` (default `2k`). SVG supports `1k` / `2k` (default `1k`) |
-| `images` | string[] | No | Reference image URLs (up to 14). Required for batch upscale (1–14 images). Send one image when splitting an existing poster |
-| `n` | int | No | Use `1` for a normal image. Layer output requires `1` |
-| `layer` | boolean | No | `true` returns separate layers |
-| `layer_max_count` | int | No | Used only when `layer` is `true`. Cap of `1`–`6`, default `4` |
-| `background` | string | No | `auto` / `opaque` / `transparent`. Omit for upscale. SVG accepts `auto` or `opaque` only |
-| `output_format` | string | No | `png` / `webp` / `jpeg` / `svg`. `transparent` uses `png` when omitted. Setting `svg` is equivalent to `generation_type: "svg_layering"` |
-| `thinking_level` | string | No | `minimal`, `medium`, or `high`. Omitted requests use `medium`. Do not send it for upscale |
-| `media_resolution` | string | No | Reference-image detail: `low`, `medium`, `high`, or `ultra_high`. Omitted requests use `high`. Do not send it for text-to-image or upscale. SVG accepts only omission or `high` |
-| `google_search` | boolean | No | `true` searches the web before generating. Default `false`. Normal generation and reference edit only, with `n` set to `1` |
-| `image_search` | boolean | No | `true` searches reference images and also turns on web search. Default `false`. `google_image_search` is an alias. Same limits as `google_search` |
-| `system_instruction` | string | No | Standing direction for color, layout, and similar rules, up to 20,000 characters. Normal generation and reference edit only. Put requirements that must be followed in `prompt` as well |
-| `document_urls` | string[] | No | http(s) links to reference PDFs or text files. Up to 10, each no larger than 32 MiB. Normal generation and reference edit only |
-| `video_url` | string | No | One reference-video http(s) URL. Use `video_urls` for multiple. Each file is at most 64 MiB, and at most one link may be YouTube. Normal generation and reference edit only |
-| `video_urls` | string[] | No | Reference-video URL list, up to 10. Can be sent with `video_url`; duplicates are removed |
 
 ## Layers
 

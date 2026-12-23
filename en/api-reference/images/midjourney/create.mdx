@@ -1,6 +1,6 @@
 ---
 title: 'Midjourney text-to-image'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/midjourney.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -69,35 +69,6 @@ Prices come from the console. `fast` uses the same price as the regular speed. I
 | `midjourney-video-720p` | Image-to-video 720p, × `batch_size` |
 
 A more specific version or speed price in the console takes precedence over this table.
-
-## Request fields
-
-| Field | Type | Required | Description |
-|------|------|------|------|
-| `model` | string | yes | Set to `midjourney` |
-| `action` | string | no | Defaults to `imagine` |
-| `prompt` | string | yes | Prompt; native MJ flags such as `--ar 16:9 --v 6.1` are allowed |
-| `images` | string[] | no | Reference image URLs (`image_urls` alias) |
-| `size` | string | no | Aspect ratio such as `16:9`, `1:1`, `9:16` (`ratio` alias, equivalent to `--ar`) |
-| `speed` | string | no | `relax` (default) / `fast` / `turbo` |
-| `version` | string | no | Major version (`8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`); body overrides `--v` in `prompt` |
-| `niji` | bool | no | Enable Niji anime mode (recommended with `version: "7"` or `"6"`) |
-| `style` | string | no | Style mode, e.g. `raw` |
-| `quality` | string | no | Quality (`--q`): `0.25` / `0.5` / `1` / `2` |
-| `seed` | int | no | Random seed for reproducibility |
-| `negative_prompt` | string | no | Negative prompt (`--no`) |
-| `stylize` | int | no | `0`–`1000` (`--s`) |
-| `chaos` | int | no | `0`–`100` (`--c`) |
-| `weird` | int | no | `0`–`3000` (`--w`) |
-| `iw` | number | no | Image prompt weight `0`–`3` (`--iw`) |
-| `raw` / `draft` / `hd` / `tile` | bool | no | Native MJ boolean flags |
-| `cref` / `sref` / `dref` | string | no | Character / style / depth reference image URL |
-| `extra` | string | no | Appended verbatim to the end of `prompt` |
-| `nsfw_check` | bool | no | Default `false` |
-
-<Tip>
-**Precedence**: Structured fields in the JSON body override the same `--flag` inside `prompt`.
-</Tip>
 
 ## Examples
 

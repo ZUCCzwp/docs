@@ -1,6 +1,6 @@
 ---
 title: 'Grok Imagine Image 2.0 图像生成'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/grok-imagine-image-2.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -50,7 +50,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建 **Grok Imagine Image 2.0** 高质量异步图片生成任务。支持 `quality` 档位（`low` / `medium`），细节与排版表现优于标准版。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态，完成后从 `result.image_url` 获取图片地址；当 `n > 1` 时还可从 `result.image_urls` 获取全部图片。
 
 标准版见 [Grok Imagine Image](/zh/api-reference/images/grok-imagine-image/create)。
@@ -96,25 +95,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 ```
 
 示例（以控制台当前报价为准）：`2k`、`quality=medium`、`n=1` + 2 张参考图 → `2k medium 单价 + 2 × 参考图单价`。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | 固定为 `grok-imagine-image-2` |
-| `prompt` | string | 是 | 图像生成 / 编辑提示词（1–5000 字符） |
-| `ratio` | string | 否 | 画面比例。文生图默认 `1:1`；编辑模式默认 `auto` |
-| `resolution` | string | 否 | `1k` 或 `2k`（默认 `1k`） |
-| `quality` | string | 否 | `low` 或 `medium`（默认 `medium`），仅 2.0 生效 |
-| `n` | int | 否 | 生成张数，`1`–`4`，默认 `1` |
-| `output_format` | string | 否 | `jpeg` / `png` / `webp`，默认 `jpeg` |
-| `images` | string[] | 否 | 参考图 URL（最多 3 张）；传入后走编辑模式 |
-
-### 支持的比例
-
-文生图：`2:1`、`20:9`、`19.5:9`、`16:9`、`4:3`、`3:2`、`1:1`、`2:3`、`3:4`、`9:16`、`9:19.5`、`9:20`、`1:2`。
-
-编辑模式额外支持 `auto`。
 
 ## 示例
 

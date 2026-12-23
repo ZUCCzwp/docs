@@ -1,6 +1,6 @@
 ---
 title: 'Nano Banana 图像生成'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/nano-banana.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -46,7 +46,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建 **Nano Banana** 异步图片生成任务。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态；完成后从 `data.result.image_url` 获取图片地址。
 
 <Note>
@@ -69,18 +68,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | 模式 | 文生图、参考图生成（使用 `images`） |
 | 分辨率 | `nano-banana-2`：`0.5k` / `1k` / `2k` / `4k`。`nano-banana-2.1`、`nano-banana-pro`：`1k` / `2k` / `4k` |
 | 比例 | `auto`、`1:1`、`3:2`、`2:3`、`4:3`、`3:4`、`5:4`、`4:5`、`16:9`、`9:16`、`2:1`、`1:2`、`3:1`、`1:3`、`21:9`、`9:21` |
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` |
-| `prompt` | string | 是 | 图像生成提示词 |
-| `ratio` | string | 否 | 画面比例，默认 `auto` |
-| `resolution` | string | 否 | `nano-banana-2`：`0.5k` / `1k` / `2k` / `4k`，不传时按 `1k` 计费。`nano-banana-pro`：`1k` / `2k` / `4k`，仅 `4k` 单独计费 |
-| `images` | string[] | 否 | 参考图 URL（或你客户端支持的 base64 Data URI） |
-| `quality` | string | 否 | Nano Banana 路由一般会忽略（主要用于 gpt-image-2） |
-| `n` | int | 否 | 建议使用 `n=1`（查询结果只返回单个 `image_url`） |
 
 ## 计费说明
 

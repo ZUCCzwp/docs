@@ -1,6 +1,6 @@
 ---
 title: 'Nano Banana Image Generation'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/nano-banana.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -46,7 +46,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create an async **Nano Banana** image task. After submission you receive a `task_id`. Poll via [Query Image Task](/en/api-reference/images/query) and read `data.result.image_url` when completed.
 
 <Note>
@@ -69,18 +68,6 @@ Sync endpoints [GPT Image 2 Text-to-Image](/en/api-reference/images/generations)
 | Modes | Text-to-image, reference-image generation (use `images`) |
 | Resolution | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. `nano-banana-2.1` and `nano-banana-pro`: `1k` / `2k` / `4k` |
 | Ratios | `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `2:1`, `1:2`, `3:1`, `1:3`, `21:9`, `9:21` |
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | Yes | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` |
-| `prompt` | string | Yes | Text prompt |
-| `ratio` | string | No | Aspect ratio, default `auto` |
-| `resolution` | string | No | `nano-banana-2`: `0.5k` / `1k` / `2k` / `4k`. Omitted resolution bills as `1k`. `nano-banana-pro`: `1k` / `2k` / `4k`, and only `4k` has its own price |
-| `images` | string[] | No | Reference image URLs (or base64 Data URIs, depending on your client) |
-| `quality` | string | No | Ignored by Nano Banana routes (only relevant for gpt-image-2) |
-| `n` | int | No | Recommended to use `n=1` (the query result returns a single `image_url`) |
 
 ## Billing
 

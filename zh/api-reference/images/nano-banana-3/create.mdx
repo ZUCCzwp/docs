@@ -1,6 +1,6 @@
 ---
 title: 'Nano Banana 3'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/nano-banana-3.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -84,30 +84,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | 计费 | 按分辨率分别计费：`1k`（默认）使用 `nano-banana-3`，`2k` 使用 `nano-banana-3-2k`，`4k` 使用 `nano-banana-3-4k`，`8k` 使用 `nano-banana-3-8k`。普通生图费用 = 单价 × `n`；批量超分按输入图片张数计费；可编辑分层 SVG 按所选档位 2 张图计费；图层拆分见下文 |
 
 参考图最多 14 张。单价以控制台为准。响应和任务记录里的 `model` 是本次计费型号。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `nano-banana-3` |
-| `prompt` | string | 否 | 图像生成提示词。普通生图和无参考图的 SVG 必填；批量超分可省略；有参考图的 SVG 可省略 |
-| `generation_type` | string | 否 | 任务模式。普通生图省略；批量超分传 `upscale`；可编辑分层 SVG 传 `svg_layering` |
-| `ratio` | string | 否 | 画面比例，默认 `auto`。批量超分保持原图比例，可省略 |
-| `resolution` | string | 否 | `1k` / `2k` / `4k` / `8k`。超分支持 `2k` / `4k` / `8k`（默认 `2k`）；SVG 支持 `1k` / `2k`（默认 `1k`） |
-| `images` | string[] | 否 | 参考图 URL（最多 14 张）。批量超分必填（1–14 张）；拆一张已有海报时传 1 张 |
-| `n` | int | 否 | 普通生图建议 `1`。图层拆分必须为 `1` |
-| `layer` | boolean | 否 | `true` 时按图层交付 |
-| `layer_max_count` | int | 否 | 仅 `layer` 为 `true` 时生效。图层上限 `1`–`6`，默认 `4` |
-| `background` | string | 否 | `auto` / `opaque` / `transparent`。超分时省略；SVG 仅支持 `auto` / `opaque` |
-| `output_format` | string | 否 | `png` / `webp` / `jpeg` / `svg`。`transparent` 未传格式时按 `png`；传 `svg` 等同于 `generation_type: "svg_layering"` |
-| `thinking_level` | string | 否 | 思考程度：`minimal` / `medium` / `high`。省略时按 `medium`。超分不能传 |
-| `media_resolution` | string | 否 | 参考图输入精度：`low` / `medium` / `high` / `ultra_high`。省略时按 `high`。文生图和超分不能传；SVG 只能省略或传 `high` |
-| `google_search` | boolean | 否 | `true` 时先搜索网页再生成。默认 `false`。仅普通生图和参考图编辑，且 `n` 为 `1` |
-| `image_search` | boolean | 否 | `true` 时搜索参考图片，并同时开启网页搜索。默认 `false`。`google_image_search` 是别名。限制与 `google_search` 相同 |
-| `system_instruction` | string | 否 | 配色、版式等固定要求，最多 20000 字。仅普通生图和参考图编辑。必须遵守的要求也要写进 `prompt` |
-| `document_urls` | string[] | 否 | 参考 PDF 或文本的 http(s) 链接，最多 10 个，每个不超过 32 MiB。仅普通生图和参考图编辑 |
-| `video_url` | string | 否 | 单个参考视频的 http(s) URL。多段请用 `video_urls`。每段不超过 64 MiB，YouTube 链接最多 1 个。仅普通生图和参考图编辑 |
-| `video_urls` | string[] | 否 | 参考视频 URL 列表，最多 10 个。可与 `video_url` 同时传，会合并去重 |
 
 ## 图层拆分
 

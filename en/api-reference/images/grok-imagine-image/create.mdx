@@ -1,6 +1,6 @@
 ---
 title: 'Grok Imagine Image generation'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/grok-imagine-image.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -35,7 +35,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create an async **Grok Imagine Image** task. After submission you receive a `task_id`. Poll via [Query Image Task](/en/api-reference/images/query) and read `result.image_url` when completed. When `n > 1`, also read `result.image_urls` for all images.
 
 Higher quality: [Grok Imagine Image 2.0](/en/api-reference/images/grok-imagine-image-2/create).
@@ -63,24 +62,6 @@ This model uses `POST /api/v1/images` with `"model": "grok-imagine-image"`.
 Text-to-image and edit (with `images`) bill by output count only — **no per-reference surcharge**. For 2.0 image-to-image reference billing, see [Grok Imagine Image 2.0](/en/api-reference/images/grok-imagine-image-2/create).
 
 Unit prices follow the console / pricing page.
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `model` | string | yes | Must be `grok-imagine-image` |
-| `prompt` | string | yes | Generation / edit prompt (1–5000 chars) |
-| `ratio` | string | no | Aspect ratio. T2I default `1:1`; edit default `auto` |
-| `resolution` | string | no | `1k` or `2k` (default `1k`) |
-| `n` | int | no | Number of images, `1`–`4`, default `1` |
-| `output_format` | string | no | `jpeg` / `png` / `webp`, default `jpeg` |
-| `images` | string[] | no | Reference image URLs (max 3); enables edit mode |
-
-### Supported ratios
-
-Text-to-image: `2:1`, `20:9`, `19.5:9`, `16:9`, `4:3`, `3:2`, `1:1`, `2:3`, `3:4`, `9:16`, `9:19.5`, `9:20`, `1:2`.
-
-Edit mode also supports `auto`.
 
 ## Examples
 

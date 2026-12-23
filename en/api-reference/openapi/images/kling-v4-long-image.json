@@ -1,0 +1,375 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/images": {
+      "post": {
+        "summary": "Kling V4 Long Image Generation",
+        "description": "Create a Kling V4 Long Image async task (ecommerce detail page or webpage design). Returns 1 PNG.",
+        "operationId": "createImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and the same body within 24 hours returns the original successful create result and does not charge again."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "skill",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Fixed as `kling-v4-long-image`.",
+                    "enum": [
+                      "kling-v4-long-image"
+                    ]
+                  },
+                  "skill": {
+                    "type": "string",
+                    "description": "`ecommerce` or `webpage` (case-insensitive).",
+                    "enum": [
+                      "ecommerce",
+                      "webpage"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Scene, layout, content modules, copy, style, and subject description.",
+                    "minLength": 1
+                  },
+                  "length": {
+                    "type": "string",
+                    "description": "`ecommerce` only: `short` (2–5 modules), `medium` (default, 6–10), `long` (11–18). Omit for `webpage`.",
+                    "enum": [
+                      "short",
+                      "medium",
+                      "long"
+                    ]
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "description": "`1K` (default, 1024px wide) or `2K` (2048px wide); `4K` not supported.",
+                    "enum": [
+                      "1K",
+                      "2K"
+                    ],
+                    "default": "1K"
+                  },
+                  "images": {
+                    "type": "array",
+                    "description": "`ecommerce` only (or `image_urls`), 1–3 product images required. Omit for `webpage`.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  },
+                  "image_with_roles": {
+                    "type": "array",
+                    "description": "`webpage` only: array of `{ \"url\": \"...\", \"role\": \"style\" | \"subject\" }` (max 1 each). Omit for `ecommerce`.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "style",
+                            "subject"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "nsfw_check": {
+                    "type": "boolean",
+                    "description": "Run content moderation before submission.",
+                    "default": false
+                  },
+                  "n": {
+                    "type": "integer",
+                    "description": "Generates 1 long image per request.",
+                    "default": 1,
+                    "enum": [
+                      1
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "midjourney_imagine": {
+                  "summary": "Midjourney Imagine",
+                  "value": {
+                    "model": "midjourney",
+                    "prompt": "a cute cat in watercolor style, warm sunlight",
+                    "size": "16:9",
+                    "version": "6.1",
+                    "speed": "fast"
+                  }
+                },
+                "gpt_image_26_flare": {
+                  "summary": "GPT Image 2.6 Flare",
+                  "value": {
+                    "model": "gpt-image-2.6-flare",
+                    "prompt": "A cozy reading nook with warm lamp light",
+                    "aspect_ratio": "1:1",
+                    "quality": "high"
+                  }
+                },
+                "gpt_image_26_sunburst": {
+                  "summary": "GPT Image 2.6 Sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "Product photo of sneakers on marble",
+                    "aspect_ratio": "1:1"
+                  }
+                },
+                "nano_banana": {
+                  "summary": "Nano Banana",
+                  "value": {
+                    "model": "nano-banana",
+                    "prompt": "Watercolor mountain lake",
+                    "aspect_ratio": "1:1"
+                  }
+                },
+                "muse_images": {
+                  "summary": "Muse Images",
+                  "value": {
+                    "model": "muse-images",
+                    "prompt": "Soft portrait, cinematic lighting",
+                    "aspect_ratio": "3:4"
+                  }
+                },
+                "seedream_55": {
+                  "summary": "Seedream 5.5",
+                  "value": {
+                    "model": "doubao-seedream-5-5",
+                    "prompt": "Chinese ink landscape",
+                    "aspect_ratio": "16:9"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created. Success uses code 20000.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "img_task_123",
+                    "status": "queued",
+                    "model": "gpt-image-2",
+                    "created_at": 1710000000,
+                    "cost": 12
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 与参考图至少填一项"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity is exhausted, or the model / service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "Model temporarily unavailable",
+                    "value": {
+                      "code": 503,
+                      "msg": "服务暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "Capacity limit reached",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Images"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/images \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"gpt-image-2\",\n  \"prompt\": \"Cyberpunk city rain night, neon sign close-up\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"2k\",\n  \"quality\": \"auto\",\n  \"n\": 1\n}'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ImageGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "20000"
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "cost": {
+                "type": "number",
+                "format": "double",
+                "description": "Billed amount for this task (JimiCoin). Uses per-user custom unit price when configured in the console."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

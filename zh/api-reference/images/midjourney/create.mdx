@@ -1,6 +1,6 @@
 ---
 title: 'Midjourney 文生图'
-openapi: 'POST /api/v1/images'
+openapi: 'zh/api-reference/openapi/images/midjourney.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -69,35 +69,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | `midjourney-video-720p` | 图生视频 720p，费用 × `batch_size` |
 
 控制台若另配了带版本或速度后缀的价目，优先使用该价目。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | 固定为 `midjourney` |
-| `action` | string | 否 | 省略时按 `imagine` |
-| `prompt` | string | 是 | 提示词，支持原生 MJ 参数（如 `--ar 16:9 --v 6.1 --style raw`） |
-| `images` | string[] | 否 | 垫图 URL 列表（也可用 `image_urls`） |
-| `size` | string | 否 | 宽高比，如 `16:9`、`1:1`、`9:16`、`3:4`（`ratio` 为其别名，等价 `--ar`） |
-| `speed` | string | 否 | `relax`（默认）/ `fast` / `turbo` |
-| `version` | string | 否 | 主版本号（`8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`）；body 优先于 prompt 中的 `--v` |
-| `niji` | bool | 否 | Niji 动漫模式开关，推荐配合 `version: "7"` 或 `"6"` |
-| `style` | string | 否 | 风格模式，如 `raw` |
-| `quality` | string | 否 | 画面质量（MJ `--q`）：`0.25` / `0.5` / `1` / `2` |
-| `seed` | int | 否 | 随机种子，用于复现构图 |
-| `negative_prompt` | string | 否 | 负面提示词（等价 `--no`） |
-| `stylize` | int | 否 | 风格化程度，范围 `0`–`1000`（等价 `--s`） |
-| `chaos` | int | 否 | 构图多样性，范围 `0`–`100`（等价 `--c`） |
-| `weird` | int | 否 | 奇异度，范围 `0`–`3000`（等价 `--w`） |
-| `iw` | number | 否 | 垫图权重，范围 `0`–`3`（等价 `--iw`） |
-| `raw` / `draft` / `hd` / `tile` | bool | 否 | 对应 MJ 原生布尔开关（无缝贴图用 `tile: true`） |
-| `cref` / `sref` / `dref` | string | 否 | 角色参考 / 风格参考 / 深度参考图 URL |
-| `extra` | string | 否 | 原样追加到 prompt 末尾的额外 MJ 参数 |
-| `nsfw_check` | bool | 否 | 默认 `false` |
-
-<Tip>
-**参数优先级**：结构化字段写在 JSON body 里时，优先级高于 `prompt` 文本中的同名 `--flag`。
-</Tip>
 
 ## 示例
 

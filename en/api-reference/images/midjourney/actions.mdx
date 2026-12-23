@@ -1,6 +1,6 @@
 ---
 title: 'Midjourney follow-up actions'
-openapi: 'POST /api/v1/images'
+openapi: 'en/api-reference/openapi/images/midjourney-actions.json POST /api/v1/images'
 ---
 
 <RequestExample>
@@ -57,17 +57,6 @@ Preferred endpoint: `POST /api/v1/images` with `model=midjourney`.
 | Remix subtle | `remix_subtle` | `midjourney` | v8.1 / v8.2 only |
 
 The table shows the regular price; `fast` uses the same price, and `speed=turbo` bills as `midjourney-turbo`. See the [billing reference](/en/api-reference/images/midjourney/create#billing-reference).
-
-## Common fields
-
-| Field | Type | Description |
-|------|------|------|
-| `model` | string | Set to `midjourney` |
-| `action` | string | See the table above |
-| `task_id` | string | Completed parent task ID |
-| `index` | int | Image slot `1`–`4` |
-| `custom_id` | string | `buttons[].customId` from the query result (takes precedence over `index`) |
-| `speed` | string | `relax` (default) / `fast` / `turbo` |
 
 ## Examples
 

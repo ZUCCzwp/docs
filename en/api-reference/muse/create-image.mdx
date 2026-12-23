@@ -14,18 +14,24 @@ This endpoint is async. Save the `task_id` from the create response, then poll [
 
 | model | Notes |
 |-------|-------|
-| `muse-images` | Muse image. Text-to-image or up to 9 reference images. Each request returns one WebP. Billed per task. |
+| `muse-images` | Muse image. Supports text-to-image and multimodal references (image/video/audio/PDF, up to 10 attachments total), `1K` / `2K` / `4MP` or exact pixel dimensions. Returns one WebP per request. Billed per task. |
 
-Aliases such as `muse-image` normalize to `muse-images`.
+Aliases such as `muse-image`, `muse-image-ext`, and `muse-image-2-ext` normalize to `muse-images`.
 
 ## Parameter constraints
 
-- **Prompt**: Required. Must be non-empty after trimming. Still required when you send reference images.
-- **Reference images**: `images` or `image_urls`, up to 9 public URLs. Omit or send an empty list for text-to-image. References guide generation; they are not guaranteed pixel-identical sources.
-- **Aspect ratio**: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`. Text-to-image defaults to `1:1`. Image-to-image follows the reference composition when omitted. `size` is a compatibility alias and also accepts `auto`. When both are valid, `aspect_ratio` wins. Do not send `"auto"` on `aspect_ratio`, and do not send pixel sizes such as `1024x1024`.
-- **Count**: One image per request. Omit `n`, or pass `1`.
-- Output size is chosen by the model. Do not send `resolution` or any duration field.
-- Reference video, reference audio, masks, first/last-frame control, extend, and remix are not supported. Sync endpoints `/images/generations` and `/images/edits` do not support this model.
+- **Prompt**: Required. Must be non-empty after trimming. Still required when sending attachments; reference inputs via `@Image1`, `@Video1`, `@Audio1`, `@File1`.
+- **Input attachments (up to 10 total)**:
+  - **Reference images**: `image_urls` / `images` / `reference_images` (or single `image` / `reference_image` / `input_reference`; `image` and `reference_image` are mutually exclusive). Omit or send an empty list for text-to-image.
+  - **Reference videos**: `video_urls` / `videos` / `reference_videos` (MP4, MOV, WebM, 3GP; up to 120s each).
+  - **Reference audio**: `audio_urls` / `audios` / `reference_audios` (MP3, WAV, M4A, OGG, FLAC, AAC).
+  - **Reference documents**: `document_urls` for valid PDF URLs (recommended <= 9 pages each).
+- **Aspect ratio (`aspect_ratio` / `size`)**: Supports `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9`, `auto`, and custom positive integer ratios between `1:4` and `4:1` (e.g. `4:5`). Defaults to `1:1` when no attachments, `size`, or exact resolution are provided; follows reference composition when attachments are present and omitted or `auto`. `size` also accepts pixel dimensions (e.g. `1792x1024`). `aspect_ratio` takes precedence over `size`.
+- **Resolution (`resolution`)**: Defaults to `1K`. Supports `1K`, `2K`, `4MP`, `auto`, or exact pixel dimensions such as `1536x1536` (aspect ratio within `1:4`–`4:1`, raw pixels >= `262144`, and 16px-aligned pixels <= `4608000`).
+- **Count (`n`)**: One image per request. Omit `n`, or pass `1`.
+- **Moderation (`nsfw_check`)**: Boolean, default `false`. Set to `true` to moderate prompt and input images before submission.
+- **Language (`language`)**: Optional error message language (`zh`, `en`, `ja`, `ko`, `ru`, `fr`, `de`, `id`, `pt`, `es`).
+- Masks, first/last-frame control, extend, remix, and duration fields are not supported. Sync endpoints `/images/generations` and `/images/edits` do not support this model.
 
 ## Billing
 

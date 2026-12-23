@@ -1065,7 +1065,7 @@
     "/api/open-api/v1/muse/images": {
       "post": {
         "summary": "Create Muse Image",
-        "description": "Compatibility alias of `/api/v1/images`. model). This path is a compatibility alias. Create a Muse image task (`muse-images`). Text-to-image or up to 9 reference images; one WebP per request. Poll GET /api/v1/images/{taskId} for results.",
+        "description": "Compatibility alias of `/api/v1/images`. This path is a compatibility alias. Create a Muse image task (`muse-images`). Supports text-to-image or image/video/audio/PDF references (up to 10 attachments total), 1K/2K/4MP/exact pixel resolution; one WebP per request. Poll GET /api/v1/images/{taskId} for results.",
         "operationId": "createMuseImage",
         "requestBody": {
           "required": true,
@@ -11712,52 +11712,29 @@
             "enum": [
               "muse-images"
             ],
-            "description": "Canonical model is muse-images. Alias muse-image is accepted."
+            "description": "Canonical model is muse-images. Aliases such as muse-image, muse-image-ext, and muse-image-2-ext are accepted."
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
-            "description": "Text prompt for image generation. Required even with reference images."
+            "description": "Text prompt for image generation. Required even with attachments; reference inputs via @Image1/@Video1/@Audio1/@File1."
           },
           "aspect_ratio": {
             "type": "string",
-            "enum": [
-              "1:1",
-              "16:9",
-              "9:16",
-              "4:3",
-              "3:4",
-              "3:2",
-              "2:3"
-            ],
-            "description": "Output aspect ratio. Text-to-image defaults to 1:1. Image-to-image follows the reference when omitted. Takes precedence over size."
+            "description": "Output aspect ratio. Supports 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 21:9, auto, and custom integer ratios from 1:4 to 4:1. Defaults to 1:1 when no attachments, size, or exact resolution are provided."
           },
           "ratio": {
             "type": "string",
-            "enum": [
-              "1:1",
-              "16:9",
-              "9:16",
-              "4:3",
-              "3:4",
-              "3:2",
-              "2:3"
-            ],
             "description": "Alias for aspect_ratio when aspect_ratio is empty."
           },
           "size": {
             "type": "string",
-            "enum": [
-              "1:1",
-              "16:9",
-              "9:16",
-              "4:3",
-              "3:4",
-              "3:2",
-              "2:3",
-              "auto"
-            ],
-            "description": "Compatibility alias for aspect ratio. auto means unspecified. Illegal size is rejected even if aspect_ratio is valid."
+            "description": "Compatibility field for aspect ratio, auto, or pixel dimensions (e.g. 1792x1024)."
+          },
+          "resolution": {
+            "type": "string",
+            "default": "1K",
+            "description": "Output resolution. Supports 1K, 2K, 4MP, auto, or exact pixel dimensions (e.g. 1536x1536)."
           },
           "n": {
             "type": "integer",
@@ -11767,21 +11744,66 @@
             ],
             "description": "Number of images. Must be 1."
           },
+          "nsfw_check": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to run content moderation before submitting the task."
+          },
           "images": {
             "type": "array",
-            "maxItems": 9,
+            "maxItems": 10,
             "items": {
               "type": "string"
             },
-            "description": "Reference image URL list. Max 9 public URLs. Omit or [] for text-to-image."
+            "description": "Reference image URLs (up to 10 total attachments across images/videos/audios/documents)."
           },
           "image_urls": {
             "type": "array",
-            "maxItems": 9,
+            "maxItems": 10,
             "items": {
               "type": "string"
             },
-            "description": "Alias for images when images is empty."
+            "description": "Reference image URLs, preferred over images."
+          },
+          "video_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference video URLs (MP4/MOV/WebM/3GP, up to 120s each)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference audio URLs (MP3/WAV/M4A/OGG/FLAC/AAC)."
+          },
+          "document_urls": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference PDF URLs."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "zh",
+              "en",
+              "ja",
+              "ko",
+              "ru",
+              "fr",
+              "de",
+              "id",
+              "pt",
+              "es"
+            ],
+            "description": "Optional error message language."
           }
         },
         "example": {

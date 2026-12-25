@@ -1,6 +1,6 @@
 ---
 title: '创建 MiniMax H3官转视频'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/minimax-gz.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -51,7 +51,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/minimax/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 <Note>
 创建成功后会返回 `task_id`。请使用 [查询视频任务](/zh/api-reference/common/query) 接口轮询任务状态，任务完成后从 `result.video_url` 获取视频地址。
 </Note>
@@ -83,37 +82,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 <Warning>
 不能只给音频。传了 `reference_audios` 时，必须至少再配一张参考图或一个参考视频。
 </Warning>
-
-## 参数限制
-
-- **提示词（prompt）**：必填，长度 1–2000。
-- **时长（duration）**：5–15 秒，默认 `5`。
-- **画幅比例（aspect_ratio / ratio）**：`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`，默认 `16:9`。
-- **尺寸（size）**：`2560x1440`、`1440x2560`、`1440x1440`、`1920x1440`、`1440x1920`、`3360x1440`。未传时按比例默认。
-- **分辨率（resolution）**：`2K` 或 `768P`，默认 **`768P`**。`2K` 与 `768P` 分别计费。
-- **参考图**：`reference_images` 或 `images`，最多 **5** 张，须为公网可访问 URL。
-- **参考视频**：`reference_videos` 或 `videos`，最多 **3** 个。建议 MP4 / MOV；单段 2–15 秒，总时长不超过 15 秒。
-- **参考音频**：`reference_audios`，最多 **1** 段；须搭配参考图或参考视频。
-- **首尾帧**：`first_image` / `last_image` 各最多 1 张；与参考素材互斥。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | 固定传 `minimax-h3-gz` |
-| `prompt` | string | 是 | 文本提示词，长度 1–2000 |
-| `duration` | integer | 否 | 时长秒数，默认 5 |
-| `aspect_ratio` | string | 否 | 画幅比例，优先于 `ratio` |
-| `ratio` | string | 否 | `aspect_ratio` 别名 |
-| `size` | string | 否 | 输出像素规格 |
-| `resolution` | string | 否 | `768P`（默认）或 `2K` |
-| `reference_images` | string[] | 否 | 参考图 URL 列表（0–5） |
-| `images` | string[] | 否 | `reference_images` 别名（当后者为空时生效） |
-| `reference_videos` | string[] | 否 | 参考视频 URL 列表（0–3） |
-| `videos` | string[] | 否 | `reference_videos` 别名（当后者为空时生效） |
-| `reference_audios` | string[] | 否 | 参考音频 URL 列表（0–1）；须搭配图或视频 |
-| `first_image` | string | 否 | 首帧图 URL |
-| `last_image` | string | 否 | 尾帧图 URL |
 
 ## 计费说明
 

@@ -62,17 +62,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 若需 **OpenAI 兼容同步**接口，请使用 [GPT Image 2.6 文生图](/zh/api-reference/images/gpt-image-2.6/generations) 或 [GPT Image 2.6 编辑图片](/zh/api-reference/images/gpt-image-2.6/edits)（生图直连：`https://img.viraltok.ai`）。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` |
-| 计费 | **异步：画质单价 × 张数 `n`**（按次） |
-| 模式 | 文生图、参考图编辑（`images`，最多 16 张）、动图（`output_format: gif`，仅文生图） |
-| 比例 | `ratio`（如 `1:1`、`16:9`、像素 `1600x1200`，或 `auto`） |
-| 分辨率 | `resolution`：`1k` / `2k` / `4k`（精确像素 `ratio` 时忽略） |
-| 画质 | `quality`：`auto` / `low` / `medium` / `high` / `xhigh` / `max` |
-
 ## 计费说明
 
 公开请求仍使用 `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`。异步费用 = 对应画质计费型号单价 × `n`。省略 `quality` 或传 `auto` 走该型号的 auto 价。未配置某一档时，回退到同型号 auto 价。
@@ -91,69 +80,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | `max` | `gpt-image-2.6-flare-max` | `gpt-image-2.6-sunburst-max` |
 
 单价以控制台 / 定价页为准。与同步价格相互独立。
-
-## 示例
-
-### 文生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.6-flare",
-    "prompt": "雨天窗边温暖舒适的阅读角，暖色台灯，电影感光影",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "quality": "medium",
-    "n": 1
-  }'
-```
-
-### 动图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.6-flare",
-    "prompt": "卡通小狗抬起一只爪子挥手，再回到起始姿势。白底，固定机位，无缝循环",
-    "output_format": "gif",
-    "quality": "medium",
-    "n": 1
-  }'
-```
-
-### 参考图编辑
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.6-sunburst",
-    "prompt": "保留商品主体和包装文字，将背景替换为柔和的米白色摄影棚",
-    "images": ["https://example.com/product.png"],
-    "resolution": "2k",
-    "quality": "high"
-  }'
-```
-
-## 响应示例
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "gpt-image-2.6-flare",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## 查询任务
 

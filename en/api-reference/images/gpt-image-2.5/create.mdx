@@ -67,17 +67,6 @@ Billing is **unit price × `n`** by model name (quality does not change the bill
 For **OpenAI-compatible sync** APIs, use [GPT Image 2.5 Text-to-Image](/en/api-reference/images/gpt-image-2.5/generations) or [GPT Image 2.5 Edit Image](/en/api-reference/images/gpt-image-2.5/edits) (direct host: `https://img.viraltok.ai`).
 </Note>
 
-## Model
-
-| Item | Detail |
-|------|--------|
-| Model | `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst` |
-| Billing | **unit price × `n`** (per task) |
-| Mode | Text-to-image, reference edit (`images`, up to 16) |
-| Ratio | `ratio` (e.g. `1:1`, `16:9`, pixel `1600x1200`, or `auto`) |
-| Resolution | `resolution`: `1k` / `2k` / `4k` (ignored for exact pixel `ratio`) |
-| Quality | `quality`: `auto` / `low` / `medium` / `high` / `xhigh` / `max` |
-
 ## Billing
 
 Keep request `model` as `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst`. Async and sync use **different billing model names**:
@@ -92,74 +81,6 @@ cost = async billing unit price × n
 ```
 
 Unit prices follow the console / pricing page. Independent from sync generations/edits.
-
-## Examples
-
-### Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.5-flare",
-    "prompt": "Cozy reading nook by a rainy window, warm lamp, cinematic light",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "quality": "medium",
-    "n": 1
-  }'
-```
-
-### Sunburst fine edit
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.5-sunburst",
-    "prompt": "Keep the product and packaging text; replace the background with a soft off-white studio and natural shadow",
-    "images": ["https://example.com/product.png"],
-    "resolution": "2k",
-    "quality": "xhigh"
-  }'
-```
-
-### Multi-reference edit
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2.5-sunburst",
-    "prompt": "Use the product from the first image, set from the second, lighting from the third; landscape ad layout",
-    "images": [
-      "https://example.com/product.png",
-      "https://example.com/set.jpg",
-      "https://example.com/lighting.jpg"
-    ],
-    "ratio": "16:9",
-    "resolution": "2k",
-    "quality": "max"
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "gpt-image-2.5-flare",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## Query task
 

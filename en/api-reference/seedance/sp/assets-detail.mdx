@@ -2,21 +2,8 @@
 title: 'SP Query Asset Detail'
 openapi: 'POST /api/v1/seedance/sp/assets/detail'
 ---
-<Note>
-**Compatibility note**: `POST /api/open-api/v1/seedance/sp/assets/detail` still works and matches `POST /api/v1/seedance/sp/assets/detail`.
-</Note>
 
-
-Query processing status and metadata for a single Seedance Full Super-Resolution SP asset.
-
-## Request body
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `asset_id` | string | Yes | Asset ID returned from upload |
-
-## Example
-
+<RequestExample>
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/seedance/sp/assets/detail' \
   -H 'Authorization: Bearer sk_xxx' \
@@ -25,6 +12,18 @@ curl -X POST 'https://api.viraltok.ai/api/v1/seedance/sp/assets/detail' \
     "asset_id": "asset_abc123"
   }'
 ```
+</RequestExample>
+<Note>
+**Compatibility note**: `POST /api/open-api/v1/seedance/sp/assets/detail` still works and matches `POST /api/v1/seedance/sp/assets/detail`.
+</Note>
+
+Query processing status and metadata for a single Seedance Full Super-Resolution SP asset.
+
+## Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `asset_id` | string | Yes | Asset ID returned from upload |
 
 ## Response fields
 

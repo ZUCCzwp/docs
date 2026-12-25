@@ -50,35 +50,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 仍接受旧字段别名：`ratio` / `orientation` / `size`（→ `aspect_ratio`），`image_urls` / `reference_images`（→ `images`），`first_image` / `first_frame_image`（→ `first_frame_url`）等。
 
-## 示例
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "seedance-2.5",
-    "prompt": "一只猫在阳光下走动",
-    "duration": 5,
-    "aspect_ratio": "16:9"
-  }'
-```
-
-## 响应示例
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "task_abc123",
-    "status": "queued",
-    "model": "seedance-2.5",
-    "created_at": 1710000000
-  }
-}
-```
-
 ## 查询任务
 
 ```bash

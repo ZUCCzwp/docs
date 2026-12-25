@@ -3,68 +3,7 @@ title: '费用估算'
 openapi: 'POST /api/v1/billing/estimate'
 ---
 
-在创建任务前预估本次调用所需的**吉米币（JimiCoin）**费用。本接口使用 API Key 鉴权，**不会扣减余额，也不会创建生成任务**；若当前账户对目标计费模型配置了专属价格，将优先按专属价格计算。
-
-### 请求参数
-
-仅需传入影响计费的参数（其他业务参数如 `prompt`、`watermark`、`output_format` 等可直接省略，传入也会被忽略）：
-
-| 字段 | 类型 | 必填 | 适用模型与说明 |
-| :--- | :--- | :--- | :--- |
-| `model` | string | 是 | 模型标识，如 `gpt-image-2.5-flare`、`happywan`、`seedance-2.5` 等 |
-| `quantity` / `n` | integer | 否 | 生成数量，默认 `1`；`total_cost = unit_cost × quantity` |
-| `resolution` | string | 否 | 分辨率档位，如 `1k`、`2k`（`doubao-seedream-5-5`）；`480p`、`720p`、`1080p`（视频模型） |
-| `size` | string | 否 | 自定义像素尺寸（如 `2048x1152`）；用于 `doubao-seedream-5-5` 判断 `1k`（≤ 2,610,000 像素）或 `2k` 档位 |
-| `quality` | string | 否 | 质量档位；`gpt-image-2` 支持 `low`/`medium`/`high`，`gpt-image-2.6-*` 支持 `auto`/`low`/`medium`/`high`/`xhigh`/`max` |
-| `duration` / `seconds` | integer | 否 | 视频生成时长（秒）；传 `-1` 表示自动/自适应时长（`seedance-2.5`、`seedance2.5-flash`） |
-| `layer_decomposition` | boolean | 否 | `doubao-seedream-5-5` 图层拆分开关 |
-| `max_images` | integer | 否 | `doubao-seedream-5-5` 图层拆分最大输出张数 |
-| `mode` | string | 否 | 可选 `sync` / `async`，区分同步与异步生图计费档位（默认 `async`） |
-| `inputs` | object | 否 | 参考素材计费信息：`image_count`（`doubao-seedream-5-5` 参考图张数）、`video_count`（`seedance2.5-gz`/`flash` 是否含参考视频）、`video_durations_sec`（`happywan`/`seedance2.5-gz` 参考视频时长数组） |
-
-### 响应字段
-
-| 字段 | 类型 | 说明 |
-| :--- | :--- | :--- |
-| `model` | string | 请求传入的模型标识 |
-| `billing_model` | string | 实际命中的控制台计费模型名 |
-| `quantity` | integer | 参与计算的生成数量 |
-| `currency` | string | 计费币种，固定为 `JimiCoin` |
-| `unit_cost` | string | 单次预估费用 |
-| `total_cost` | string | 总预估费用（`unit_cost × quantity`） |
-| `estimate_type` | string | `exact`（精确计费）或 `estimated`（预估，完成后按实际结果/Token/计费秒数多退少补） |
-| `price_mode` | string | 计费模式，如 `per_task`、`per_second` |
-| `unit_price` | string | 命中的计费单价（已包含账号专属价覆盖） |
-| `billing_seconds` | integer | 按秒计费模型单次估算使用的计费秒数 |
-| `notes` | array&lt;string&gt; | 计费说明或预估提示 |
-
-### 模型计费规则
-
-#### 图片模型
-
-| 模型标识 | 影响计费的参数与说明 | `estimate_type` |
-| :--- | :--- | :--- |
-| `gpt-image-2` | `quality`、`quantity`、`mode`（按 `gpt-image-2-{quality}` 或同步档位计费，未配置时回退 `gpt-image-2`） | `exact` |
-| `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | `quantity`、`mode`（按次计费，区分异步与 `sync` 档位） | `exact` |
-| `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` | `quality`、`quantity`、`mode`（按 `quality` 档位计费并回退基础档） | `exact` |
-| `doubao-seedream-5-5` | `resolution`/`size`、`inputs.image_count`、`layer_decomposition`、`max_images`、`quantity` | 确定分辨率为 `exact`，`auto`/图层拆分为 `estimated` |
-
-#### 视频模型
-
-| 模型标识 | 影响计费的参数与说明 | `estimate_type` |
-| :--- | :--- | :--- |
-| `seedance-2.5` | `duration`（4～30 秒或 `-1`/自动）、`resolution`（`480p`～`1080p`）、`quantity` | `estimated` |
-| `seedance2.5-gz` | `duration`（4～30 秒）、`resolution`（`480p`/`720p`）、`inputs.video_count`/`video_durations_sec`、`quantity`（实际可用状态以线上配置为准） | `estimated` |
-| `seedance2.5-flash` | `duration`（4～30 秒或 `-1`）、`resolution`（`480p`/`720p`）、`inputs.video_count`、`quantity` | `estimated` |
-| `happywan` | `duration`（4～45 秒，默认 5 秒）、`resolution`（`480p`～`1080p`，默认 `720p`）、`inputs.video_durations_sec`（单段 2～45 秒）、`quantity` | `estimated` |
-| `muse-videos` | `duration`（4～30 秒，默认 10 秒）、`quantity`（固定 `720p`） | `exact` |
-
-其余已启用的模型将按其在控制台配置的 `per_task`、`per_second` 或 `per_million_tokens` 规则进行通用估算。
-
-### 请求示例
-
-#### 图片生成估算
-
+<RequestExample>
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
   -H 'Authorization: Bearer YOUR_API_KEY' \
@@ -78,8 +17,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
     }
   }'
 ```
-
-#### 视频生成估算
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
@@ -95,25 +32,8 @@ curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
     }
   }'
 ```
+</RequestExample>
 
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "model": "happywan",
-    "billing_model": "happywan-720p",
-    "quantity": 2,
-    "currency": "JimiCoin",
-    "unit_cost": "0.80",
-    "total_cost": "1.60",
-    "estimate_type": "estimated",
-    "price_mode": "per_second",
-    "unit_price": "0.05",
-    "billing_seconds": 16,
-    "notes": [
-      "Happy Wan 任务完成后将按上游实际计费秒数多退少补"
-    ]
-  }
-}
-```
+在创建任务前预估本次调用所需的**吉米币（JimiCoin）**费用。本接口使用 API Key 鉴权，**不会扣减余额，也不会创建生成任务**；若当前账户对目标计费模型配置了专属价格，将优先按专属价格计算。
+
+#

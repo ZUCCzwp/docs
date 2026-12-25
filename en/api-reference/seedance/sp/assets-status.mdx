@@ -2,21 +2,8 @@
 title: 'SP Batch Query Asset Status'
 openapi: 'POST /api/v1/seedance/sp/assets/status'
 ---
-<Note>
-**Compatibility note**: `POST /api/open-api/v1/seedance/sp/assets/status` still works and matches `POST /api/v1/seedance/sp/assets/status`.
-</Note>
 
-
-Batch query processing status for Seedance Full Super-Resolution SP assets.
-
-## Request body
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `asset_ids` | string[] | Yes | List of asset IDs |
-
-## Example
-
+<RequestExample>
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/seedance/sp/assets/status' \
   -H 'Authorization: Bearer sk_xxx' \
@@ -25,6 +12,18 @@ curl -X POST 'https://api.viraltok.ai/api/v1/seedance/sp/assets/status' \
     "asset_ids": ["asset_abc123", "asset_def456"]
   }'
 ```
+</RequestExample>
+<Note>
+**Compatibility note**: `POST /api/open-api/v1/seedance/sp/assets/status` still works and matches `POST /api/v1/seedance/sp/assets/status`.
+</Note>
+
+Batch query processing status for Seedance Full Super-Resolution SP assets.
+
+## Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `asset_ids` | string[] | Yes | List of asset IDs |
 
 ## Response
 

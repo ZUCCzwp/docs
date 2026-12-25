@@ -23,15 +23,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 Create a video super-resolution task that enhances a publicly accessible low-resolution video. After submission you receive a `task_id`. Poll via [Query Video Task](/en/api-reference/common/query) and read `result.video_url` when completed.
 
-## Model
-
-Set `model` to `superResolution`. Choose the target with `resolution` and the frame-rate tier with `fps`.
-
-| Field | Values | Default | Billing name |
-|-------|--------|---------|--------------|
-| `resolution` | `720p`, `1080p`, `2k`, `4k` | `1080p` | |
-| `fps` | `lowfps` (30 FPS), `highfps` (120 FPS) | `lowfps` | `superResolution-{resolution}-{fps}` |
-
 ## Billing
 
 - Mode: `per_second`
@@ -42,36 +33,6 @@ Set `model` to `superResolution`. Choose the target with `resolution` and the fr
 
 ```text
 cost = unit_price × ceil(actual_video_duration_seconds)
-```
-
-## Example
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "superResolution",
-    "resolution": "1080p",
-    "fps": "lowfps",
-    "video_url": "https://example.com/input-low-resolution.mp4"
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "video_task_1234567890",
-    "status": "queued",
-    "model": "superResolution-1080p-lowfps",
-    "created_at": 1782529105,
-    "cost": 0.4
-  }
-}
 ```
 
 ## Query task

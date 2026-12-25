@@ -50,35 +50,6 @@ See each model page for product-specific fields (Seedance, Kling, Wan, Veo, Grok
 
 Legacy field aliases still accepted: `ratio` / `orientation` / `size` (→ `aspect_ratio`), `image_urls` / `reference_images` (→ `images`), `first_image` / `first_frame_image` (→ `first_frame_url`), etc.
 
-## Example
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "seedance-2.5",
-    "prompt": "A cat walking in sunlight",
-    "duration": 5,
-    "aspect_ratio": "16:9"
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "task_abc123",
-    "status": "queued",
-    "model": "seedance-2.5",
-    "created_at": 1710000000
-  }
-}
-```
-
 ## Query task
 
 ```bash

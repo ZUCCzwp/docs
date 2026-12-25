@@ -3,6 +3,13 @@ title: 'Query API Key Quota Balance'
 openapi: 'GET /api/v1/key/balance'
 ---
 
+<RequestExample>
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+</RequestExample>
+
 Returns the **quota balance** for the current API key (separate from the user's JimiCoin account). If `total_quota` was set in the console, usage is capped by quota; otherwise the key is unlimited.
 
 <Note>
@@ -32,23 +39,4 @@ Returns the **quota balance** for the current API key (separate from the user's 
 Billing still debits the user's JimiCoin account. `total_quota` / `used_quota` only cap how much a single key may consume; they are not a separate balance to top up.
 </Note>
 
-### Example
-
-```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
-  -H 'Authorization: Bearer YOUR_API_KEY'
-```
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "name": "production-key",
-    "total_quota": 1000,
-    "used_quota": 120.5,
-    "available_quota": 879.5,
-    "unlimited": false
-  }
-}
-```
+#

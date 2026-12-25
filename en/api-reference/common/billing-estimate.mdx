@@ -3,68 +3,7 @@ title: 'Estimate Cost'
 openapi: 'POST /api/v1/billing/estimate'
 ---
 
-Estimate the **JimiCoin** cost of an image or video generation request before submitting a task. This endpoint requires API key authentication, **does not deduct balance**, and **does not create a task**. If your account has custom per-model pricing configured, those rates take precedence automatically.
-
-### Request parameters
-
-Only billing-relevant parameters are needed (non-billing parameters such as `prompt`, `watermark`, or `output_format` can be omitted and are ignored if passed):
-
-| Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `model` | string | Yes | Public model ID, such as `gpt-image-2.5-flare`, `happywan`, or `seedance-2.5` |
-| `quantity` / `n` | integer | No | Number of generations, defaults to `1`; `total_cost = unit_cost × quantity` |
-| `resolution` | string | No | Resolution tier, such as `1k` / `2k` (`doubao-seedream-5-5`) or `480p` / `720p` / `1080p` (video models) |
-| `size` | string | No | Custom pixel dimensions (e.g. `2048x1152`); used by `doubao-seedream-5-5` to resolve `1k` (≤ 2,610,000 px) vs. `2k` |
-| `quality` | string | No | Quality tier; `low`/`medium`/`high` on `gpt-image-2`, or `auto`/`low`/`medium`/`high`/`xhigh`/`max` on `gpt-image-2.6-*` |
-| `duration` / `seconds` | integer | No | Video duration in seconds; `-1` represents auto/adaptive duration (`seedance-2.5`, `seedance2.5-flash`) |
-| `layer_decomposition` | boolean | No | Enables layer decomposition on `doubao-seedream-5-5` |
-| `max_images` | integer | No | Maximum layer count for `doubao-seedream-5-5` layer decomposition |
-| `mode` | string | No | Optional `sync` / `async` selector for sync vs. async image billing tiers (defaults to `async`) |
-| `inputs` | object | No | Billing-relevant reference metadata: `image_count` (`doubao-seedream-5-5` reference images), `video_count` (`seedance2.5-gz`/`flash` video-ref tier), `video_durations_sec` (`happywan`/`seedance2.5-gz` reference video durations) |
-
-### Response fields
-
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `model` | string | Requested model ID |
-| `billing_model` | string | Matched console billing model name |
-| `quantity` | integer | Generation count used in the calculation |
-| `currency` | string | Billing currency, always `JimiCoin` |
-| `unit_cost` | string | Estimated cost for a single generation |
-| `total_cost` | string | Total estimated cost (`unit_cost × quantity`) |
-| `estimate_type` | string | `exact` (fixed per-task or deterministic per-second charge) or `estimated` (settled by actual output, tokens, or billed seconds on completion) |
-| `price_mode` | string | Pricing mode (`per_task`, `per_second`, etc.) |
-| `unit_price` | string | Effective unit price (including account-specific overrides) |
-| `billing_seconds` | integer | Billed seconds per item for `per_second` video models |
-| `notes` | array&lt;string&gt; | Additional billing notes or estimation caveats |
-
-### Model billing rules
-
-#### Image models
-
-| Model ID | Billing-relevant parameters & behavior | `estimate_type` |
-| :--- | :--- | :--- |
-| `gpt-image-2` | `quality`, `quantity`, `mode` (maps to `gpt-image-2-{quality}` or sync tier, falling back to `gpt-image-2`) | `exact` |
-| `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | `quantity`, `mode` (per-task charge, async or `sync` tier) | `exact` |
-| `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` | `quality`, `quantity`, `mode` (maps to `quality` tier with base fallback) | `exact` |
-| `doubao-seedream-5-5` | `resolution`/`size`, `inputs.image_count`, `layer_decomposition`, `max_images`, `quantity` | `exact` for fixed tiers; `estimated` for `auto` or layer decomposition |
-
-#### Video models
-
-| Model ID | Billing-relevant parameters & behavior | `estimate_type` |
-| :--- | :--- | :--- |
-| `seedance-2.5` | `duration` (4–30s or `-1`/auto), `resolution` (`480p`–`1080p`), `quantity` | `estimated` |
-| `seedance2.5-gz` | `duration` (4–30s), `resolution` (`480p`/`720p`), `inputs.video_count`/`video_durations_sec`, `quantity` (availability follows live config) | `estimated` |
-| `seedance2.5-flash` | `duration` (4–30s or `-1`), `resolution` (`480p`/`720p`), `inputs.video_count`, `quantity` | `estimated` |
-| `happywan` | `duration` (4–45s, default 5s), `resolution` (`480p`–`1080p`, default `720p`), `inputs.video_durations_sec` (2–45s each), `quantity` | `estimated` |
-| `muse-videos` | `duration` (4–30s, default 10s), `quantity` (fixed `720p`) | `exact` |
-
-Other active models fall back to their configured `per_task`, `per_second`, or `per_million_tokens` pricing rules.
-
-### Examples
-
-#### Image generation estimate
-
+<RequestExample>
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
   -H 'Authorization: Bearer YOUR_API_KEY' \
@@ -78,8 +17,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
     }
   }'
 ```
-
-#### Video generation estimate
 
 ```bash
 curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
@@ -95,25 +32,8 @@ curl -X POST 'https://api.viraltok.ai/api/v1/billing/estimate' \
     }
   }'
 ```
+</RequestExample>
 
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "model": "happywan",
-    "billing_model": "happywan-720p",
-    "quantity": 2,
-    "currency": "JimiCoin",
-    "unit_cost": "0.80",
-    "total_cost": "1.60",
-    "estimate_type": "estimated",
-    "price_mode": "per_second",
-    "unit_price": "0.05",
-    "billing_seconds": 16,
-    "notes": [
-      "Happy Wan tasks reconcile by actual billed seconds upon completion"
-    ]
-  }
-}
-```
+Estimate the **JimiCoin** cost of an image or video generation request before submitting a task. This endpoint requires API key authentication, **does not deduct balance**, and **does not create a task**. If your account has custom per-model pricing configured, those rates take precedence automatically.
+
+#

@@ -22,23 +22,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video from a prompt, first and last frames, or image, video, and audio references. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
 
-## Request example
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "happywan",
-    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-    "resolution": "720p",
-    "duration": 5,
-    "aspect_ratio": "adaptive",
-    "videos": ["https://example.com/reference.mp4"],
-    "omni_reference_task_type": "extend"
-  }'
-```
-
 ## Billing
 
 The billing models are `happywan-480p`, `happywan-720p`, `happywan-1080p`, and `happywan-prime-480p`, `happywan-prime-720p`, `happywan-prime-1080p`. Check the console for each model's per-second rate.

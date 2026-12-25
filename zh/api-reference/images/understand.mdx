@@ -6,27 +6,4 @@ openapi: 'POST /api/v1/images/understand'
 **备注（兼容路径）**：`POST /api/open-api/v1/images/understand` 仍可用，行为与 `POST /api/v1/images/understand` 相同。
 </Note>
 
-
-### 请求示例
-
-```json
-{
-  "model": "gemini-3.5-flash",
-  "contents": [
-    {
-      "role": "user",
-      "parts": [
-        {
-          "inline_data": {
-            "mime_type": "image/jpeg",
-            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-          }
-        },
-        {
-          "text": "请详细描述这张图片的内容。"
-        }
-      ]
-    }
-  ]
-}
-```
+#

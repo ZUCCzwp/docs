@@ -37,7 +37,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **备注（兼容路径）**：旧接口 `/api/open-api/v1/images` 仍可调用，行为与 `POST /api/v1/images` 相同；新接入请优先使用统一入口。
 </Note>
 
-
 创建 **GPT Image 2** 异步图片生成任务。提交成功后返回 `task_id`，请使用 [查询图片任务](/zh/api-reference/images/query) 轮询状态，完成后从 `result.image_url` 获取图片地址。
 
 网络超时后可以用同一个 `Idempotency-Key` 重试，拿到原来的 `task_id`。用法见 [开发指南](/zh/development)。
@@ -100,55 +99,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 <Warning>
 `resolution=4k` 时，部分比例可能不受支持；常见可用比例包括 `16:9` / `9:16` / `2:1` / `1:2` / `21:9` / `9:21`。
 </Warning>
-
-## 示例
-
-### 文生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2",
-    "prompt": "赛博朋克城市雨夜，霓虹招牌特写，电影画幅",
-    "aspect_ratio": "16:9",
-    "resolution": "2k",
-    "quality": "auto",
-    "n": 1
-  }'
-```
-
-### 参考图生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2",
-    "prompt": "保持主体轮廓，换成日落海滩背景",
-    "aspect_ratio": "1:1",
-    "resolution": "1k",
-    "quality": "high",
-    "images": ["https://example.com/ref.png"]
-  }'
-```
-
-## 响应示例
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "gpt-image-2",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## 查询任务
 

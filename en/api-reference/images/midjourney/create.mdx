@@ -70,56 +70,6 @@ Prices come from the console. `fast` uses the same price as the regular speed. I
 
 A more specific version or speed price in the console takes precedence over this table.
 
-## Examples
-
-### 1. Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "a cute cat in watercolor style, warm sunlight",
-    "size": "16:9",
-    "version": "6.1",
-    "speed": "fast",
-    "stylize": 250
-  }'
-```
-
-### 2. Image prompt
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "turn this product into a luxury studio photo",
-    "images": ["https://example.com/product.png"],
-    "size": "1:1",
-    "iw": 1.2,
-    "speed": "fast"
-  }'
-```
-
-### 3. Niji anime style
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
-    "size": "9:16",
-    "niji": true,
-    "version": "6",
-    "speed": "fast"
-  }'
-```
-
 ## Querying results
 
 Poll `GET /api/v1/images/{taskId}` every 3–5 seconds until `status=completed`. Image URLs are valid for about **3 days**; download and store them promptly.

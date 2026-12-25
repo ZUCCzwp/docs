@@ -3,6 +3,14 @@ title: 'Query SoundClone Task'
 openapi: 'en/api-reference/openapi.json GET /api/v1/audios/{id}'
 ---
 
+<RequestExample>
+```bash
+curl --request GET \
+  --url 'https://api.viraltok.ai/api/v1/audios/audio_16b635ba-5889-4fa5-bbcc-bf67a38c353a' \
+  --header 'Authorization: Bearer sk_xxx'
+```
+</RequestExample>
+
 <Note>
 Query preview or production audio tasks by the `id` returned from [Create Preview](/en/api-reference/sound-clone/clone-create) or [Create Audio](/en/api-reference/sound-clone/audio-create). This path is dedicated to **SoundClone** tasks.
 
@@ -45,14 +53,6 @@ Response envelope: `{ "code": 20000, "msg": "ok", "data": { ... } }`.
 ## Polling
 
 Poll every **5–10 seconds** until `status` is `completed` or `failed`.
-
-## Example
-
-```bash
-curl --request GET \
-  --url 'https://api.viraltok.ai/api/v1/audios/audio_16b635ba-5889-4fa5-bbcc-bf67a38c353a' \
-  --header 'Authorization: Bearer sk_xxx'
-```
 
 ## Response examples
 

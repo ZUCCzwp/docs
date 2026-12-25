@@ -28,7 +28,6 @@ curl --request POST \
 **Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-audio"`. Legacy paths `POST /api/v1/soundCloning/audios` and `POST /api/open-api/v1/soundCloning/audios` still work.
 </Note>
 
-
 <Note>
 Use the `modelId` from a completed [preview task](/en/api-reference/sound-clone/clone-create). Poll [Query SoundClone Task](/en/api-reference/common/sound-clone-query) for the final `audioUrl`.
 
@@ -63,41 +62,3 @@ Production audio has two fee components:
 | `sound-cloning-voice` | **Voice fee**: charged on every production audio submission (per task) |
 
 Character counting matches preview: Unicode runes, excluding `<#x#>` markers.
-
-## Example
-
-```bash
-curl --request POST \
-  --url 'https://api.viraltok.ai/api/v1/audios' \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "sound-cloning-audio",
-    "modelId": "model_123456789",
-    "contentText": "Welcome to voice cloning. This is production audio text.",
-    "language": "Chinese",
-    "soundVersion": "v1",
-    "emotion": "neutral",
-    "speed": 1.0,
-    "vol": 1.0,
-    "pitch": 0,
-    "subtitleEnable": false
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "id": "audio_764fb3e7-8af2-4d2d-89a0-e58f8f3eb9c4",
-    "object": "audio",
-    "created": 1781777280,
-    "model": "sound-cloning-audio",
-    "status": "queued",
-    "error": null
-  }
-}
-```

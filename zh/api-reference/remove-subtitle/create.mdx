@@ -37,34 +37,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 费用 = 模型单价 × ceil(视频时长秒数)
 ```
 
-## 示例
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "video_remove_subtitle",
-    "video_url": "https://example.com/input.mp4"
-  }'
-```
-
-## 响应示例
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "video_16b635ba-5889-4fa5-bbcc-bf67a38c353a",
-    "status": "queued",
-    "model": "video_remove_subtitle",
-    "created_at": 1781777280,
-    "cost": 0.60
-  }
-}
-```
-
 ## 查询任务
 
 ```bash

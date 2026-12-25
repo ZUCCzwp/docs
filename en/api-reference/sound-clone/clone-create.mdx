@@ -23,7 +23,6 @@ curl --request POST \
 **Compatibility note**: Prefer `POST /api/v1/audios` with `model: "sound-cloning-clone"`. Legacy paths `POST /api/v1/soundCloning/clones` and `POST /api/open-api/v1/soundCloning/clones` still work.
 </Note>
 
-
 <Note>
 SoundClone tasks are **async**. The create response returns a task `id`. Poll [Query SoundClone Task](/en/api-reference/common/sound-clone-query) until completion to obtain `modelId` and preview `audioUrl`, then call [Create Audio Task](/en/api-reference/sound-clone/audio-create) for production audio.
 
@@ -55,36 +54,3 @@ Preview is billed **by character count** in units of **10,000 characters** (`pri
 - Characters are counted as Unicode runes; `<#x#>` pause markers are excluded.
 - The default preview text counts toward billing when `contentText` is omitted.
 - Balance is checked before submission; failed tasks are refunded.
-
-## Example
-
-```bash
-curl --request POST \
-  --url 'https://api.viraltok.ai/api/v1/audios' \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "sound-cloning-clone",
-    "fileUrl": "https://example.com/source-audio.mp3",
-    "contentText": "A short preview sentence for voice cloning.",
-    "soundVersion": "v1",
-    "language": "Chinese"
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "id": "audio_16b635ba-5889-4fa5-bbcc-bf67a38c353a",
-    "object": "audio",
-    "created": 1781777280,
-    "model": "sound-cloning-clone",
-    "status": "queued",
-    "error": null
-  }
-}
-```

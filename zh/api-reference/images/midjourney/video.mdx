@@ -54,57 +54,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 `batch_size` 仅允许 `1` / `2` / `4`，默认 `1`。任务失败自动退款。
 
-## 示例
-
-### 1. 首帧图片生成 720p 视频
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney-video-720p",
-    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-    "images": ["https://example.com/cat.png"],
-    "motion": "high",
-    "batch_size": 1,
-    "video_type": "vid_1.1_i2v_720"
-  }'
-```
-
-### 2. 复用 Imagine 任务自动运镜
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney-video",
-    "task_id": "task_xxx",
-    "index": 1,
-    "animate_mode": "auto",
-    "batch_size": 1,
-    "video_type": "vid_1.1_i2v_480"
-  }'
-```
-
-### 3. 起止帧模式（`images` + `end_url`）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney-video-720p",
-    "prompt": "smooth camera zoom transitioning from dawn to starry night",
-    "images": ["https://example.com/start.png"],
-    "end_url": "https://example.com/end.png",
-    "motion": "low",
-    "batch_size": 1,
-    "video_type": "vid_1.1_i2v_720"
-  }'
-```
-
 ## 查询结果
 
 ```bash

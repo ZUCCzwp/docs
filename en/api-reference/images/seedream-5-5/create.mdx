@@ -59,16 +59,6 @@ Create an async **Seedream 5.5** image task. After submission you receive a `tas
 This model uses `POST /api/v1/images` with `"model": "doubao-seedream-5-5"`.
 </Note>
 
-## Model overview
-
-| Item | Details |
-|------|---------|
-| Model | `doubao-seedream-5-5` (aliases `seedream-5-5`, `seedream-5.5`) |
-| Billing | **Output tier × image count + every reference image** (no free first reference) |
-| Modes | Image generation (text-to-image or up to 10 references), layer decomposition |
-| Size | `1K`, `1.5K`, `2K`; omitted size bills as `2K`. `3K` / `4K` are not supported |
-| Output | `png` (default) or `jpeg` |
-
 ## Modes
 
 | Mode | How to select | Input images | Prompt |
@@ -125,77 +115,6 @@ Layer decomposition does not use aspect ratios or exact pixel sizes. `ratio`, `a
 
 - Public URLs must be full `https://` addresses.
 - Base64 must be a Data URI: `data:image/{format};base64,{data}`.
-
-## Examples
-
-### Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "prompt": "An orange cat sticker with clean edges",
-    "size": "2K",
-    "background": "transparent",
-    "output_format": "png"
-  }'
-```
-
-### Reference images
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "prompt": "Place the product from the first image into the scene from the second image",
-    "images": [
-      "https://example.com/product.png",
-      "https://example.com/setting.jpg"
-    ],
-    "size": "16:9",
-    "resolution": "1.5K",
-    "output_format": "png"
-  }'
-```
-
-### Layer decomposition
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "images": ["https://example.com/poster.png"],
-    "layer_decomposition": true,
-    "max_images": 10,
-    "text_recognition": true,
-    "size": "1K"
-  }'
-```
-
-Do not send `background` for layer decomposition. `output_format` applies to the base image. Split layers are transparent PNGs.
-
-## Response example
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "doubao-seedream-5-5-2k",
-    "created_at": 1710000000
-  }
-}
-```
-
-`data.model` is the billing model used for the prepay: `doubao-seedream-5-5-1k` for the low tier, `doubao-seedream-5-5-2k` for the high tier.
 
 ## Query the task
 

@@ -46,16 +46,6 @@ When the task completes, read the audio from `result.audio_url`. If the task als
 Endpoint: `POST /api/v1/audios`. The request body does **not** need an `action` field. Do not send music requests to `POST /api/v1/images` or `POST /api/v1/videos`.
 </Note>
 
-## Model overview
-
-| Item | Description |
-|------|-------------|
-| Model | `suno` (default; `model` is optional) |
-| Endpoint | `POST /api/v1/audios` |
-| Billing | See the billing reference below |
-| Mode | Generate a full song from text; `max_mode: true` uses the Max billing tier |
-| Result | Async task. Poll `GET /api/v1/audios/{task_id}` |
-
 ## Billing reference
 
 Unit prices are shown in the console. Each task is billed with the model that matches its operation type and `max_mode`.
@@ -72,59 +62,6 @@ Unit prices are shown in the console. Each task is billed with the model that ma
 | `suno-tool` | Lightweight tools: lyrics, sound effects, tag enhancement, audio upload, Vox extraction, voice creation, Persona, remove section, crop, fade in, fade out, speed adjustment, concatenation, aligned lyrics, BPM analysis, music video, audio download |
 
 If the console has a price for a specific operation (for example `suno-extend`), that price takes precedence.
-
-## Request parameters
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `prompt` | string | No | Lyrics or a creative description |
-| `tags` | string | No | Style tags, for example `pop, upbeat, female vocal` |
-| `model` | string | No | Defaults to `suno` |
-| `max_mode` | bool | No | When `true`, billed at the Max tier |
-| `custom_model_id` | string | No | Generate with a custom model you created |
-
-<Tip>
-Other fields in the request body are passed through to the music generation service unchanged. The request body must be a JSON object.
-</Tip>
-
-## Examples
-
-### 1. Generate a song
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "a warm acoustic ballad about a rainy city night",
-    "tags": "acoustic, ballad, soft vocal"
-  }'
-```
-
-### 2. Max mode
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "upbeat synthwave instrumental for a product trailer",
-    "tags": "synthwave, instrumental, energetic",
-    "max_mode": true
-  }'
-```
-
-### 3. Use a custom model
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "a bright pop chorus about summer road trips",
-    "custom_model_id": "your-custom-model-id"
-  }'
-```
 
 ## Response
 

@@ -46,16 +46,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
 接口路径：`POST /api/v1/audios`。请求体**不需要**传 `action`，也不要把音乐请求发到 `POST /api/v1/images` 或 `POST /api/v1/videos`。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `suno`（默认，可不传 `model`） |
-| 接口 | `POST /api/v1/audios` |
-| 计费 | 见下方计费参考 |
-| 模式 | 文本生成完整歌曲；`max_mode: true` 为 Max 档 |
-| 结果 | 异步任务，轮询 `GET /api/v1/audios/{task_id}` |
-
 ## 计费参考
 
 单价以控制台为准。系统按以下计费模型结算，按任务的操作类型和 `max_mode` 选择对应价目。
@@ -72,59 +62,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
 | `suno-tool` | 歌词、音效、标签增强、上传音频、提取 Vox、创建语音、Persona、删除片段、裁剪、淡入、淡出、调整速度、拼接、歌词时间轴、BPM 分析、生成 MV、下载音频等轻量工具 |
 
 控制台若为某个操作单独配置了价目（如 `suno-extend`），优先使用该价目。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `prompt` | string | 否 | 歌词或创作描述 |
-| `tags` | string | 否 | 风格标签，如 `pop, upbeat, female vocal` |
-| `model` | string | 否 | 默认 `suno` |
-| `max_mode` | bool | 否 | 为 `true` 时按 Max 档计费 |
-| `custom_model_id` | string | 否 | 使用已创建的自定义模型生成 |
-
-<Tip>
-除上表字段外，请求体中的其他字段会原样传给音乐生成能力。请求体为 JSON 对象。
-</Tip>
-
-## 示例
-
-### 1. 生成一首歌
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "a warm acoustic ballad about a rainy city night",
-    "tags": "acoustic, ballad, soft vocal"
-  }'
-```
-
-### 2. Max 模式
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "upbeat synthwave instrumental for a product trailer",
-    "tags": "synthwave, instrumental, energetic",
-    "max_mode": true
-  }'
-```
-
-### 3. 使用自定义模型
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "prompt": "a bright pop chorus about summer road trips",
-    "custom_model_id": "your-custom-model-id"
-  }'
-```
 
 ## 响应
 

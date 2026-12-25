@@ -27,16 +27,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
 
 按输入文本字符数计费，计费模型为 `gpt-4o-mini-tts`，单位为每 **1 万字符**。单价以控制台为准。请求失败不扣费。
 
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | 指定为 `gpt-4o-mini-tts` |
-| `input` | string | 是 | 要转换的文本，最长 4096 个字符 |
-| `voice` | string | 是 | 音色：`alloy`、`echo`、`fable`、`onyx`、`nova`、`shimmer` |
-| `response_format` | string | 否 | 音频格式：`wav`（默认）、`opus`、`aac`、`flac`、`pcm` |
-| `speed` | number | 否 | 语速，范围 `0.25` 到 `4.0`，默认 `1.0` |
-
 ## 响应
 
 成功时 HTTP 为 `200`，响应体是音频二进制数据，不是 JSON。请按 `response_format` 保存文件。

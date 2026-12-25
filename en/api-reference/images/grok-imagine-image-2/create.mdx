@@ -58,18 +58,6 @@ Standard tier: [Grok Imagine Image](/en/api-reference/images/grok-imagine-image/
 This model uses `POST /api/v1/images` with `"model": "grok-imagine-image-2"`.
 </Note>
 
-## Model overview
-
-| Item | Details |
-|------|---------|
-| Model | `grok-imagine-image-2` (aliases `grok-imagine-image-2.0`, `grok-imagine-image-quality`) |
-| API | `POST /api/v1/images` (async; pass `images` for edit mode) |
-| Billing | **Resolution + quality base × `n`**; edit mode adds **reference surcharge** (from the first ref) |
-| Modes | Text-to-image; pass `images` for edit (max 3 references) |
-| Resolution | `1k`, `2k` (default `1k`) |
-| Quality | `quality`: `low` \| `medium` (default `medium`). `low` is faster/cheaper for drafts |
-| Output format | `jpeg`, `png`, `webp` (default `jpeg`) |
-
 ## Billing
 
 | Resolution / quality | Billing model | Notes |
@@ -95,55 +83,6 @@ total = resolution+quality unit price × n + reference_count × reference unit p
 ```
 
 Example (console prices): `2k`, `quality=medium`, `n=1` + 2 refs → `2k medium unit + 2 × reference unit`.
-
-## Examples
-
-### Text-to-image (medium)
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "Infographic: rainforest layers with clear typography",
-    "ratio": "3:4",
-    "resolution": "2k",
-    "quality": "medium",
-    "n": 1
-  }'
-```
-
-### Text-to-image (low draft)
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "Cyberpunk city at night, neon reflections",
-    "resolution": "1k",
-    "quality": "low",
-    "n": 4
-  }'
-```
-
-### Edit
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "Change the sky to aurora, keep the subject",
-    "images": ["https://example.com/ref.png"],
-    "ratio": "auto",
-    "resolution": "1k",
-    "quality": "medium"
-  }'
-```
 
 ## Query results
 

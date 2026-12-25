@@ -1,0 +1,554 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/videos": {
+      "post": {
+        "summary": "Create Seedance 2.5 Official Channel Video",
+        "description": "Create Seedance 2.5 Official Channel Video",
+        "operationId": "createVideoV1",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and the same body within 24 hours returns the original successful create result and does not charge again."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Public model ID. Routed by model to the matching video product."
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "description": "**Aspect ratio** (`aspect_ratio` / `ratio`): `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `adaptive` (default `9:16`)."
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "**Aspect ratio** (`aspect_ratio` / `ratio`): `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `adaptive` (default `9:16`)."
+                  },
+                  "reference_images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "**Reference images** (`reference_images`): max **30**."
+                  },
+                  "reference_videos": {
+                    "type": "integer",
+                    "description": "**Reference videos** (`reference_videos`): max **10**; each clip and the combined duration must be ≤ **30.2** seconds."
+                  },
+                  "reference_audios": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "**Reference audios** (`reference_audios`): max **10**; each clip must be ≤ **30** seconds."
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Text prompt (required for most models)"
+                  }
+                }
+              },
+              "examples": {
+                "midjourney_video": {
+                  "summary": "Midjourney image-to-video",
+                  "value": {
+                    "model": "midjourney-video-720p",
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                },
+                "default": {
+                  "summary": "Create digital human task",
+                  "value": {
+                    "model": "digitalHuman",
+                    "audio_url": "https://example.com/drive-audio.mp3",
+                    "video_url": "https://example.com/face-video.mp4",
+                    "model_version": 2
+                  }
+                },
+                "seedance20_sp_fast": {
+                  "summary": "Seedance 2.0 SP Fast without reference video",
+                  "value": {
+                    "model": "sd2-sp-fast",
+                    "prompt": "A cloud drifts over a quiet harbor at dusk",
+                    "duration": 5,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "seedance20_sp_fast_reference": {
+                  "summary": "Seedance 2.0 SP Fast with reference video",
+                  "value": {
+                    "model": "sd2-sp-fast",
+                    "prompt": "Follow the camera motion in the reference video with evening lighting",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ]
+                  }
+                },
+                "flux3_default": {
+                  "summary": "Flux 3 draft T2V",
+                  "value": {
+                    "model": "flux-3",
+                    "prompt": "A red panda walks along a mossy log",
+                    "duration": 5,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "enhance": {
+                  "summary": "Flux 3 Enhance",
+                  "value": {
+                    "model": "flux-3",
+                    "duration": 5,
+                    "draft_cache_url": "https://example.com/draft-cache.bin"
+                  }
+                },
+                "magi2": {
+                  "summary": "Create a MAGI-2 video",
+                  "value": {
+                    "model": "magi-2",
+                    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
+                    "aspect_ratio": "16:9",
+                    "duration": 5,
+                    "generate_audio": true,
+                    "images": [
+                      "https://example.com/reference.jpg"
+                    ]
+                  }
+                },
+                "kling_default": {
+                  "summary": "Create Kling O3 task",
+                  "value": {
+                    "model": "kling-o3",
+                    "prompt": "A cinematic product shot with natural lighting",
+                    "duration": 6,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "generate_audio": false
+                  }
+                },
+                "minimax_default": {
+                  "summary": "Create MiniMax H3 task",
+                  "value": {
+                    "model": "minimax-h3",
+                    "prompt": "A cinematic product shot with natural lighting",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "size": "2560x1440",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "gz": {
+                  "summary": "Create MiniMax H3 Official task with reference video",
+                  "value": {
+                    "model": "minimax-h3-gz",
+                    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "resolution": "768P",
+                    "reference_images": [
+                      "https://example.com/char.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/ref_motion.mp4"
+                    ]
+                  }
+                },
+                "h3-768p": {
+                  "summary": "Create MiniMax H3 768P task",
+                  "value": {
+                    "model": "minimax-h3-768p",
+                    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
+                    "duration": 6,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "/api/open-api/v1/muse/videos": {
+                  "summary": "/api/open-api/v1/muse/videos",
+                  "value": {
+                    "model": "muse-videos",
+                    "prompt": "Sunset waves on a beach, slow pan, keep natural ocean sound, no text",
+                    "aspect_ratio": "16:9",
+                    "duration": 10,
+                    "resolution": "720p"
+                  }
+                },
+                "remove-subtitle_default": {
+                  "summary": "Create remove-subtitle task",
+                  "value": {
+                    "model": "video_remove_subtitle",
+                    "video_url": "https://example.com/input.mp4"
+                  }
+                },
+                "seedance25_default": {
+                  "summary": "Create Seedance 2.5 task",
+                  "value": {
+                    "model": "seedance-2.5",
+                    "prompt": "A cinematic product shot with natural lighting",
+                    "duration": 4,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "omniEdit": {
+                  "summary": "Seedance 2.5 video edit (task type hint)",
+                  "value": {
+                    "model": "seedance-2.5",
+                    "prompt": "Add a flock of birds to the scene",
+                    "omni_reference_task_type": "edit",
+                    "aspect_ratio": "adaptive",
+                    "duration": -1,
+                    "resolution": "480p",
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ]
+                  }
+                },
+                "super-resolution_default": {
+                  "summary": "Create super-resolution task",
+                  "value": {
+                    "model": "superResolution",
+                    "video_url": "https://example.com/input-low-resolution.mp4",
+                    "resolution": "1080p",
+                    "fps": "lowfps"
+                  }
+                },
+                "video-translate_default": {
+                  "summary": "Create video-translate task",
+                  "value": {
+                    "model": "video-translate-precision",
+                    "video_url": "https://example.com/input.mp4",
+                    "output_language": "zh",
+                    "enable_caption": true
+                  }
+                },
+                "wan_default": {
+                  "summary": "Create Wan 3.0 task",
+                  "value": {
+                    "model": "wan3.0",
+                    "prompt": "A cinematic product shot with natural lighting",
+                    "duration": 4,
+                    "aspect_ratio": "9:16",
+                    "resolution": "480P",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "wan_gz": {
+                  "summary": "Create Wan 3.0 Official task",
+                  "value": {
+                    "model": "wan3.0-gz",
+                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "gl": {
+                  "summary": "Create Wan 3.0 Official Channel task",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "glEdit": {
+                  "summary": "Wan 3.0 Official Channel video edit",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "task_type": "edit",
+                    "prompt": "Edit the video: change daytime to rain",
+                    "duration": -1,
+                    "aspect_ratio": "adaptive",
+                    "resolution": "720P",
+                    "reference_videos": [
+                      "https://example.com/input.mp4"
+                    ]
+                  }
+                },
+                "glExtend": {
+                  "summary": "Wan 3.0 Official Channel video extend",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "task_type": "extend",
+                    "prompt": "Extend the video forward while keeping motion continuity",
+                    "duration": -1,
+                    "aspect_ratio": "adaptive",
+                    "resolution": "720P",
+                    "reference_videos": [
+                      "https://example.com/input.mp4"
+                    ]
+                  }
+                },
+                "prime": {
+                  "summary": "Create a Wan 3.0 Prime task",
+                  "value": {
+                    "model": "wan3.0-prime",
+                    "prompt": "Morning sea, mist lifting, cinematic push-in",
+                    "duration": 8,
+                    "aspect_ratio": "21:9",
+                    "resolution": "1080P",
+                    "generate_audio": false,
+                    "prompt_extend": true,
+                    "watermark": false
+                  }
+                },
+                "primeGl": {
+                  "summary": "Create Wan 3.0 Prime Official Channel task",
+                  "value": {
+                    "model": "wan3.0-prime-gl",
+                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "happywan": {
+                  "summary": "Create a Happy Wan video",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
+                "geminiOmni12": {
+                  "summary": "Create a Gemini Omni 1.2 video",
+                  "value": {
+                    "model": "gemini-omni-1.2",
+                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
+                    "duration": 10,
+                    "resolution": "1080p",
+                    "aspect_ratio": "9:16"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created. Success uses code 20000.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation failures return JSON with code 400. Unparseable bodies or a missing required field model return plain text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "Field validation failed",
+                    "value": {
+                      "code": 400,
+                      "msg": "seedance-2.5 的 prompt 不能为空"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "Unsupported model",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的视频模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account balance is insufficient",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity is exhausted, or the model / service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "Model temporarily unavailable",
+                    "value": {
+                      "code": 503,
+                      "msg": "seedance-2.5 暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "Capacity limit reached",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -46,17 +46,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 接口路径：`POST /api/v1/images`。将 `model` 设为 `midjourney`；`action` 省略时按 Imagine 处理。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `midjourney`（按操作计费） |
-| 接口 | `POST /api/v1/images` |
-| 计费 | 见下方计费参考 |
-| 模式 | 文生图；传入 `images` 时为垫图；支持 `cref` / `sref` / `dref` 参考 |
-| 速度 | `speed`: `relax`（默认）/ `fast` / `turbo` |
-| 版本 | `version`: `8.2` / `8.1` / `7` / `6.1` / `5.2` / `5.1`；`niji=true` + `7` / `6` 归一为 `niji7` / `niji6` |
-
 ## 计费参考
 
 单价以控制台为准。`fast` 与普通价相同；`speed=turbo` 的图像操作统一按 `midjourney-turbo` 计费，高于普通价。任务失败自动退款。
@@ -69,85 +58,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | `midjourney-video-720p` | 图生视频 720p，费用 × `batch_size` |
 
 控制台若另配了带版本或速度后缀的价目，优先使用该价目。
-
-## 示例
-
-### 1. 文生图（结构化参数）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "a cute cat in watercolor style, warm sunlight",
-    "size": "16:9",
-    "version": "6.1",
-    "speed": "fast",
-    "stylize": 250
-  }'
-```
-
-### 2. 原生 MJ 参数写在 prompt 里
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "a beautiful sunset over mountains --ar 16:9 --v 6.1 --style raw --no text"
-  }'
-```
-
-### 3. 垫图（参考图生图）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "turn this product into a luxury studio photo",
-    "images": ["https://example.com/product.png"],
-    "size": "1:1",
-    "iw": 1.2,
-    "speed": "fast"
-  }'
-```
-
-### 4. Niji 动漫风格
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "cyberpunk shrine maiden standing in neon rain, detailed anime illustration",
-    "size": "9:16",
-    "niji": true,
-    "version": "6",
-    "speed": "fast"
-  }'
-```
-
-### 5. 角色 / 风格一致性参考（`cref` / `sref`）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney",
-    "prompt": "the same character drinking coffee in a rainy Parisian cafe, cinematic lighting",
-    "cref": "https://example.com/character.png",
-    "sref": "https://example.com/style.png",
-    "size": "16:9",
-    "version": "6.1",
-    "speed": "fast"
-  }'
-```
 
 ## 查询结果
 

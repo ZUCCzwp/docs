@@ -23,30 +23,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 Send `model: "magi-2"` to `POST /api/v1/videos`. The response includes a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read the finished file from `result.video_url`.
 </Note>
 
-## Model
-
-| model | Notes |
-|-------|-------|
-| `magi-2` | MAGI-2 video. Fixed 1080p output, with optional synchronized audio. Text-to-video, or reference images, videos, and audio. |
-
-`magi2`, `magi_2`, and `magi-2.0` normalize to `magi-2`.
-
 ## Billing
 
 The billing model is `magi-2`. You are charged per second of the selected `duration`. The unit price is the one shown in the console. Reference images, videos, audio, aspect ratio, and `generate_audio` do not add a separate charge.
-
-## Example
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "magi-2",
-    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
-    "aspect_ratio": "16:9",
-    "duration": 5,
-    "generate_audio": true,
-    "images": ["https://example.com/reference.jpg"]
-  }'
-```

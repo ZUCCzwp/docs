@@ -43,16 +43,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 本接口使用 `POST /api/v1/images`。将 `model` 设为 `grok-imagine-image` 即可使用本模型。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `grok-imagine-image` |
-| 计费 | **单价 × 张数 `n`**（按次；带参考图编辑不加收） |
-| 模式 | 文生图；传入 `images` 时为图编辑（最多 3 张参考图） |
-| 分辨率 | `1k`、`2k`（默认 `1k`） |
-| 输出格式 | `jpeg`、`png`、`webp`（默认 `jpeg`） |
-
 ## 计费说明
 
 | 项目 | 计费模型名 | 说明 |
@@ -62,38 +52,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 文生图与图编辑（传入 `images`）均按输出张数计费，**不按参考图张数加收**。2.0 图生图参考图加收见 [Grok Imagine Image 2.0](/zh/api-reference/images/grok-imagine-image-2/create)。
 
 单价以控制台 / 定价页为准。
-
-## 示例
-
-### 文生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image",
-    "prompt": "一座漂浮在云海之上的未来城市，黄金时刻光照",
-    "ratio": "16:9",
-    "resolution": "2k",
-    "n": 1
-  }'
-```
-
-### 图编辑
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image",
-    "prompt": "把天空改成极光，保持主体不变",
-    "images": ["https://example.com/ref.png"],
-    "ratio": "auto",
-    "resolution": "1k"
-  }'
-```
 
 ## 查询结果
 

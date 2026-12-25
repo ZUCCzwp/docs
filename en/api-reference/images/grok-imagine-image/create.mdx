@@ -43,16 +43,6 @@ Higher quality: [Grok Imagine Image 2.0](/en/api-reference/images/grok-imagine-i
 This model uses `POST /api/v1/images` with `"model": "grok-imagine-image"`.
 </Note>
 
-## Model overview
-
-| Item | Details |
-|------|---------|
-| Model | `grok-imagine-image` |
-| Billing | **Unit price × `n`** (edit has no per-reference surcharge) |
-| Modes | Text-to-image; with `images` → edit (max 3 reference images) |
-| Resolution | `1k`, `2k` (default `1k`) |
-| Output format | `jpeg`, `png`, `webp` (default `jpeg`) |
-
 ## Billing
 
 | Item | Billing model | Notes |
@@ -62,38 +52,6 @@ This model uses `POST /api/v1/images` with `"model": "grok-imagine-image"`.
 Text-to-image and edit (with `images`) bill by output count only — **no per-reference surcharge**. For 2.0 image-to-image reference billing, see [Grok Imagine Image 2.0](/en/api-reference/images/grok-imagine-image-2/create).
 
 Unit prices follow the console / pricing page.
-
-## Examples
-
-### Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image",
-    "prompt": "A floating futuristic city above the clouds at golden hour",
-    "ratio": "16:9",
-    "resolution": "2k",
-    "n": 1
-  }'
-```
-
-### Image edit
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image",
-    "prompt": "Replace the sky with aurora while keeping the subject",
-    "images": ["https://example.com/ref.png"],
-    "ratio": "auto",
-    "resolution": "1k"
-  }'
-```
 
 ## Query result
 

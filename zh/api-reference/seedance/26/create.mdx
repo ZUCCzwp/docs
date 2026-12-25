@@ -1,6 +1,6 @@
 ---
 title: '创建 SD 2.6 / SD 2.6 Flash 视频'
-openapi: 'zh/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'zh/api-reference/openapi/videos/seedance-26.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -45,37 +45,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 `sd-2.6` 会归一化为 `sd2.6`，`sd-2.6-flash` 会归一化为 `sd2.6-flash`。也可直接传入带分辨率档位的计费模型名（例如 `sd2.6-1080p`、`sd2.6-flash-720p`）；若同时传了 `resolution`，须与模型名中的分辨率一致。
 
-## 参数限制
-
-- **提示词（prompt）与素材**：`prompt` 与参考素材 / 首尾帧至少填写一项。
-- **时长（duration）**：`4–30` 秒整数，默认 `5` 秒。
-- **画幅比例（aspect_ratio / ratio）**：`16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`、`adaptive`，默认 `16:9`。
-  - `adaptive` 仅在携带参考视频、且未传首尾帧、且分辨率不为 `1080p` 时可用。
-- **首尾帧（first_frame_url / last_frame_url）**：传 `last_frame_url` 时必须同时传 `first_frame_url`；首尾帧不可与参考图 / 参考视频 / 参考音频同时使用。
-- **参考素材上限**：
-  - `sd2.6`：参考图最多 **30** 张、参考视频最多 **10** 条、参考音频最多 **10** 条，参考素材总数最多 **50** 个（均为公网 `http(s)` URL）。
-  - `sd2.6-flash`：参考图最多 **10** 张、参考视频最多 **5** 条、参考音频最多 **5** 条，参考素材总数最多 **20** 个（均为公网 `http(s)` URL）。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 是 | `sd2.6`、`sd2.6-flash` 或对应分辨率计费模型名 |
-| `prompt` | string | 视情况 | 文本提示词（与素材至少填一项） |
-| `duration` | integer | 否 | 视频时长（秒），支持 `4–30`，默认 `5` |
-| `aspect_ratio` | string | 否 | 画幅比例，默认 `16:9`，优先于 `ratio` |
-| `ratio` | string | 否 | `aspect_ratio` 别名 |
-| `resolution` | string | 否 | `sd2.6` 支持 `720p` / `1080p` / `4k`；`sd2.6-flash` 支持 `720p` / `1080p`；默认 `720p` |
-| `first_frame_url` | string | 否 | 首帧图公网 URL |
-| `last_frame_url` | string | 否 | 尾帧图公网 URL（须配合 `first_frame_url`） |
-| `images` | string[] | 否 | 参考图 URL 列表（`sd2.6` 最多 30 张，`sd2.6-flash` 最多 10 张）；兼容 `reference_images` |
-| `videos` | string[] | 否 | 参考视频 URL 列表（`sd2.6` 最多 10 条，`sd2.6-flash` 最多 5 条）；兼容 `reference_videos` |
-| `audios` | string[] | 否 | 参考音频 URL 列表（`sd2.6` 最多 10 条，`sd2.6-flash` 最多 5 条）；兼容 `reference_audios` |
-| `generate_audio` | boolean | 否 | 是否生成音频 |
-| `watermark` | boolean | 否 | 是否添加水印，默认 `false` |
-| `output_format` | string | 否 | 输出格式 |
-| `omni_reference_task_type` | string | 否 | 参考任务类型引导：`auto` / `reference` / `edit` / `extend`（`edit` / `extend` 须含至少 1 个参考视频） |
-
 ## 计费说明
 
 按 **秒 × 分辨率** 计费，携带参考视频（`videos` / `reference_videos` 非空）时自动使用独立的参考视频按秒单价档位：
@@ -100,19 +69,3 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 ```
 
 任务失败时会自动退还预扣费用。
-
-## 响应示例
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "task_abc123",
-    "status": "queued",
-    "model": "sd2.6-720p",
-    "created_at": 1710000000,
-    "cost": 2.5
-  }
-}
-```

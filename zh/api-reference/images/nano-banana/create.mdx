@@ -59,16 +59,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 `nano-banana-2` 按 `resolution` 分别计费：不传或 `1k` 使用 `nano-banana-2`，`0.5k` / `2k` / `4k` 使用对应计费型号。`nano-banana-pro` 仅 `4k` 使用 `nano-banana-pro-4k`，其余分辨率使用 `nano-banana-pro`。`nano-banana-2.1` 通过 `resolution` 选择 `1k`、`2k` 或 `4k`（不传时按 `1k`）。参考图最多 8 张。
 </Warning>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型 | `nano-banana` / `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` |
-| 计费 | `nano-banana-2` 按分辨率计费；`nano-banana-pro` 的 `4k` 单独计费。费用 = 对应计费型号单价 × `n` |
-| 模式 | 文生图、参考图生成（使用 `images`） |
-| 分辨率 | `nano-banana-2`：`0.5k` / `1k` / `2k` / `4k`。`nano-banana-2.1`、`nano-banana-pro`：`1k` / `2k` / `4k` |
-| 比例 | `auto`、`1:1`、`3:2`、`2:3`、`4:3`、`3:4`、`5:4`、`4:5`、`16:9`、`9:16`、`2:1`、`1:2`、`3:1`、`1:3`、`21:9`、`9:21` |
-
 ## 计费说明
 
 请求 `model` 仍为公开型号。费用 = 对应计费型号单价 × `n`。未配置某一档时，使用该型号的基础价。
@@ -90,68 +80,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 | `4k` | `nano-banana-pro-4k` |
 
 响应和任务记录里的 `model` 是本次计费型号。单价以控制台为准。`nano-banana`、`nano-banana-2.1` 仍按各自 `model` 计费，不按分辨率拆分。
-
-## 示例
-
-### 文生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "nano-banana-2",
-    "prompt": "A studio product photo of a ceramic banana, clean background, soft lighting",
-    "ratio": "1:1",
-    "resolution": "2k"
-  }'
-```
-
-### Nano Banana 2.1
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "nano-banana-2.1",
-    "prompt": "A studio product photo of a glass bottle on water, soft lighting",
-    "ratio": "16:9",
-    "resolution": "4k"
-  }'
-```
-
-### 参考图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "nano-banana-pro",
-    "prompt": "Keep the same style, enhance details, and change background to sunset beach",
-    "ratio": "16:9",
-    "resolution": "4k",
-    "images": ["https://example.com/ref.png"]
-  }'
-```
-
-## 响应示例
-
-下面是上文 `resolution: 2k` 请求的响应。`model` 为本次计费型号。
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "nano-banana-2-2k",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## 查询任务
 

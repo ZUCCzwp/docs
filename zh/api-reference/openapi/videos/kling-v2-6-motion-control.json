@@ -1,0 +1,611 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/videos": {
+      "post": {
+        "summary": "创建 Kling V2.6 动作控制视频",
+        "description": "创建 Kling V2.6 动作控制视频",
+        "operationId": "createVideoV1",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内用相同 Key 和相同请求体重试时，返回第一次成功创建的任务，不会再次扣费。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "公开模型 ID。按 model 路由到对应视频产品。"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "文本提示词（视模型必填）"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "description": "时长（秒），视模型"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "description": "画幅（推荐）。如 16:9、9:16"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "aspect_ratio 别名"
+                  },
+                  "orientation": {
+                    "type": "string",
+                    "enum": [
+                      "landscape",
+                      "portrait"
+                    ],
+                    "description": "aspect_ratio 别名（landscape→16:9，portrait→9:16）"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "description": "分辨率，如 720p、1080p"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "参考图 URL 列表（推荐）"
+                  },
+                  "image_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "images 别名"
+                  },
+                  "reference_images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "images 别名"
+                  },
+                  "videos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "参考视频 URL 列表"
+                  },
+                  "audios": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "参考音频 URL 列表"
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "description": "首帧图 URL"
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "description": "尾帧图 URL"
+                  },
+                  "first_image": {
+                    "type": "string",
+                    "description": "first_frame_url 别名"
+                  },
+                  "last_image": {
+                    "type": "string",
+                    "description": "last_frame_url 别名"
+                  },
+                  "video_url": {
+                    "type": "string",
+                    "description": "单视频输入（超分、去字幕、翻译等）"
+                  },
+                  "generate_audio": {
+                    "type": "boolean",
+                    "description": "是否生成音频（视模型）"
+                  }
+                }
+              },
+              "examples": {
+                "midjourney_video": {
+                  "summary": "Midjourney 图生视频",
+                  "value": {
+                    "model": "midjourney-video-720p",
+                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
+                    "images": [
+                      "https://example.com/cat.png"
+                    ],
+                    "motion": "high",
+                    "batch_size": 1,
+                    "video_type": "vid_1.1_i2v_720"
+                  }
+                },
+                "default": {
+                  "summary": "创建数字人任务",
+                  "value": {
+                    "model": "digitalHuman",
+                    "audio_url": "https://example.com/drive-audio.mp3",
+                    "video_url": "https://example.com/face-video.mp4",
+                    "model_version": 2
+                  }
+                },
+                "seedance20_sp_fast": {
+                  "summary": "Seedance 2.0 SP Fast 无参考视频",
+                  "value": {
+                    "model": "sd2-sp-fast",
+                    "prompt": "一朵云缓缓飘过傍晚的港口",
+                    "duration": 5,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "seedance20_sp_fast_reference": {
+                  "summary": "Seedance 2.0 SP Fast 有参考视频",
+                  "value": {
+                    "model": "sd2-sp-fast",
+                    "prompt": "沿用参考视频的运镜，改为傍晚光线",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ]
+                  }
+                },
+                "flux3_default": {
+                  "summary": "Flux 3 文生草稿",
+                  "value": {
+                    "model": "flux-3",
+                    "prompt": "一只小熊猫在苔藓圆木上行走",
+                    "duration": 5,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "enhance": {
+                  "summary": "Flux 3 草稿增强",
+                  "value": {
+                    "model": "flux-3",
+                    "duration": 5,
+                    "draft_cache_url": "https://example.com/draft-cache.bin"
+                  }
+                },
+                "magi2": {
+                  "summary": "创建 MAGI-2 视频",
+                  "value": {
+                    "model": "magi-2",
+                    "prompt": "日出时的电影感海浪，细节丰富",
+                    "aspect_ratio": "16:9",
+                    "duration": 5,
+                    "generate_audio": true,
+                    "images": [
+                      "https://example.com/reference.jpg"
+                    ]
+                  }
+                },
+                "kling_default": {
+                  "summary": "创建 Kling O3 任务",
+                  "value": {
+                    "model": "kling-o3",
+                    "prompt": "电影感产品展示，自然光",
+                    "duration": 6,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "generate_audio": false
+                  }
+                },
+                "minimax_default": {
+                  "summary": "创建 MiniMax H3 任务",
+                  "value": {
+                    "model": "minimax-h3",
+                    "prompt": "电影感产品展示，自然光",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "size": "2560x1440",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "gz": {
+                  "summary": "创建 MiniMax H3官转任务（含参考视频）",
+                  "value": {
+                    "model": "minimax-h3-gz",
+                    "prompt": "一个男孩在海边打篮球，黄昏，海浪拍岸，电影感运镜",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "resolution": "768P",
+                    "reference_images": [
+                      "https://example.com/char.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/ref_motion.mp4"
+                    ]
+                  }
+                },
+                "h3-768p": {
+                  "summary": "创建 MiniMax H3 768P 任务",
+                  "value": {
+                    "model": "minimax-h3-768p",
+                    "prompt": "电影感产品展示，自然光，缓慢推镜",
+                    "duration": 6,
+                    "aspect_ratio": "16:9"
+                  }
+                },
+                "/api/open-api/v1/muse/videos": {
+                  "summary": "/api/open-api/v1/muse/videos",
+                  "value": {
+                    "model": "muse-videos",
+                    "prompt": "日落时海浪轻拍沙滩，镜头缓慢平移，保留自然海浪声，无文字",
+                    "aspect_ratio": "16:9",
+                    "duration": 10,
+                    "resolution": "720p"
+                  }
+                },
+                "remove-subtitle_default": {
+                  "summary": "创建去字幕任务",
+                  "value": {
+                    "model": "video_remove_subtitle",
+                    "video_url": "https://example.com/input.mp4"
+                  }
+                },
+                "seedance25_default": {
+                  "summary": "创建 Seedance 2.5 任务",
+                  "value": {
+                    "model": "seedance-2.5",
+                    "prompt": "电影感产品展示，自然光",
+                    "duration": 4,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "omniEdit": {
+                  "summary": "Seedance 2.5 视频编辑（任务类型引导）",
+                  "value": {
+                    "model": "seedance-2.5",
+                    "prompt": "给画面加一群飞鸟",
+                    "omni_reference_task_type": "edit",
+                    "aspect_ratio": "adaptive",
+                    "duration": -1,
+                    "resolution": "480p",
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ]
+                  }
+                },
+                "super-resolution_default": {
+                  "summary": "创建超分任务",
+                  "value": {
+                    "model": "superResolution",
+                    "video_url": "https://example.com/input-low-resolution.mp4",
+                    "resolution": "1080p",
+                    "fps": "lowfps"
+                  }
+                },
+                "video-translate_default": {
+                  "summary": "创建视频翻译任务",
+                  "value": {
+                    "model": "video-translate-precision",
+                    "video_url": "https://example.com/input.mp4",
+                    "output_language": "zh",
+                    "enable_caption": true
+                  }
+                },
+                "wan_default": {
+                  "summary": "创建 Wan 3.0 任务",
+                  "value": {
+                    "model": "wan3.0",
+                    "prompt": "电影感产品展示，自然光",
+                    "duration": 4,
+                    "aspect_ratio": "9:16",
+                    "resolution": "480P",
+                    "reference_images": [
+                      "https://example.com/reference.png"
+                    ],
+                    "reference_videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "reference_audios": [
+                      "https://example.com/reference.mp3"
+                    ]
+                  }
+                },
+                "wan_gz": {
+                  "summary": "创建 Wan 3.0官转任务",
+                  "value": {
+                    "model": "wan3.0-gz",
+                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "gl": {
+                  "summary": "创建 Wan 3.0官链任务",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "glEdit": {
+                  "summary": "Wan 3.0官链视频编辑",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "task_type": "edit",
+                    "prompt": "编辑视频，把白天场景换成雨天",
+                    "duration": -1,
+                    "aspect_ratio": "adaptive",
+                    "resolution": "720P",
+                    "reference_videos": [
+                      "https://example.com/input.mp4"
+                    ]
+                  }
+                },
+                "glExtend": {
+                  "summary": "Wan 3.0官链视频延长",
+                  "value": {
+                    "model": "wan3.0-gl",
+                    "task_type": "extend",
+                    "prompt": "向后延长视频，保持运镜与主体连贯",
+                    "duration": -1,
+                    "aspect_ratio": "adaptive",
+                    "resolution": "720P",
+                    "reference_videos": [
+                      "https://example.com/input.mp4"
+                    ]
+                  }
+                },
+                "prime": {
+                  "summary": "创建 Wan 3.0 Prime 任务",
+                  "value": {
+                    "model": "wan3.0-prime",
+                    "prompt": "清晨海面，薄雾缓缓散开，电影感推镜",
+                    "duration": 8,
+                    "aspect_ratio": "21:9",
+                    "resolution": "1080P",
+                    "generate_audio": false,
+                    "prompt_extend": true,
+                    "watermark": false
+                  }
+                },
+                "primeGl": {
+                  "summary": "创建 Wan 3.0 Prime官链任务",
+                  "value": {
+                    "model": "wan3.0-prime-gl",
+                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
+                    "duration": 5,
+                    "aspect_ratio": "9:16",
+                    "resolution": "720P",
+                    "reference_images": [
+                      "https://example.com/person.png"
+                    ]
+                  }
+                },
+                "happywan": {
+                  "summary": "创建 Happy Wan 视频",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
+                "geminiOmni12": {
+                  "summary": "创建 Gemini Omni 1.2 视频",
+                  "value": {
+                    "model": "gemini-omni-1.2",
+                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
+                    "duration": 10,
+                    "resolution": "1080p",
+                    "aspect_ratio": "9:16"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "任务已创建。成功时 code 为 20000。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。请求无法解析或缺少必填字段 model 时，响应体为纯文本。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_model_field": {
+                    "summary": "字段校验失败",
+                    "value": {
+                      "code": 400,
+                      "msg": "seedance-2.5 的 prompt 不能为空"
+                    }
+                  },
+                  "unsupported_model": {
+                    "summary": "不支持的模型",
+                    "value": {
+                      "code": 400,
+                      "msg": "不支持的视频模型: unknown-model"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "model_unavailable": {
+                    "summary": "模型暂不可用",
+                    "value": {
+                      "code": 503,
+                      "msg": "seedance-2.5 暂不可用"
+                    }
+                  },
+                  "capacity_limit": {
+                    "summary": "渠道用量达到上限",
+                    "value": {
+                      "code": 503,
+                      "msg": "渠道用量达到上限"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"一只猫在阳光下走动\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"延续@视频1的运镜，逐渐拉远展示海岸线\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -40,16 +40,6 @@ Create an async **Seedream 5.0 Pro** image task. After submission you receive a 
 This model uses `POST /api/v1/images` with `"model": "doubao-seedream-5-0-pro"`.
 </Note>
 
-## Model overview
-
-| Item | Details |
-|------|---------|
-| Model | `doubao-seedream-5-0-pro` (alias `seedream-5-0-pro`) |
-| Billing | **Resolution base + reference surcharge** (first reference free) |
-| Modes | Text-to-image, single reference, multi-reference (max 10) |
-| Resolution | `1k`, `2k` (default `2k`) |
-| Output | PNG / JPEG (upstream default JPEG) |
-
 ## Billing
 
 | Item | Billing model | Notes |
@@ -82,52 +72,6 @@ Example (console prices may change): 2K + 3 references → `0.72 + (3 - 1) × 0.
 
 - Public URLs must be full `https://` addresses.
 - Base64 must be a full Data URI: `data:image/{format};base64,{data}`.
-
-## Examples
-
-### Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-0-pro",
-    "prompt": "Cyberpunk city at night, neon reflections on wet streets",
-    "ratio": "16:9",
-    "resolution": "2k"
-  }'
-```
-
-### Image reference
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-0-pro",
-    "prompt": "Keep the subject expression, replace background with sunset beach",
-    "ratio": "3:4",
-    "resolution": "1k",
-    "images": ["https://example.com/ref.jpg"]
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "doubao-seedream-5-0-pro",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## Query task
 

@@ -1,6 +1,6 @@
 ---
 title: 'Create Seedance 2.6 Flash Video'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/seedance-26-seedance26-flash.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -114,19 +114,3 @@ Pre-deducted **per second** on submission and settled by **`completion_tokens`**
 |------------|---------------------|---------------------------|-----------------------|-----------------------------|
 | `720p` | `seedance2.6-flash-720p` | `seedance2.6-flash-video-720p` | `seedance2.6-flash-720p-token` | `seedance2.6-flash-video-720p-token` |
 | `1080p` | `seedance2.6-flash-1080p` | `seedance2.6-flash-video-1080p` | `seedance2.6-flash-1080p-token` | `seedance2.6-flash-video-1080p-token` |
-
-## Response Example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "task_abc123",
-    "status": "queued",
-    "model": "seedance2.6-flash-720p",
-    "created_at": 1710000000,
-    "cost": 4.0
-  }
-}
-```

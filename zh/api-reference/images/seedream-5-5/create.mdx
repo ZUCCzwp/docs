@@ -59,16 +59,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 本接口使用 `POST /api/v1/images`。将 `model` 设为 `doubao-seedream-5-5` 即可使用本模型。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `doubao-seedream-5-5`（别名 `seedream-5-5`、`seedream-5.5`） |
-| 计费 | **输出档位 × 张数 + 每张参考图**（没有首张免费） |
-| 模式 | 图片生成（文生图 / 最多 10 张参考图）、图层拆分 |
-| 尺寸 | `1K`、`1.5K`、`2K`；省略时按 `2K`。不支持 `3K` / `4K` |
-| 输出 | `png`（默认）或 `jpeg` |
-
 ## 模式
 
 | 模式 | 触发方式 | 输入图 | 提示词 |
@@ -125,77 +115,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 
 - 公网 URL 须使用完整 `https://` 地址。
 - Base64 须为完整 Data URI：`data:image/{格式};base64,{数据}`。
-
-## 示例
-
-### 文生图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "prompt": "边缘干净的橘色猫咪贴纸",
-    "size": "2K",
-    "background": "transparent",
-    "output_format": "png"
-  }'
-```
-
-### 参考图
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "prompt": "把第一张图里的产品放进第二张图的场景",
-    "images": [
-      "https://example.com/product.png",
-      "https://example.com/setting.jpg"
-    ],
-    "size": "16:9",
-    "resolution": "1.5K",
-    "output_format": "png"
-  }'
-```
-
-### 图层拆分
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "doubao-seedream-5-5",
-    "images": ["https://example.com/poster.png"],
-    "layer_decomposition": true,
-    "max_images": 10,
-    "text_recognition": true,
-    "size": "1K"
-  }'
-```
-
-图层拆分不要传 `background`。`output_format` 只影响底图，拆出的图层为透明 PNG。
-
-## 响应示例
-
-```json
-{
-  "code": 0,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "doubao-seedream-5-5-2k",
-    "created_at": 1710000000
-  }
-}
-```
-
-`data.model` 是本次预扣使用的计费模型名（低档为 `doubao-seedream-5-5-1k`，高档为 `doubao-seedream-5-5-2k`）。
 
 ## 查询任务
 

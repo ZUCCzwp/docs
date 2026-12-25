@@ -1,6 +1,6 @@
 ---
 title: 'Create SD 2.6 / SD 2.6 Flash Video'
-openapi: 'en/api-reference/openapi.json POST /api/v1/videos'
+openapi: 'en/api-reference/openapi/videos/seedance-26.json POST /api/v1/videos'
 ---
 
 <RequestExample>
@@ -100,19 +100,3 @@ Cost = Per-second unit price of the matched billing model × duration
 ```
 
 Failed tasks are refunded automatically.
-
-## Response Example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "task_abc123",
-    "status": "queued",
-    "model": "sd2.6-720p",
-    "created_at": 1710000000,
-    "cost": 2.5
-  }
-}
-```

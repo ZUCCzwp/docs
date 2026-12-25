@@ -34,19 +34,3 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 ## 计费
 
 计费模型名为 `magi-2`，按所选 `duration` 的秒数计费。单价以控制台为准。参考图、参考视频、参考音频、画幅和 `generate_audio` 不另计费。
-
-## 示例
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "magi-2",
-    "prompt": "日出时的电影感海浪，细节丰富",
-    "aspect_ratio": "16:9",
-    "duration": 5,
-    "generate_audio": true,
-    "images": ["https://example.com/reference.jpg"]
-  }'
-```

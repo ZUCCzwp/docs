@@ -6,7 +6,6 @@ openapi: 'en/api-reference/openapi.json POST /api/v1/images/upscale'
 **Compatibility note**: `POST /api/open-api/v1/images/upscale` still works and matches `POST /api/v1/images/upscale`.
 </Note>
 
-
 <Note>
 This is a **synchronous** endpoint. On success it **charges immediately** (billing model `viraltok-image-upscale`) and returns the result as `b64_json` by default — no polling required. Pass `response_format=url` to get `image_url` instead.
 </Note>
@@ -31,25 +30,6 @@ cost = unit price × pass_count
 | `factor`, factor > 10 (max 20) | Scale by factor | Up to about 3 |
 
 Balance is checked against the estimate before the call; successful requests are billed by actual `pass_count`. Output long side is capped around **10000** pixels; oversized factors are split or reduced automatically.
-
-## Parameters
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `image_url` | string | yes | Publicly accessible source image URL |
-| `upscale_mode` | string | no | `factor` (default) scales by multiplier; `target` scales to a resolution |
-| `upscale_factor` | number | no | Scale factor 1–20. Used only in `factor` mode. Defaults to `2` if omitted or &lt; 1; values above 20 are capped at 20; precision 0.1 |
-| `target_resolution` | string | no | Used only in `target` mode. `720p` / `1080p` (default) / `1440p` (`2k`) / `2160p` (`4k`) |
-| `noise_scale` | number | no | Denoise strength, 0–1. Default `0.1` |
-| `output_format` | string | no | `jpg` (default) / `png` / `webp` |
-| `seed` | integer | no | Random seed for reproducibility |
-| `response_format` | string | no | `b64_json` (default) returns `b64_json`; `url` returns `image_url` |
-
-When `response_format=url`, `data` includes `image_url` and omits `b64_json`.
-
-<Warning>
-Upscaling can take several to tens of seconds. Set client timeout to **≥ 180 seconds**.
-</Warning>
 
 <RequestExample>
 ```bash 2x upscale

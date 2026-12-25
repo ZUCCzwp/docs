@@ -3,23 +3,16 @@ title: '查询音乐任务'
 openapi: 'GET /api/v1/audios/{id}'
 ---
 
-查询 Suno 音乐任务的状态和结果，适用于 [音乐生成](/zh/api-reference/music/create) 与 [音乐操作](/zh/api-reference/music/actions) 创建的任务。
-
-建议每 10 秒查询一次，直到 `status` 为 `completed` 或 `failed`。
-
-## 请求参数
-
-| 位置 | 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|------|
-| 路径 | `taskId` | string | 是 | 创建接口返回的 `task_id` |
-| 查询串 | `language` | string | 否 | 结果语言代码，透传给音乐结果查询（如歌词语言） |
-
-## 示例
-
+<RequestExample>
 ```bash
 curl -X GET 'https://api.viraltok.ai/api/v1/audios/task_xxx' \
   -H 'Authorization: Bearer sk_xxx'
 ```
+</RequestExample>
+
+查询 Suno 音乐任务的状态和结果，适用于 [音乐生成](/zh/api-reference/music/create) 与 [音乐操作](/zh/api-reference/music/actions) 创建的任务。
+
+建议每 10 秒查询一次，直到 `status` 为 `completed` 或 `failed`。
 
 ## 响应
 

@@ -6,28 +6,4 @@ openapi: 'POST /api/v1/images/understand'
 **Compatibility note**: `POST /api/open-api/v1/images/understand` still works and matches `POST /api/v1/images/understand`.
 </Note>
 
-
-
-### Request Example
-
-```json
-{
-  "model": "gemini-3.5-flash",
-  "contents": [
-    {
-      "role": "user",
-      "parts": [
-        {
-          "inline_data": {
-            "mime_type": "image/jpeg",
-            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-          }
-        },
-        {
-          "text": "Please describe the content of this image in detail."
-        }
-      ]
-    }
-  ]
-}
-```
+#

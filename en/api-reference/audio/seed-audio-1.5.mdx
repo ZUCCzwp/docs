@@ -51,47 +51,6 @@ Billed per actual output second rounded up (e.g. `13.06s` bills as `14s`). An es
 | `text-reading` | Required | ≤ 300 characters | No images, audios, or videos |
 | `omni-dubbing` | Optional | ≤ 10,000 characters | `image_urls`≤1, `audio_urls`≤6, `video_urls`≤1; `image_urls` cannot be combined with `audio_urls` or `video_urls` |
 
-## Parameters
-
-- **model**: Required. Fixed to `seed-audio-1.5`.
-- **scenario**: Required. `text-reading` or `omni-dubbing`.
-- **prompt**: Required. Speech text or dubbing instructions.
-- **voice_id**: Required for `text-reading`, optional for `omni-dubbing`.
-- **image_urls** (alias `images`): `omni-dubbing` only. Up to 1 public HTTP(S) image URL; mutually exclusive with audio/video.
-- **audio_urls** (alias `audios`): `omni-dubbing` only. Up to 6 public HTTP(S) audio URLs; mutually exclusive with images.
-- **video_urls** (alias `videos`): `omni-dubbing` only. Up to 1 public HTTP(S) video URL; mutually exclusive with images and triggers `seed-audio-1.5-video` billing.
-- **callback_url**: Optional public HTTP(S) webhook URL for terminal states.
-
-## Examples
-
-### Text reading (`text-reading`)
-
-```bash
-curl -X POST https://api.viraltok.ai/api/v1/audios \
-  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "seed-audio-1.5",
-    "scenario": "text-reading",
-    "voice_id": "7595874585833116170",
-    "prompt": "Welcome to Seed Audio 1.5 natural speech synthesis."
-  }'
-```
-
-### Multimodal video dubbing (`omni-dubbing`)
-
-```bash
-curl -X POST https://api.viraltok.ai/api/v1/audios \
-  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "seed-audio-1.5",
-    "scenario": "omni-dubbing",
-    "prompt": "Generate a tense, cinematic narration matched to the pacing of the scene, with subtle ambient sound effects on transitions.",
-    "video_urls": ["https://example.com/scene.mp4"]
-  }'
-```
-
 ## Query task result
 
 ```bash

@@ -3,6 +3,16 @@ title: 'Probe model pricing'
 openapi: 'GET /api/v1/models'
 ---
 
+<RequestExample>
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/models'
+```
+
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/models?search=seedance'
+```
+</RequestExample>
+
 Probe the public ViraltokAI OpenAPI **model catalog**: billing, create endpoint, and field limits. Rows that share both `series` and `group` are one item. Pass `billings[].model_name` on create. A row with no `series` stays separate, and its `model_name` is the create value.
 
 <Note>
@@ -79,57 +89,4 @@ When a duration range exists, `constraints` includes an entry with `field` `dura
 
 Actual task cost appears in the `cost` field on create and query responses after billing runs.
 
-### Example
-
-List all models:
-
-```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/models'
-```
-
-Search for Seedance models:
-
-```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/models?search=seedance'
-```
-
-The sample shows the field shape. Use the live response for model IDs, prices, and duration limits.
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "list": [
-      {
-        "model_name": "Seedance 2.5 Video",
-        "display_name": "Seedance 2.5 Video",
-        "model_type": "video",
-        "series": "Seedance 2.5",
-        "price_mode": "per_second",
-        "unit_price": 0.05,
-        "group": "Seedance 2.5 Video",
-        "scheme": {
-          "endpoint": "/api/v1/videos",
-          "method": "POST",
-          "model": "Seedance 2.5 Video",
-          "duration": { "min": 4, "max": 30, "default": 5, "unit": "seconds" },
-          "resolutions": ["720p"],
-          "constraints": [
-            { "field": "duration", "type": "integer", "min": 4, "max": 30, "description": "Duration in seconds" }
-          ]
-        },
-        "billings": [
-          {
-            "model_name": "seedance2.5-720p",
-            "display_name": "Seedance 2.5 720p",
-            "price_mode": "per_second",
-            "unit_price": 0.05,
-            "duration": { "min": 4, "max": 30, "default": 5, "unit": "seconds" }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+#

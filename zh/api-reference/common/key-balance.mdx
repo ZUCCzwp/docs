@@ -3,6 +3,13 @@ title: '查询 API Key 额度余额'
 openapi: 'GET /api/v1/key/balance'
 ---
 
+<RequestExample>
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+```
+</RequestExample>
+
 查询当前 API Key 的**调用额度**（与账户吉米币余额独立）。若在控制台为该 Key 设置了 `total_quota`，则按额度限制；未设置时视为不限额。
 
 <Note>
@@ -32,23 +39,4 @@ openapi: 'GET /api/v1/key/balance'
 实际扣费仍从用户吉米币账户余额中扣除；`total_quota` / `used_quota` 仅用于限制单 Key 的最大可消费额度，不单独充值。
 </Note>
 
-### 示例
-
-```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/key/balance' \
-  -H 'Authorization: Bearer YOUR_API_KEY'
-```
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "name": "production-key",
-    "total_quota": 1000,
-    "used_quota": 120.5,
-    "available_quota": 879.5,
-    "unlimited": false
-  }
-}
-```
+#

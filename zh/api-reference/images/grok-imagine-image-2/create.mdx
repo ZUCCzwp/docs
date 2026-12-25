@@ -58,18 +58,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 本接口使用 `POST /api/v1/images`。将 `model` 设为 `grok-imagine-image-2` 即可使用本模型。
 </Note>
 
-## 模型说明
-
-| 项目 | 说明 |
-|------|------|
-| 模型名 | `grok-imagine-image-2`（别名 `grok-imagine-image-2.0`、`grok-imagine-image-quality`） |
-| 接口 | `POST /api/v1/images`（异步；传入 `images` 时进入编辑模式） |
-| 计费 | **分辨率 + quality 基础价 × `n`**；图生图另加 **参考图加收**（从第 1 张起） |
-| 模式 | 文生图；传入 `images` 时为图编辑（最多 3 张参考图） |
-| 分辨率 | `1k`、`2k`（默认 `1k`） |
-| 画质 | `quality`: `low` \| `medium`（默认 `medium`）。`low` 更快更省，适合试 prompt |
-| 输出格式 | `jpeg`、`png`、`webp`（默认 `jpeg`） |
-
 ## 计费说明
 
 | 分辨率 / quality | 计费模型名 | 说明 |
@@ -95,55 +83,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 ```
 
 示例（以控制台当前报价为准）：`2k`、`quality=medium`、`n=1` + 2 张参考图 → `2k medium 单价 + 2 × 参考图单价`。
-
-## 示例
-
-### 文生图（medium）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "信息图：热带雨林分层剖面，清晰排版与标注",
-    "ratio": "3:4",
-    "resolution": "2k",
-    "quality": "medium",
-    "n": 1
-  }'
-```
-
-### 文生图（low，草稿）
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "赛博朋克城市夜景，霓虹反射",
-    "resolution": "1k",
-    "quality": "low",
-    "n": 4
-  }'
-```
-
-### 图编辑
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "grok-imagine-image-2",
-    "prompt": "把天空改成极光，保持主体不变",
-    "images": ["https://example.com/ref.png"],
-    "ratio": "auto",
-    "resolution": "1k",
-    "quality": "medium"
-  }'
-```
 
 ## 查询结果
 

@@ -37,7 +37,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/images' \
 **Note (compatibility)**: The legacy path `/api/open-api/v1/images` still works and matches `POST /api/v1/images`; prefer the unified endpoint for new integrations.
 </Note>
 
-
 Create an async **GPT Image 2** image task. After submission you receive a `task_id`. Poll via [Query Image Task](/en/api-reference/images/query) and read `result.image_url` when completed.
 
 If the network times out, retry with the same `Idempotency-Key` to get the original `task_id`. See the [Development Guide](/en/development).
@@ -100,55 +99,6 @@ Sync generations/edits use separate billing models `gpt-image-2-sync` / `gpt-ima
 <Warning>
 When `resolution=4k`, some ratios may be unsupported. Common supported ratios include `16:9` / `9:16` / `2:1` / `1:2` / `21:9` / `9:21`.
 </Warning>
-
-## Examples
-
-### Text-to-image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2",
-    "prompt": "Cyberpunk city at night in the rain, neon signs, cinematic framing",
-    "aspect_ratio": "16:9",
-    "resolution": "2k",
-    "quality": "auto",
-    "n": 1
-  }'
-```
-
-### Reference image
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gpt-image-2",
-    "prompt": "Keep the subject outline, replace background with a sunset beach",
-    "aspect_ratio": "1:1",
-    "resolution": "1k",
-    "quality": "high",
-    "images": ["https://example.com/ref.png"]
-  }'
-```
-
-## Response example
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_abc123",
-    "status": "queued",
-    "model": "gpt-image-2",
-    "created_at": 1710000000
-  }
-}
-```
 
 ## Query task
 

@@ -28,7 +28,6 @@ curl --request POST \
 **备注（兼容路径）**：推荐使用 `POST /api/v1/audios`（传入 `model: "sound-cloning-audio"`）。旧路径 `POST /api/v1/soundCloning/audios` 与 `POST /api/open-api/v1/soundCloning/audios` 仍可用。
 </Note>
 
-
 <Note>
 使用 [试听任务](/zh/api-reference/sound-clone/clone-create) 完成后返回的 `modelId` 提交正式音频生成。任务创建后请通过 [查询声音克隆任务](/zh/api-reference/common/sound-clone-query) 轮询获取 `audioUrl`。
 
@@ -36,28 +35,6 @@ curl --request POST \
 
 响应格式：`{ "code": 20000, "msg": "ok", "data": { ... } }`。
 </Note>
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `model` | string | 否 | 请求模型，固定为 `sound-cloning-audio`。不传时默认该值；传入其他值会拒绝。音色费仍按 `sound-cloning-voice` 另计，不要把它当作本字段的值。 |
-| `modelId` | string | 是 | 声音模型 ID，来自试听任务查询结果中的 `modelId`。 |
-| `contentText` | string | 是 | 需要生成音频的文本，长度小于 **10000** 字符。可在字间插入 `<#x#>` 控制停顿（`x` 为秒，范围 `0.01–99.99`，最多两位小数）。 |
-| `soundVersion` | string | 否 | 声音模型版本：`v1` 或 `v2`。 |
-| `language` | string | 否 | 语言类型，默认 `auto`。 |
-| `emotion` | string | 否 | 情感类型，默认 `neutral`。支持 `happy`、`sad`、`angry`、`fearful`、`disgusted`、`surprised`、`neutral`。 |
-| `speed` | number | 否 | 语速，范围 `[0.5, 2]`，默认 `1.0`。 |
-| `vol` | number | 否 | 音量，范围 `(0, 10]`，默认 `1.0`。 |
-| `pitch` | integer | 否 | 语调，范围 `[-12, 12]`，默认 `0`。 |
-| `subtitleEnable` | boolean | 否 | 是否生成字幕，默认 `false`。 |
-| `subtitleType` | string | 否 | 字幕类型。开启字幕时可传 `word`（字级别）；不传为句级别。 |
-
-### 支持语言（节选）
-
-**v1 / v2 均支持：** `Chinese`（中文）、`Chinese,Yue`（粤语）、`English`、`Japanese`、`Korean`、`French`、`German`、`Spanish` 等 24 种语言。
-
-**仅 v2 支持：** `Bulgarian`、`Danish`、`Hebrew`、`Malay`、`Persian`、`Swedish`、`Tamil`、`auto`（自动检测）等。
 
 ## 计费说明
 
@@ -89,21 +66,4 @@ curl --request POST \
     "pitch": 0,
     "subtitleEnable": false
   }'
-```
-
-## 响应示例
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "id": "audio_764fb3e7-8af2-4d2d-89a0-e58f8f3eb9c4",
-    "object": "audio",
-    "created": 1781777280,
-    "model": "sound-cloning-audio",
-    "status": "queued",
-    "error": null
-  }
-}
 ```

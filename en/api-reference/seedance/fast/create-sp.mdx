@@ -41,17 +41,6 @@ Create a Seedance **Full Super-Resolution SP Fast** video generation task. On su
 This uses the same endpoint as [Create Full Super-Resolution SP Video](/en/api-reference/seedance/sp/create): `POST /api/v1/videos`. Non-Fast SP models are on the SP page; Official Fast is [Create Seedance 2.0 Official Fast Video](/en/api-reference/seedance/fast/create-gz).
 </Note>
 
-## Model selection
-
-Use **`sd2-sp-fast`** in the online studio and in `POST /api/v1/videos`. The API selects the billing model based on whether `reference_videos` contains a nonempty video reference.
-
-| Mode | Billing model | Billing | Duration | Requirements |
-|-------|---------------|---------|----------|--------------|
-| Without reference video | `sd2_sp_fast_720p` | Per second | 4–15 s | Omit `reference_videos` or leave it empty |
-| With reference video | `sd2_sp_video_fast_720p` | Per second | 4–15 s | Include a video reference in `reference_videos` |
-
-Both modes output video at **720p**.
-
 ## Billing
 
 The API deducts credits using the billing model selected above. The create response returns the actual billing model in `data.model`.
@@ -71,38 +60,6 @@ The API deducts credits using the billing model selected above. The create respo
 
 - Do not combine `images` (reference mode) with `first_image` / `last_image` (frame mode).
 - `reference_audios` cannot be used alone; pair with reference images/videos or frames.
-
-## Example
-
-### Using uploaded assets
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "sd2-sp-fast",
-    "prompt": "Slow dolly in, subtle lighting change",
-    "duration": 8,
-    "ratio": "16:9",
-    "images": ["asset://your-asset-id-here"]
-  }'
-```
-
-### Using a reference video
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "sd2-sp-fast",
-    "prompt": "Follow the camera motion in the reference video with evening lighting",
-    "duration": 8,
-    "ratio": "16:9",
-    "reference_videos": ["https://example.com/reference.mp4"]
-  }'
-```
 
 ## Response
 

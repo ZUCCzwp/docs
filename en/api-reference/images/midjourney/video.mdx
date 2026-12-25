@@ -53,37 +53,3 @@ Poll [Query video task](/en/api-reference/common/query) (`GET /api/v1/videos/{ta
 | 720p | `midjourney-video-720p` | `vid_1.1_i2v_720` | Unit price × `batch_size` |
 
 `batch_size` allows `1`, `2`, or `4` (default `1`). Failed tasks are refunded.
-
-## Examples
-
-### 1. First-frame image-to-video (720p)
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney-video-720p",
-    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-    "images": ["https://example.com/cat.png"],
-    "motion": "high",
-    "batch_size": 1,
-    "video_type": "vid_1.1_i2v_720"
-  }'
-```
-
-### 2. Reuse a completed Imagine task
-
-```bash
-curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "midjourney-video",
-    "task_id": "task_xxx",
-    "index": 1,
-    "animate_mode": "auto",
-    "batch_size": 1,
-    "video_type": "vid_1.1_i2v_480"
-  }'
-```

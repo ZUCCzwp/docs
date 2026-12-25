@@ -3,23 +3,16 @@ title: 'Query music task'
 openapi: 'GET /api/v1/audios/{id}'
 ---
 
-Query the status and result of a Suno music task. Use it for tasks created by [Music generation](/en/api-reference/music/create) and [Music actions](/en/api-reference/music/actions).
-
-Poll every 10 seconds until `status` is `completed` or `failed`.
-
-## Request parameters
-
-| Location | Field | Type | Required | Description |
-|----------|-------|------|----------|-------------|
-| Path | `taskId` | string | Yes | The `task_id` returned by the create endpoint |
-| Query | `language` | string | No | Result language code, passed through to the music result query (for example, the lyrics language) |
-
-## Example
-
+<RequestExample>
 ```bash
 curl -X GET 'https://api.viraltok.ai/api/v1/audios/task_xxx' \
   -H 'Authorization: Bearer sk_xxx'
 ```
+</RequestExample>
+
+Query the status and result of a Suno music task. Use it for tasks created by [Music generation](/en/api-reference/music/create) and [Music actions](/en/api-reference/music/actions).
+
+Poll every 10 seconds until `status` is `completed` or `failed`.
 
 ## Response
 

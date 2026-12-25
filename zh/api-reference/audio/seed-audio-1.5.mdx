@@ -51,47 +51,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/audios' \
 | `text-reading` | 必填 | ≤ 300 字符 | 不支持传入图片、音频、视频 |
 | `omni-dubbing` | 可选 | ≤ 10,000 字符 | `image_urls`≤1、`audio_urls`≤6、`video_urls`≤1；`image_urls` 与 `audio_urls`/`video_urls` 互斥 |
 
-## 请求参数
-
-- **model**：必填，固定填 `seed-audio-1.5`。
-- **scenario**：必填，`text-reading`（文本朗读）或 `omni-dubbing`（多模态配音）。
-- **prompt**：必填，朗读文本或配音指令。
-- **voice_id**：`text-reading` 必填，`omni-dubbing` 可选（常用音色见下文）。
-- **image_urls**（别名 `images`）：仅 `omni-dubbing`，最多 1 张公网 HTTP(S) 图片 URL；与音视频互斥。
-- **audio_urls**（别名 `audios`）：仅 `omni-dubbing`，最多 6 条公网 HTTP(S) 音频 URL；与图片互斥。
-- **video_urls**（别名 `videos`）：仅 `omni-dubbing`，最多 1 条公网 HTTP(S) 视频 URL；与图片互斥，触发 `seed-audio-1.5-video` 计费档。
-- **callback_url**：可选，任务终态回调地址。
-
-## 请求示例
-
-### 文本朗读（`text-reading`）
-
-```bash
-curl -X POST https://api.viraltok.ai/api/v1/audios \
-  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "seed-audio-1.5",
-    "scenario": "text-reading",
-    "voice_id": "7595874585833116170",
-    "prompt": "大家好，欢迎体验 Seed Audio 1.5 高自然度语音合成服务。"
-  }'
-```
-
-### 多模态视频配音（`omni-dubbing`）
-
-```bash
-curl -X POST https://api.viraltok.ai/api/v1/audios \
-  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "seed-audio-1.5",
-    "scenario": "omni-dubbing",
-    "prompt": "请根据画面节奏配一段充满张力的悬疑旁白，并在转场处加入低沉的环境音效。",
-    "video_urls": ["https://example.com/scene.mp4"]
-  }'
-```
-
 ## 查询任务结果
 
 ```bash

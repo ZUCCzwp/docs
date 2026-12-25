@@ -3,6 +3,12 @@ title: '查询模型可用性状态'
 openapi: 'GET /api/v1/status'
 ---
 
+<RequestExample>
+```bash
+curl -X GET 'https://api.viraltok.ai/api/v1/status'
+```
+</RequestExample>
+
 返回 ViraltokAI OpenAPI 所有启用模型的**实时可用性状态**与**近 30 天每日成功率历史**。
 
 <Note>
@@ -31,34 +37,4 @@ GET https://api.viraltok.ai/api/v1/status
 | `sample_count` | integer | 近期统计样本数 |
 | `history` | array | 近 30 天每日统计（有历史数据时返回），每项包含 `date`（`YYYY-MM-DD`）、`success_rate`、`sample_count` |
 
-### 示例
-
-```bash
-curl -X GET 'https://api.viraltok.ai/api/v1/status'
-```
-
-响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "models": {
-      "seed-audio-1.5": {
-        "status": "operational",
-        "success_rate": 100,
-        "avg_duration": 6.2,
-        "sample_count": 12,
-        "history": [
-          {
-            "date": "2026-12-11",
-            "success_rate": 100,
-            "sample_count": 12
-          }
-        ]
-      }
-    }
-  }
-}
-```
+#

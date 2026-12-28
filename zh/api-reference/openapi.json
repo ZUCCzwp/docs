@@ -2513,17 +2513,7 @@
                       "edit",
                       "extend"
                     ],
-                    "description": "任务类型引导。seedance-2.5 / seedance2.5-dreamina（带参考素材时）与 happywan / happywan-prime 支持：auto 由模型判定；reference 参考生视频；edit 视频编辑；extend 视频延长（须含参考视频）。seedance-2.5 系列 edit 须含参考视频且 aspect_ratio=adaptive、duration=-1，extend 须 aspect_ratio=adaptive，首帧/首尾帧任务不要传。happywan / happywan-prime 的 extend 模式下 duration 表示新增片段时长，成片为新增片段；也可传别名 task_type（同时传入时优先 task_type）。"
-                  },
-                  "task_type": {
-                    "type": "string",
-                    "enum": [
-                      "auto",
-                      "reference",
-                      "edit",
-                      "extend"
-                    ],
-                    "description": "omni_reference_task_type 的别名（happywan / happywan-prime 支持 auto、reference、edit、extend；wan3.0-gl 支持 edit、extend）。在 POST /api/v1/videos 中同时传入 task_type 与 omni_reference_task_type 时优先使用 task_type。"
+                    "description": "任务类型引导。seedance-2.5 与 seedance2.5-dreamina 带参考素材时可用，把子任务校验提前到提交阶段。auto 由模型判定；reference 参考生视频；edit 视频编辑，须含参考视频且 aspect_ratio=adaptive、duration=-1；extend 视频延长，须含参考视频且 aspect_ratio=adaptive。首帧 / 首尾帧任务不要传。"
                   }
                 },
                 "example": {
@@ -2964,6 +2954,26 @@
                   "video_url": {
                     "type": "string",
                     "description": "单视频输入（超分、去字幕、翻译等）"
+                  },
+                  "omni_reference_task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "任务类型引导（视模型支持）。`happywan` / `happywan-prime` 与 `seedance-2.5` 系列支持：`auto`（默认）、`reference`、`edit`（视频编辑）、`extend`（视频延长，须传参考视频）。`happywan` 系列在 `extend` 模式下 `duration` 表示新增片段时长，成片为新增片段；也支持别名 `task_type`（同时传入时优先 `task_type`）。"
+                  },
+                  "task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "`omni_reference_task_type` 别名（`happywan` / `happywan-prime` 支持 `auto`、`reference`、`edit`、`extend`；`wan3.0-gl` 支持 `edit`、`extend`）。同时传入时优先使用 `task_type`。"
                   },
                   "generate_audio": {
                     "type": "boolean",

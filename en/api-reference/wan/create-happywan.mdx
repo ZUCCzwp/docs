@@ -26,6 +26,6 @@ Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video f
 
 The billing models are `happywan-480p`, `happywan-720p`, `happywan-1080p`, and `happywan-prime-480p`, `happywan-prime-720p`, `happywan-prime-1080p`. Check the console for each model's per-second rate.
 
-- **Prepayment:** Add the requested output duration to the sum of all reference video durations rounded to the nearest second, then multiply by the rate. Images and audio add no seconds. For example, a 5-second request with references of 2.25 and 2.42 seconds is prepaid for 10 seconds.
+- **Prepayment:** Add the requested output duration to the sum of all reference video durations rounded to the nearest second, then multiply by the rate. Images and audio add no seconds. For example, a 5-second request with references of 2.25 and 2.42 seconds is prepaid for 10 seconds. If a public reference video's duration cannot be probed, it falls back to 45 seconds per video for prepayment.
 - **Success:** A refund or additional charge applies based on actual billed seconds. The query response shows total billed seconds including reference video in `data.usage.duration` and the final amount in `data.cost`.
-- **Failure:** A failed generation returns the entire prepaid amount. Submission is rejected if a reference video duration cannot be read or falls outside the supported range.
+- **Failure:** A failed generation returns the entire prepaid amount. Submission is rejected if a reference video URL is not a public direct link or its probed duration falls outside 2–45 seconds.

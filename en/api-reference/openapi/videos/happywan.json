@@ -80,7 +80,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Up to 10 reference videos of 2–45 seconds each. Use direct, publicly accessible MP4 or MOV URLs"
+                    "description": "Up to 10 reference videos of 2–45 seconds each. Use direct, publicly accessible MP4 or MOV URLs. If a public video's duration cannot be probed, prepayment falls back to 45 seconds per video and settles based on actual billed seconds"
                   },
                   "audios": {
                     "type": "array",

@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create a Kling V3 video",
-        "description": "Create a Kling V3 video",
+        "description": "Supports text-to-video, first/last-frame image-to-video, multi-shot storyboarding (`multi_shot`), subject consistency (`element_list`), and synchronized native audio. Duration is 3–15s across `std`, `pro`, and `4k` tiers.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -44,401 +44,233 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
                 ],
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Public model ID. Routed by model to the matching video product."
-                  },
-                  "multi_shot": {
-                    "type": "boolean",
-                    "description": "**prompt**: Description of the video to generate. Required for single-shot generation. When `multi_shot` is `true` and `shot_type` is `customize`, provide shot descriptions in `multi_prompt`."
-                  },
-                  "shot_type": {
-                    "type": "boolean",
-                    "description": "**prompt**: Description of the video to generate. Required for single-shot generation. When `multi_shot` is `true` and `shot_type` is `customize`, provide shot descriptions in `multi_prompt`."
-                  },
-                  "multi_prompt": {
-                    "type": "boolean",
-                    "description": "**prompt**: Description of the video to generate. Required for single-shot generation. When `multi_shot` is `true` and `shot_type` is `customize`, provide shot descriptions in `multi_prompt`."
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "description": "**mode**: Quality tier: `std` (default), `pro`, or `4k`. You can also pass `720p`, `1080p`, or `4k` via `resolution`."
-                  },
-                  "ratio": {
-                    "type": "string",
-                    "description": "**aspect_ratio**: `16:9` (default), `9:16`, or `1:1` (`ratio` is an alias)."
-                  },
-                  "first_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**image_urls** / **images**: Optional, up to 2 images (image 1 is the first frame, image 2 is the last frame). `first_frame_image` and `last_frame_image` are also supported."
-                  },
-                  "last_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**image_urls** / **images**: Optional, up to 2 images (image 1 is the first frame, image 2 is the last frame). `first_frame_image` and `last_frame_image` are also supported."
-                  },
-                  "generate_audio": {
-                    "type": "boolean",
-                    "description": "**audio**: Boolean. Generate synchronized audio. Default `false` (`generate_audio` is an alias)."
+                    "description": "Use `kling-v3`, or a billing variant such as `kling-v3-std`, `kling-v3-pro`, `kling-v3-4k` (with optional `-audio` suffix)."
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "**multi_prompt**: Array of up to 6 custom shots. Each item includes `index` (contiguous starting at 1), `prompt`, and `duration`. The sum of shot durations must equal total `duration`."
+                    "description": "Scene description. Required in single-shot mode; optional when `multi_shot` is enabled with `shot_type: \"customize\"`."
+                  },
+                  "negative_prompt": {
+                    "type": "string",
+                    "description": "Optional description of elements or styles to avoid."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "std",
+                      "pro",
+                      "4k"
+                    ],
+                    "default": "std",
+                    "description": "Quality tier: `std` (default, 720p), `pro` (1080p), or `4k` (4K)."
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "720p",
+                      "1080p",
+                      "4k"
+                    ],
+                    "description": "Resolution alias when `mode` is omitted: `720p` → `std`, `1080p` → `pro`, `4k` → `4k`."
                   },
                   "duration": {
                     "type": "integer",
-                    "description": "**multi_prompt**: Array of up to 6 custom shots. Each item includes `index` (contiguous starting at 1), `prompt`, and `duration`. The sum of shot durations must equal total `duration`."
+                    "minimum": 3,
+                    "maximum": 15,
+                    "default": 5,
+                    "description": "Output video duration in seconds (3–15). Defaults to 5."
                   },
-                  "element_input_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**element_list**: Subject consistency list, up to 3 elements. Each item includes `name`, `description`, and `element_input_urls` (2–4 reference images). At least 1 image in `image_urls` is required when using `element_list`."
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ],
+                    "default": "16:9",
+                    "description": "Output aspect ratio: `16:9` (default), `9:16`, or `1:1`."
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ],
+                    "description": "Alias for `aspect_ratio` when `aspect_ratio` is omitted."
                   },
                   "image_urls": {
                     "type": "array",
+                    "maxItems": 2,
                     "items": {
                       "type": "string"
                     },
-                    "description": "**element_list**: Subject consistency list, up to 3 elements. Each item includes `name`, `description`, and `element_input_urls` (2–4 reference images). At least 1 image in `image_urls` is required when using `element_list`."
+                    "description": "Up to 2 public `http(s)` image URLs (1st = first frame, 2nd = last frame)."
+                  },
+                  "images": {
+                    "type": "array",
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Alias for `image_urls` (max 2 items)."
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "description": "Optional first frame image URL used when `image_urls` / `images` are omitted (`first_frame_image` is also accepted)."
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "description": "Optional last frame image URL used when `image_urls` / `images` are omitted (`last_frame_image` is also accepted)."
+                  },
+                  "audio": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to generate synchronized native audio. Defaults to `false`."
+                  },
+                  "generate_audio": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Alias for `audio` when `audio` is omitted."
+                  },
+                  "multi_shot": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable multi-shot storyboarding. Defaults to `false` and turns on automatically when `multi_prompt` is non-empty."
+                  },
+                  "shot_type": {
+                    "type": "string",
+                    "enum": [
+                      "customize",
+                      "intelligence"
+                    ],
+                    "description": "Storyboard mode when `multi_shot` is enabled: `customize` (explicit shots) or `intelligence` (automatic)."
+                  },
+                  "multi_prompt": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "description": "Custom shot list (1–6 shots) for `shot_type: \"customize\"`. The sum of shot `duration` values must equal the total `duration`.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "index",
+                        "prompt",
+                        "duration"
+                      ],
+                      "properties": {
+                        "index": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Shot sequence number starting at 1 and incrementing sequentially."
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "description": "Prompt describing this shot."
+                        },
+                        "duration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 15,
+                          "description": "Shot duration in seconds, between 1 and total `duration`."
+                        }
+                      }
+                    }
                   },
                   "element_list": {
                     "type": "array",
+                    "maxItems": 3,
+                    "description": "Subject consistency list (max 3 elements). Requires at least 1 image in `image_urls` / `images`.",
                     "items": {
-                      "type": "string"
-                    },
-                    "description": "**element_list**: Subject consistency list, up to 3 elements. Each item includes `name`, `description`, and `element_input_urls` (2–4 reference images). At least 1 image in `image_urls` is required when using `element_list`."
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "description",
+                        "element_input_urls"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Subject name."
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "Subject appearance description."
+                        },
+                        "element_input_urls": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "2–4 public `http(s)` reference image URLs for this subject."
+                        }
+                      }
+                    }
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to add a watermark to the output video. Defaults to `false`."
+                  },
+                  "nsfw_check": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to run content safety screening before submission. Defaults to `false`."
                   }
                 }
               },
               "examples": {
-                "midjourney_video": {
-                  "summary": "Midjourney image-to-video",
+                "t2v_audio": {
+                  "summary": "Text to video (with audio)",
                   "value": {
-                    "model": "midjourney-video-720p",
-                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": [
-                      "https://example.com/cat.png"
-                    ],
-                    "motion": "high",
-                    "batch_size": 1,
-                    "video_type": "vid_1.1_i2v_720"
-                  }
-                },
-                "default": {
-                  "summary": "Create digital human task",
-                  "value": {
-                    "model": "digitalHuman",
-                    "audio_url": "https://example.com/drive-audio.mp3",
-                    "video_url": "https://example.com/face-video.mp4",
-                    "model_version": 2
-                  }
-                },
-                "seedance20_sp_fast": {
-                  "summary": "Seedance 2.0 SP Fast without reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "A cloud drifts over a quiet harbor at dusk",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "seedance20_sp_fast_reference": {
-                  "summary": "Seedance 2.0 SP Fast with reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "Follow the camera motion in the reference video with evening lighting",
+                    "model": "kling-v3",
+                    "prompt": "Morning sunlight fills a vintage cafe as steam rises from pour-over coffee, slow tracking shot",
+                    "mode": "pro",
                     "duration": 5,
                     "aspect_ratio": "16:9",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
+                    "audio": true
+                  }
+                },
+                "i2v_flf": {
+                  "summary": "Image to video (first & last frame)",
+                  "value": {
+                    "model": "kling-v3",
+                    "prompt": "Smooth push-in as the subject turns and smiles",
+                    "mode": "std",
+                    "duration": 5,
+                    "image_urls": [
+                      "https://example.com/start.png",
+                      "https://example.com/end.png"
                     ]
                   }
                 },
-                "flux3_default": {
-                  "summary": "Flux 3 draft T2V",
+                "multi_shot": {
+                  "summary": "Custom multi-shot storyboard",
                   "value": {
-                    "model": "flux-3",
-                    "prompt": "A red panda walks along a mossy log",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "enhance": {
-                  "summary": "Flux 3 Enhance",
-                  "value": {
-                    "model": "flux-3",
-                    "duration": 5,
-                    "draft_cache_url": "https://example.com/draft-cache.bin"
-                  }
-                },
-                "magi2": {
-                  "summary": "Create a MAGI-2 video",
-                  "value": {
-                    "model": "magi-2",
-                    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
-                    "aspect_ratio": "16:9",
-                    "duration": 5,
-                    "generate_audio": true,
-                    "images": [
-                      "https://example.com/reference.jpg"
-                    ]
-                  }
-                },
-                "kling_default": {
-                  "summary": "Create Kling O3 task",
-                  "value": {
-                    "model": "kling-o3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 6,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "generate_audio": false
-                  }
-                },
-                "minimax_default": {
-                  "summary": "Create MiniMax H3 task",
-                  "value": {
-                    "model": "minimax-h3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "size": "2560x1440",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "gz": {
-                  "summary": "Create MiniMax H3 Official task with reference video",
-                  "value": {
-                    "model": "minimax-h3-gz",
-                    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "resolution": "768P",
-                    "reference_images": [
-                      "https://example.com/char.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/ref_motion.mp4"
-                    ]
-                  }
-                },
-                "h3-768p": {
-                  "summary": "Create MiniMax H3 768P task",
-                  "value": {
-                    "model": "minimax-h3-768p",
-                    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
-                    "duration": 6,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "/api/open-api/v1/muse/videos": {
-                  "summary": "/api/open-api/v1/muse/videos",
-                  "value": {
-                    "model": "muse-videos",
-                    "prompt": "Sunset waves on a beach, slow pan, keep natural ocean sound, no text",
-                    "aspect_ratio": "16:9",
+                    "model": "kling-v3",
+                    "mode": "pro",
                     "duration": 10,
-                    "resolution": "720p"
-                  }
-                },
-                "remove-subtitle_default": {
-                  "summary": "Create remove-subtitle task",
-                  "value": {
-                    "model": "video_remove_subtitle",
-                    "video_url": "https://example.com/input.mp4"
-                  }
-                },
-                "seedance25_default": {
-                  "summary": "Create Seedance 2.5 task",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
                     "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
+                    "multi_shot": true,
+                    "shot_type": "customize",
+                    "multi_prompt": [
+                      {
+                        "index": 1,
+                        "prompt": "Wide shot: smoke rising from a wooden cabin beneath snowy peaks",
+                        "duration": 5
+                      },
+                      {
+                        "index": 2,
+                        "prompt": "Close-up: firewood crackling in a warm hearth with rising embers",
+                        "duration": 5
+                      }
                     ]
-                  }
-                },
-                "omniEdit": {
-                  "summary": "Seedance 2.5 video edit (task type hint)",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "Add a flock of birds to the scene",
-                    "omni_reference_task_type": "edit",
-                    "aspect_ratio": "adaptive",
-                    "duration": -1,
-                    "resolution": "480p",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "super-resolution_default": {
-                  "summary": "Create super-resolution task",
-                  "value": {
-                    "model": "superResolution",
-                    "video_url": "https://example.com/input-low-resolution.mp4",
-                    "resolution": "1080p",
-                    "fps": "lowfps"
-                  }
-                },
-                "video-translate_default": {
-                  "summary": "Create video-translate task",
-                  "value": {
-                    "model": "video-translate-precision",
-                    "video_url": "https://example.com/input.mp4",
-                    "output_language": "zh",
-                    "enable_caption": true
-                  }
-                },
-                "wan_default": {
-                  "summary": "Create Wan 3.0 task",
-                  "value": {
-                    "model": "wan3.0",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "9:16",
-                    "resolution": "480P",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "wan_gz": {
-                  "summary": "Create Wan 3.0 Official task",
-                  "value": {
-                    "model": "wan3.0-gz",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "gl": {
-                  "summary": "Create Wan 3.0 Official Channel task",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "glEdit": {
-                  "summary": "Wan 3.0 Official Channel video edit",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "edit",
-                    "prompt": "Edit the video: change daytime to rain",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "glExtend": {
-                  "summary": "Wan 3.0 Official Channel video extend",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "extend",
-                    "prompt": "Extend the video forward while keeping motion continuity",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "prime": {
-                  "summary": "Create a Wan 3.0 Prime task",
-                  "value": {
-                    "model": "wan3.0-prime",
-                    "prompt": "Morning sea, mist lifting, cinematic push-in",
-                    "duration": 8,
-                    "aspect_ratio": "21:9",
-                    "resolution": "1080P",
-                    "generate_audio": false,
-                    "prompt_extend": true,
-                    "watermark": false
-                  }
-                },
-                "primeGl": {
-                  "summary": "Create Wan 3.0 Prime Official Channel task",
-                  "value": {
-                    "model": "wan3.0-prime-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "happywan": {
-                  "summary": "Create a Happy Wan video",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "geminiOmni12": {
-                  "summary": "Create a Gemini Omni 1.2 video",
-                  "value": {
-                    "model": "gemini-omni-1.2",
-                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
-                    "duration": 10,
-                    "resolution": "1080p",
-                    "aspect_ratio": "9:16"
                   }
                 }
               }
@@ -468,7 +300,7 @@
                     "summary": "Field validation failed",
                     "value": {
                       "code": 400,
-                      "msg": "seedance-2.5 的 prompt 不能为空"
+                      "msg": "kling-v3 的 prompt 不能为空"
                     }
                   },
                   "unsupported_model": {
@@ -550,14 +382,14 @@
                     "summary": "Model temporarily unavailable",
                     "value": {
                       "code": 503,
-                      "msg": "seedance-2.5 暂不可用"
+                      "msg": "kling-v3 暂不可用"
                     }
                   },
                   "capacity_limit": {
                     "summary": "Capacity limit reached",
                     "value": {
                       "code": 503,
-                      "msg": "渠道用量达到上限"
+                      "msg": "服务用量达到上限"
                     }
                   }
                 }
@@ -568,13 +400,18 @@
         "x-codeSamples": [
           {
             "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+            "label": "Text to video (with audio)",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"prompt\": \"Morning sunlight fills a vintage cafe as steam rises from pour-over coffee, slow tracking shot\",\n    \"mode\": \"pro\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"audio\": true\n  }'"
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+            "label": "Image to video (first & last frame)",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"prompt\": \"Smooth push-in as the subject turns and smiles\",\n    \"mode\": \"std\",\n    \"duration\": 5,\n    \"image_urls\": [\n      \"https://example.com/start.png\",\n      \"https://example.com/end.png\"\n    ]\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Custom multi-shot storyboard",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"mode\": \"pro\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"multi_shot\": true,\n    \"shot_type\": \"customize\",\n    \"multi_prompt\": [\n      {\n        \"index\": 1,\n        \"prompt\": \"Wide shot: smoke rising from a wooden cabin beneath snowy peaks\",\n        \"duration\": 5\n      },\n      {\n        \"index\": 2,\n        \"prompt\": \"Close-up: firewood crackling in a warm hearth with rising embers\",\n        \"duration\": 5\n      }\n    ]\n  }'"
           }
         ]
       }
@@ -588,19 +425,6 @@
       }
     },
     "schemas": {
-      "PlatformError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 401
-          },
-          "msg": {
-            "type": "string",
-            "example": "缺少API密钥"
-          }
-        }
-      },
       "VideoGenerationResponse": {
         "type": "object",
         "properties": {
@@ -634,6 +458,19 @@
                 "description": "Billed amount for this task (JimiCoin). Uses per-user custom unit price when configured in the console."
               }
             }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
           }
         }
       }

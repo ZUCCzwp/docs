@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create Gemini Omni 1.2 video",
-        "description": "Create Gemini Omni 1.2 video",
+        "description": "Supports text-to-video, first frame, first and last frame, multi-image reference, video edit, and extend. `prompt` is required in every mode. Resolutions `360p`/`720p`/`1080p`/`4k`, billed per second.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -50,427 +50,180 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Public model ID. Routed by model to the matching video product."
-                  },
-                  "first_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`first_frame_image` / `last_frame_image`: start and end frames. A last frame without a first frame fails. Do not send frames together with `image_urls`."
-                  },
-                  "last_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`first_frame_image` / `last_frame_image`: start and end frames. A last frame without a first frame fails. Do not send frames together with `image_urls`."
-                  },
-                  "image_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`first_frame_image` / `last_frame_image`: start and end frames. A last frame without a first frame fails. Do not send frames together with `image_urls`."
-                  },
-                  "image_with_roles": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`image_with_roles`: the same images with roles. `first_frame` and `last_frame` allow one image each. Any other role is a reference image."
-                  },
-                  "first_frame": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`image_with_roles`: the same images with roles. `first_frame` and `last_frame` allow one image each. Any other role is a reference image."
-                  },
-                  "last_frame": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`image_with_roles`: the same images with roles. `first_frame` and `last_frame` allow one image each. Any other role is a reference image."
-                  },
-                  "generation_type": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "`generation_type`: `frame`, `reference`, `edit`, or `extend`. With `frame` and a single `image_urls` entry, that image is the first frame."
-                  },
-                  "omni_reference_task_type": {
-                    "type": "string",
-                    "description": "`omni_reference_task_type`: `edit`, `extend`, `reference`, `text_to_video`, `image_to_video`, `reference_to_video`, or `auto`. Do not send it together with `generation_type`."
-                  },
-                  "text_to_video": {
-                    "type": "string",
-                    "description": "`omni_reference_task_type`: `edit`, `extend`, `reference`, `text_to_video`, `image_to_video`, `reference_to_video`, or `auto`. Do not send it together with `generation_type`."
-                  },
-                  "image_to_video": {
-                    "type": "string",
-                    "description": "`omni_reference_task_type`: `edit`, `extend`, `reference`, `text_to_video`, `image_to_video`, `reference_to_video`, or `auto`. Do not send it together with `generation_type`."
-                  },
-                  "reference_to_video": {
-                    "type": "string",
-                    "description": "`omni_reference_task_type`: `edit`, `extend`, `reference`, `text_to_video`, `image_to_video`, `reference_to_video`, or `auto`. Do not send it together with `generation_type`."
-                  },
-                  "video_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "A task type is required when you send `video_urls` or `extend_from_task_id`. `auto` is treated as edit. Prefer `edit` or `extend`."
-                  },
-                  "extend_from_task_id": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "A task type is required when you send `video_urls` or `extend_from_task_id`. `auto` is treated as edit. Prefer `edit` or `extend`."
-                  },
-                  "task_id": {
-                    "type": "string",
-                    "description": "`extend_from_task_id`: `task_id` of a completed Gemini Omni 1.2 task. The original video must be 15 seconds or shorter, and its length must be readable."
-                  },
-                  "system_prompt": {
-                    "type": "string",
-                    "description": "`system_prompt` / `negative_prompt`: system instruction and negative prompt. Do not send them in first-and-last-frame mode."
-                  },
-                  "negative_prompt": {
-                    "type": "string",
-                    "description": "`system_prompt` / `negative_prompt`: system instruction and negative prompt. Do not send them in first-and-last-frame mode."
-                  },
-                  "nsfw_check": {
-                    "type": "boolean",
-                    "description": "`nsfw_check`: whether to run a content check before submit. Defaults to `false`."
+                    "description": "`gemini-omni-1.2`, or a resolution billing variant (`gemini-omni-1.2-360p` / `720p` / `1080p` / `4k`)."
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "Text prompt (required for most models)"
+                    "description": "Text prompt. Required in every mode."
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 15,
+                    "default": 10,
+                    "description": "Duration in seconds: 3–15 (default 10) for text/first-frame/reference; 3–10 (default 10) for first-and-last-frame and extend. Do not pass in edit mode."
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 15,
+                    "description": "Alias for `duration`. If both `duration` and `seconds` are sent, they must be equal."
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "360p",
+                      "720p",
+                      "1080p",
+                      "4k"
+                    ],
+                    "default": "720p",
+                    "description": "Output resolution. Defaults to `720p`; `2160p` maps to `4k`."
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16"
+                    ],
+                    "default": "16:9",
+                    "description": "Output aspect ratio: `16:9` (default) or `9:16`. Takes precedence over `orientation`."
+                  },
+                  "orientation": {
+                    "type": "string",
+                    "enum": [
+                      "landscape",
+                      "portrait"
+                    ],
+                    "description": "Orientation fallback when `aspect_ratio` is omitted: `landscape` → `16:9`, `portrait` → `9:16`."
+                  },
+                  "image_urls": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Public reference image URLs (1–10). Do not combine with first/last frame fields, or pass in edit/extend mode."
+                  },
+                  "images": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Alias for `image_urls` when `image_urls` is omitted."
+                  },
+                  "first_frame_image": {
+                    "type": "string",
+                    "description": "First frame image URL (`first_frame_url` is also accepted). Do not combine with `image_urls`."
+                  },
+                  "last_frame_image": {
+                    "type": "string",
+                    "description": "Last frame image URL (`last_frame_url` is also accepted). Requires `first_frame_image`. First-and-last-frame mode limits duration to 3–10s and forbids `system_prompt` and `negative_prompt`."
+                  },
+                  "image_with_roles": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "description": "Images with explicit roles. `first_frame` and `last_frame` are capped at 1 each; other values are treated as reference images.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "url"
+                      ],
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "description": "Public `http(s)` image URL."
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "Optional: `first_frame`, `last_frame`, or any other value as a reference image."
+                        }
+                      }
+                    }
+                  },
+                  "generation_type": {
+                    "type": "string",
+                    "enum": [
+                      "frame",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "Simplified task type: `frame` (first frame), `reference`, `edit`, or `extend`. Do not pass together with `omni_reference_task_type`."
+                  },
+                  "omni_reference_task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "text_to_video",
+                      "image_to_video",
+                      "reference_to_video",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "Full task type selector. Required when `video_urls` or `extend_from_task_id` is sent (`auto` with video maps to `edit`). Do not pass together with `generation_type`."
+                  },
+                  "video_urls": {
+                    "type": "array",
+                    "maxItems": 1,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Up to 1 public `http(s)` video URL (max 15s, max 64MB). Mutually exclusive with `extend_from_task_id`. Do not send images in edit/extend modes."
+                  },
+                  "extend_from_task_id": {
+                    "type": "string",
+                    "description": "`task_id` of a completed Gemini Omni 1.2 task (source must be ≤15s with detectable duration). Mutually exclusive with `video_urls`."
+                  },
+                  "system_prompt": {
+                    "type": "string",
+                    "description": "System instruction. Not allowed in first-and-last-frame mode."
+                  },
+                  "negative_prompt": {
+                    "type": "string",
+                    "description": "Negative prompt. Not allowed in first-and-last-frame mode."
+                  },
+                  "nsfw_check": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to run content safety screening before submission. Defaults to `false`."
                   }
                 }
               },
               "examples": {
-                "midjourney_video": {
-                  "summary": "Midjourney image-to-video",
-                  "value": {
-                    "model": "midjourney-video-720p",
-                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": [
-                      "https://example.com/cat.png"
-                    ],
-                    "motion": "high",
-                    "batch_size": 1,
-                    "video_type": "vid_1.1_i2v_720"
-                  }
-                },
-                "default": {
-                  "summary": "Create digital human task",
-                  "value": {
-                    "model": "digitalHuman",
-                    "audio_url": "https://example.com/drive-audio.mp3",
-                    "video_url": "https://example.com/face-video.mp4",
-                    "model_version": 2
-                  }
-                },
-                "seedance20_sp_fast": {
-                  "summary": "Seedance 2.0 SP Fast without reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "A cloud drifts over a quiet harbor at dusk",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "seedance20_sp_fast_reference": {
-                  "summary": "Seedance 2.0 SP Fast with reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "Follow the camera motion in the reference video with evening lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "flux3_default": {
-                  "summary": "Flux 3 draft T2V",
-                  "value": {
-                    "model": "flux-3",
-                    "prompt": "A red panda walks along a mossy log",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "enhance": {
-                  "summary": "Flux 3 Enhance",
-                  "value": {
-                    "model": "flux-3",
-                    "duration": 5,
-                    "draft_cache_url": "https://example.com/draft-cache.bin"
-                  }
-                },
-                "magi2": {
-                  "summary": "Create a MAGI-2 video",
-                  "value": {
-                    "model": "magi-2",
-                    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
-                    "aspect_ratio": "16:9",
-                    "duration": 5,
-                    "generate_audio": true,
-                    "images": [
-                      "https://example.com/reference.jpg"
-                    ]
-                  }
-                },
-                "kling_default": {
-                  "summary": "Create Kling O3 task",
-                  "value": {
-                    "model": "kling-o3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 6,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "generate_audio": false
-                  }
-                },
-                "minimax_default": {
-                  "summary": "Create MiniMax H3 task",
-                  "value": {
-                    "model": "minimax-h3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "size": "2560x1440",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "gz": {
-                  "summary": "Create MiniMax H3 Official task with reference video",
-                  "value": {
-                    "model": "minimax-h3-gz",
-                    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "resolution": "768P",
-                    "reference_images": [
-                      "https://example.com/char.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/ref_motion.mp4"
-                    ]
-                  }
-                },
-                "h3-768p": {
-                  "summary": "Create MiniMax H3 768P task",
-                  "value": {
-                    "model": "minimax-h3-768p",
-                    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
-                    "duration": 6,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "/api/open-api/v1/muse/videos": {
-                  "summary": "/api/open-api/v1/muse/videos",
-                  "value": {
-                    "model": "muse-videos",
-                    "prompt": "Sunset waves on a beach, slow pan, keep natural ocean sound, no text",
-                    "aspect_ratio": "16:9",
-                    "duration": 10,
-                    "resolution": "720p"
-                  }
-                },
-                "remove-subtitle_default": {
-                  "summary": "Create remove-subtitle task",
-                  "value": {
-                    "model": "video_remove_subtitle",
-                    "video_url": "https://example.com/input.mp4"
-                  }
-                },
-                "seedance25_default": {
-                  "summary": "Create Seedance 2.5 task",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "omniEdit": {
-                  "summary": "Seedance 2.5 video edit (task type hint)",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "Add a flock of birds to the scene",
-                    "omni_reference_task_type": "edit",
-                    "aspect_ratio": "adaptive",
-                    "duration": -1,
-                    "resolution": "480p",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "super-resolution_default": {
-                  "summary": "Create super-resolution task",
-                  "value": {
-                    "model": "superResolution",
-                    "video_url": "https://example.com/input-low-resolution.mp4",
-                    "resolution": "1080p",
-                    "fps": "lowfps"
-                  }
-                },
-                "video-translate_default": {
-                  "summary": "Create video-translate task",
-                  "value": {
-                    "model": "video-translate-precision",
-                    "video_url": "https://example.com/input.mp4",
-                    "output_language": "zh",
-                    "enable_caption": true
-                  }
-                },
-                "wan_default": {
-                  "summary": "Create Wan 3.0 task",
-                  "value": {
-                    "model": "wan3.0",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "9:16",
-                    "resolution": "480P",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "wan_gz": {
-                  "summary": "Create Wan 3.0 Official task",
-                  "value": {
-                    "model": "wan3.0-gz",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "gl": {
-                  "summary": "Create Wan 3.0 Official Channel task",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "glEdit": {
-                  "summary": "Wan 3.0 Official Channel video edit",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "edit",
-                    "prompt": "Edit the video: change daytime to rain",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "glExtend": {
-                  "summary": "Wan 3.0 Official Channel video extend",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "extend",
-                    "prompt": "Extend the video forward while keeping motion continuity",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "prime": {
-                  "summary": "Create a Wan 3.0 Prime task",
-                  "value": {
-                    "model": "wan3.0-prime",
-                    "prompt": "Morning sea, mist lifting, cinematic push-in",
-                    "duration": 8,
-                    "aspect_ratio": "21:9",
-                    "resolution": "1080P",
-                    "generate_audio": false,
-                    "prompt_extend": true,
-                    "watermark": false
-                  }
-                },
-                "primeGl": {
-                  "summary": "Create Wan 3.0 Prime Official Channel task",
-                  "value": {
-                    "model": "wan3.0-prime-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "happywan": {
-                  "summary": "Create a Happy Wan video",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "geminiOmni12": {
-                  "summary": "Create a Gemini Omni 1.2 video",
+                "t2v": {
+                  "summary": "Text to video",
                   "value": {
                     "model": "gemini-omni-1.2",
                     "prompt": "Aerial shot over a misty mountain lake at sunrise.",
                     "duration": 10,
                     "resolution": "1080p",
                     "aspect_ratio": "9:16"
+                  }
+                },
+                "edit": {
+                  "summary": "Video edit (omit duration)",
+                  "value": {
+                    "model": "gemini-omni-1.2",
+                    "prompt": "Make the violin invisible. Keep everything else the same.",
+                    "video_urls": [
+                      "https://example.com/clip.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
+                  }
+                },
+                "extend": {
+                  "summary": "Video extend",
+                  "value": {
+                    "model": "gemini-omni-1.2",
+                    "prompt": "Continue the scene: the dancer bows.",
+                    "video_urls": [
+                      "https://example.com/clip.mp4"
+                    ],
+                    "omni_reference_task_type": "extend",
+                    "duration": 4
                   }
                 }
               }
@@ -500,7 +253,7 @@
                     "summary": "Field validation failed",
                     "value": {
                       "code": 400,
-                      "msg": "seedance-2.5 的 prompt 不能为空"
+                      "msg": "gemini-omni-1.2 的 prompt 不能为空"
                     }
                   },
                   "unsupported_model": {
@@ -582,14 +335,14 @@
                     "summary": "Model temporarily unavailable",
                     "value": {
                       "code": 503,
-                      "msg": "seedance-2.5 暂不可用"
+                      "msg": "gemini-omni-1.2 暂不可用"
                     }
                   },
                   "capacity_limit": {
                     "summary": "Capacity limit reached",
                     "value": {
                       "code": 503,
-                      "msg": "渠道用量达到上限"
+                      "msg": "服务用量达到上限"
                     }
                   }
                 }
@@ -600,13 +353,18 @@
         "x-codeSamples": [
           {
             "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+            "label": "Text to video",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"gemini-omni-1.2\",\n    \"prompt\": \"Aerial shot over a misty mountain lake at sunrise.\",\n    \"duration\": 10,\n    \"resolution\": \"1080p\",\n    \"aspect_ratio\": \"9:16\"\n  }'"
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+            "label": "Video edit",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"gemini-omni-1.2\",\n    \"prompt\": \"Make the violin invisible. Keep everything else the same.\",\n    \"video_urls\": [\n      \"https://example.com/clip.mp4\"\n    ],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Video extend",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"gemini-omni-1.2\",\n    \"prompt\": \"Continue the scene: the dancer bows.\",\n    \"video_urls\": [\n      \"https://example.com/clip.mp4\"\n    ],\n    \"omni_reference_task_type\": \"extend\",\n    \"duration\": 4\n  }'"
           }
         ]
       }
@@ -620,19 +378,6 @@
       }
     },
     "schemas": {
-      "PlatformError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 401
-          },
-          "msg": {
-            "type": "string",
-            "example": "缺少API密钥"
-          }
-        }
-      },
       "VideoGenerationResponse": {
         "type": "object",
         "properties": {
@@ -666,6 +411,19 @@
                 "description": "Billed amount for this task (JimiCoin). Uses per-user custom unit price when configured in the console."
               }
             }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
           }
         }
       }

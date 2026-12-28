@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create SD 2.6 / SD 2.6 Flash Video",
-        "description": "Create SD 2.6 / SD 2.6 Flash Video",
+        "description": "Create an SD 2.6 (`sd2.6`) or SD 2.6 Flash (`sd2.6-flash`) video generation task. Billed per second by resolution, automatically switching to the `-video-` rate tier when reference videos are provided.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -50,415 +50,163 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Public model ID. Routed by model to the matching video product."
+                    "description": "Public model ID: `sd2.6` or `sd2.6-flash` (`sd-2.6` / `sd-2.6-flash` normalize automatically; billing IDs such as `sd2.6-1080p` and `sd2.6-flash-720p` are also accepted)"
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "Text prompt (required for most models)"
+                    "description": "Text prompt for video generation"
                   },
                   "duration": {
                     "type": "integer",
-                    "description": "Duration in seconds (model-dependent)"
-                  },
-                  "aspect_ratio": {
-                    "type": "string",
-                    "description": "Preferred aspect ratio, e.g. 16:9, 9:16"
-                  },
-                  "ratio": {
-                    "type": "string",
-                    "description": "Alias of aspect_ratio"
-                  },
-                  "orientation": {
-                    "type": "string",
-                    "enum": [
-                      "landscape",
-                      "portrait"
-                    ],
-                    "description": "Alias of aspect_ratio (landscape→16:9, portrait→9:16)"
+                    "description": "Output duration in seconds: 4–30. Default 5",
+                    "minimum": 4,
+                    "maximum": 30,
+                    "default": 5
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "Resolution, e.g. 720p, 1080p"
+                    "description": "Output resolution tier: `sd2.6` supports `720p` (default), `1080p`, `4k`; `sd2.6-flash` supports `720p` (default), `1080p`. Must match if the model name includes a resolution tier",
+                    "enum": [
+                      "720p",
+                      "1080p",
+                      "4k"
+                    ],
+                    "default": "720p"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "description": "Output aspect ratio: `16:9` (default), `9:16`, `1:1`, `4:3`, `3:4`, or `21:9`. `adaptive` is only allowed with reference videos (excluding frame mode and `1080p`)",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1",
+                      "4:3",
+                      "3:4",
+                      "21:9",
+                      "adaptive"
+                    ],
+                    "default": "16:9"
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "Alias for `aspect_ratio`, used when `aspect_ratio` is omitted",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1",
+                      "4:3",
+                      "3:4",
+                      "21:9",
+                      "adaptive"
+                    ]
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "description": "First-frame image URL. Mutually exclusive with reference media"
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "description": "Last-frame image URL. Requires a first frame and is mutually exclusive with reference media"
                   },
                   "images": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "Reference image URLs (preferred)"
-                  },
-                  "image_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Alias of images"
+                    "description": "Reference image URLs. Up to 30 on `sd2.6` (max 50 total media); up to 10 on `sd2.6-flash` (max 20 total media)",
+                    "maxItems": 30
                   },
                   "reference_images": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "Alias of images"
+                    "description": "Alias for `images` with the same limits",
+                    "maxItems": 30
                   },
                   "videos": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "Reference video URLs"
+                    "description": "Reference video URLs. Up to 10 on `sd2.6`; up to 5 on `sd2.6-flash`. Non-empty lists switch billing to the `-video-` tier",
+                    "maxItems": 10
+                  },
+                  "reference_videos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Alias for `videos` with the same limits",
+                    "maxItems": 10
                   },
                   "audios": {
                     "type": "array",
                     "items": {
                       "type": "string"
                     },
-                    "description": "Reference audio URLs"
+                    "description": "Reference audio URLs. Up to 10 on `sd2.6`; up to 5 on `sd2.6-flash`",
+                    "maxItems": 10
                   },
-                  "first_frame_url": {
-                    "type": "string",
-                    "description": "First-frame image URL"
-                  },
-                  "last_frame_url": {
-                    "type": "string",
-                    "description": "Last-frame image URL"
-                  },
-                  "first_image": {
-                    "type": "string",
-                    "description": "Alias of first_frame_url"
-                  },
-                  "last_image": {
-                    "type": "string",
-                    "description": "Alias of last_frame_url"
-                  },
-                  "video_url": {
-                    "type": "string",
-                    "description": "Single video input (super-res, remove-subtitle, translate, …)"
+                  "reference_audios": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Alias for `audios` with the same limits",
+                    "maxItems": 10
                   },
                   "generate_audio": {
                     "type": "boolean",
-                    "description": "Generate audio when supported"
+                    "description": "Whether to generate synchronized audio"
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "description": "Whether to add a watermark. Default `false`",
+                    "default": false
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "description": "Output container format: `mp4` or `mov`",
+                    "enum": [
+                      "mp4",
+                      "mov"
+                    ]
+                  },
+                  "omni_reference_task_type": {
+                    "type": "string",
+                    "description": "Subtask hint for multimodal reference requests: `auto`, `reference`, `edit` (requires ≥1 reference video), or `extend` (requires ≥1 reference video)",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ]
                   }
                 }
               },
               "examples": {
-                "midjourney_video": {
-                  "summary": "Midjourney image-to-video",
+                "sd26_t2v": {
+                  "summary": "SD 2.6 text-to-video",
                   "value": {
-                    "model": "midjourney-video-720p",
-                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": [
-                      "https://example.com/cat.png"
-                    ],
-                    "motion": "high",
-                    "batch_size": 1,
-                    "video_type": "vid_1.1_i2v_720"
-                  }
-                },
-                "default": {
-                  "summary": "Create digital human task",
-                  "value": {
-                    "model": "digitalHuman",
-                    "audio_url": "https://example.com/drive-audio.mp3",
-                    "video_url": "https://example.com/face-video.mp4",
-                    "model_version": 2
-                  }
-                },
-                "seedance20_sp_fast": {
-                  "summary": "Seedance 2.0 SP Fast without reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "A cloud drifts over a quiet harbor at dusk",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "seedance20_sp_fast_reference": {
-                  "summary": "Seedance 2.0 SP Fast with reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "Follow the camera motion in the reference video with evening lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "flux3_default": {
-                  "summary": "Flux 3 draft T2V",
-                  "value": {
-                    "model": "flux-3",
-                    "prompt": "A red panda walks along a mossy log",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "enhance": {
-                  "summary": "Flux 3 Enhance",
-                  "value": {
-                    "model": "flux-3",
-                    "duration": 5,
-                    "draft_cache_url": "https://example.com/draft-cache.bin"
-                  }
-                },
-                "magi2": {
-                  "summary": "Create a MAGI-2 video",
-                  "value": {
-                    "model": "magi-2",
-                    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
-                    "aspect_ratio": "16:9",
-                    "duration": 5,
-                    "generate_audio": true,
-                    "images": [
-                      "https://example.com/reference.jpg"
-                    ]
-                  }
-                },
-                "kling_default": {
-                  "summary": "Create Kling O3 task",
-                  "value": {
-                    "model": "kling-o3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 6,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "generate_audio": false
-                  }
-                },
-                "minimax_default": {
-                  "summary": "Create MiniMax H3 task",
-                  "value": {
-                    "model": "minimax-h3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "size": "2560x1440",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "gz": {
-                  "summary": "Create MiniMax H3 Official task with reference video",
-                  "value": {
-                    "model": "minimax-h3-gz",
-                    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "resolution": "768P",
-                    "reference_images": [
-                      "https://example.com/char.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/ref_motion.mp4"
-                    ]
-                  }
-                },
-                "h3-768p": {
-                  "summary": "Create MiniMax H3 768P task",
-                  "value": {
-                    "model": "minimax-h3-768p",
+                    "model": "sd2.6",
                     "prompt": "A cinematic product shot with natural lighting and a slow push-in",
-                    "duration": 6,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "/api/open-api/v1/muse/videos": {
-                  "summary": "/api/open-api/v1/muse/videos",
-                  "value": {
-                    "model": "muse-videos",
-                    "prompt": "Sunset waves on a beach, slow pan, keep natural ocean sound, no text",
+                    "duration": 5,
                     "aspect_ratio": "16:9",
-                    "duration": 10,
                     "resolution": "720p"
                   }
                 },
-                "remove-subtitle_default": {
-                  "summary": "Create remove-subtitle task",
+                "sd26_flash_video_ref": {
+                  "summary": "SD 2.6 Flash with reference video",
                   "value": {
-                    "model": "video_remove_subtitle",
-                    "video_url": "https://example.com/input.mp4"
-                  }
-                },
-                "seedance25_default": {
-                  "summary": "Create Seedance 2.5 task",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "16:9",
+                    "model": "sd2.6-flash",
+                    "prompt": "Continue the camera motion from the reference video into a neon night street",
+                    "duration": 6,
+                    "aspect_ratio": "adaptive",
                     "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "omniEdit": {
-                  "summary": "Seedance 2.5 video edit (task type hint)",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "Add a flock of birds to the scene",
-                    "omni_reference_task_type": "edit",
-                    "aspect_ratio": "adaptive",
-                    "duration": -1,
-                    "resolution": "480p",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "super-resolution_default": {
-                  "summary": "Create super-resolution task",
-                  "value": {
-                    "model": "superResolution",
-                    "video_url": "https://example.com/input-low-resolution.mp4",
-                    "resolution": "1080p",
-                    "fps": "lowfps"
-                  }
-                },
-                "video-translate_default": {
-                  "summary": "Create video-translate task",
-                  "value": {
-                    "model": "video-translate-precision",
-                    "video_url": "https://example.com/input.mp4",
-                    "output_language": "zh",
-                    "enable_caption": true
-                  }
-                },
-                "wan_default": {
-                  "summary": "Create Wan 3.0 task",
-                  "value": {
-                    "model": "wan3.0",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "9:16",
-                    "resolution": "480P",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "wan_gz": {
-                  "summary": "Create Wan 3.0 Official task",
-                  "value": {
-                    "model": "wan3.0-gz",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "gl": {
-                  "summary": "Create Wan 3.0 Official Channel task",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "glEdit": {
-                  "summary": "Wan 3.0 Official Channel video edit",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "edit",
-                    "prompt": "Edit the video: change daytime to rain",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "glExtend": {
-                  "summary": "Wan 3.0 Official Channel video extend",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "extend",
-                    "prompt": "Extend the video forward while keeping motion continuity",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "prime": {
-                  "summary": "Create a Wan 3.0 Prime task",
-                  "value": {
-                    "model": "wan3.0-prime",
-                    "prompt": "Morning sea, mist lifting, cinematic push-in",
-                    "duration": 8,
-                    "aspect_ratio": "21:9",
-                    "resolution": "1080P",
-                    "generate_audio": false,
-                    "prompt_extend": true,
-                    "watermark": false
-                  }
-                },
-                "primeGl": {
-                  "summary": "Create Wan 3.0 Prime Official Channel task",
-                  "value": {
-                    "model": "wan3.0-prime-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "happywan": {
-                  "summary": "Create a Happy Wan video",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
                     "videos": [
                       "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "geminiOmni12": {
-                  "summary": "Create a Gemini Omni 1.2 video",
-                  "value": {
-                    "model": "gemini-omni-1.2",
-                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
-                    "duration": 10,
-                    "resolution": "1080p",
-                    "aspect_ratio": "9:16"
+                    ]
                   }
                 }
               }
@@ -488,7 +236,7 @@
                     "summary": "Field validation failed",
                     "value": {
                       "code": 400,
-                      "msg": "seedance-2.5 的 prompt 不能为空"
+                      "msg": "sd2.6 的 prompt 不能为空"
                     }
                   },
                   "unsupported_model": {
@@ -570,7 +318,7 @@
                     "summary": "Model temporarily unavailable",
                     "value": {
                       "code": 503,
-                      "msg": "seedance-2.5 暂不可用"
+                      "msg": "sd2.6 暂不可用"
                     }
                   },
                   "capacity_limit": {
@@ -588,13 +336,13 @@
         "x-codeSamples": [
           {
             "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+            "label": "SD 2.6 T2V",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"sd2.6\",\n    \"prompt\": \"A cinematic product shot with natural lighting and a slow push-in\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+            "label": "SD 2.6 Flash ref video",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"sd2.6-flash\",\n    \"prompt\": \"Continue the camera motion from the reference video into a neon night street\",\n    \"duration\": 6,\n    \"aspect_ratio\": \"adaptive\",\n    \"resolution\": \"720p\",\n    \"videos\": [\n      \"https://example.com/reference.mp4\"\n    ]\n  }'"
           }
         ]
       }
@@ -608,19 +356,6 @@
       }
     },
     "schemas": {
-      "PlatformError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 401
-          },
-          "msg": {
-            "type": "string",
-            "example": "缺少API密钥"
-          }
-        }
-      },
       "VideoGenerationResponse": {
         "type": "object",
         "properties": {
@@ -654,6 +389,19 @@
                 "description": "Billed amount for this task (JimiCoin). Uses per-user custom unit price when configured in the console."
               }
             }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
           }
         }
       }

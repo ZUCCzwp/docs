@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create video-translate task",
-        "description": "Create video-translate task",
+        "description": "Translate and dub a source video into a target language (max 8 minutes). Read `result.video_url` on completion, plus `result.caption_url` when captions are enabled.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -50,364 +50,254 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "`video-translate-precision` (default) or `video-translate-speed`"
+                    "enum": [
+                      "video-translate-precision",
+                      "video-translate-speed"
+                    ],
+                    "default": "video-translate-precision",
+                    "description": "Translation model: `video-translate-precision` (high precision, default) or `video-translate-speed` (fast)."
                   },
                   "video_url": {
                     "type": "string",
-                    "description": "Public URL of the source video"
+                    "description": "Public HTTP/HTTPS URL of the source video (max 480 seconds / 8 minutes)."
                   },
                   "output_language": {
                     "type": "string",
-                    "description": "Target language; see [Target languages](#target-languages-output_language) for the full enum"
+                    "enum": [
+                      "English",
+                      "Spanish",
+                      "French",
+                      "Hindi",
+                      "Italian",
+                      "German",
+                      "Polish",
+                      "Portuguese",
+                      "Chinese",
+                      "Japanese",
+                      "Dutch",
+                      "Turkish",
+                      "Korean",
+                      "Danish",
+                      "Arabic",
+                      "Romanian",
+                      "Mandarin",
+                      "Filipino",
+                      "Swedish",
+                      "Indonesian",
+                      "Ukrainian",
+                      "Greek",
+                      "Czech",
+                      "Bulgarian",
+                      "Malay",
+                      "Slovak",
+                      "Croatian",
+                      "Tamil",
+                      "Finnish",
+                      "Russian",
+                      "Afrikaans (South Africa)",
+                      "Albanian (Albania)",
+                      "Amharic (Ethiopia)",
+                      "Arabic (Algeria)",
+                      "Arabic (Bahrain)",
+                      "Arabic (Egypt)",
+                      "Arabic (Iraq)",
+                      "Arabic (Jordan)",
+                      "Arabic (Kuwait)",
+                      "Arabic (Lebanon)",
+                      "Arabic (Libya)",
+                      "Arabic (Morocco)",
+                      "Arabic (Oman)",
+                      "Arabic (Qatar)",
+                      "Arabic (Saudi Arabia)",
+                      "Arabic (Syria)",
+                      "Arabic (Tunisia)",
+                      "Arabic (United Arab Emirates)",
+                      "Arabic (Yemen)",
+                      "Armenian (Armenia)",
+                      "Azerbaijani (Latin, Azerbaijan)",
+                      "Bangla (Bangladesh)",
+                      "Basque",
+                      "Bengali (India)",
+                      "Bosnian (Bosnia and Herzegovina)",
+                      "Bulgarian (Bulgaria)",
+                      "Burmese (Myanmar)",
+                      "Catalan",
+                      "Chinese (Cantonese, Traditional)",
+                      "Chinese (Jilu Mandarin, Simplified)",
+                      "Chinese (Mandarin, Simplified)",
+                      "Chinese (Northeastern Mandarin, Simplified)",
+                      "Chinese (Southwestern Mandarin, Simplified)",
+                      "Chinese (Taiwanese Mandarin, Traditional)",
+                      "Chinese (Wu, Simplified)",
+                      "Chinese (Zhongyuan Mandarin Henan, Simplified)",
+                      "Chinese (Zhongyuan Mandarin Shaanxi, Simplified)",
+                      "Croatian (Croatia)",
+                      "Czech (Czechia)",
+                      "Danish (Denmark)",
+                      "Dutch (Belgium)",
+                      "Dutch (Netherlands)",
+                      "English (Australia)",
+                      "English (Canada)",
+                      "English (Hong Kong SAR)",
+                      "English (India)",
+                      "English (Ireland)",
+                      "English (Kenya)",
+                      "English (New Zealand)",
+                      "English (Nigeria)",
+                      "English (Philippines)",
+                      "English (Singapore)",
+                      "English (South Africa)",
+                      "English (Tanzania)",
+                      "English (UK)",
+                      "English (United States)",
+                      "Estonian (Estonia)",
+                      "Filipino (Philippines)",
+                      "Finnish (Finland)",
+                      "French (Belgium)",
+                      "French (Canada)",
+                      "French (France)",
+                      "French (Switzerland)",
+                      "Galician",
+                      "Georgian (Georgia)",
+                      "German (Austria)",
+                      "German (Germany)",
+                      "German (Switzerland)",
+                      "Greek (Greece)",
+                      "Gujarati (India)",
+                      "Hebrew (Israel)",
+                      "Hindi (India)",
+                      "Hungarian (Hungary)",
+                      "Icelandic (Iceland)",
+                      "Indonesian (Indonesia)",
+                      "Irish (Ireland)",
+                      "Italian (Italy)",
+                      "Japanese (Japan)",
+                      "Javanese (Latin, Indonesia)",
+                      "Kannada (India)",
+                      "Kazakh (Kazakhstan)",
+                      "Khmer (Cambodia)",
+                      "Korean (Korea)",
+                      "Lao (Laos)",
+                      "Latvian (Latvia)",
+                      "Lithuanian (Lithuania)",
+                      "Macedonian (North Macedonia)",
+                      "Malay (Malaysia)",
+                      "Malayalam (India)",
+                      "Maltese (Malta)",
+                      "Marathi (India)",
+                      "Mongolian (Mongolia)",
+                      "Nepali (Nepal)",
+                      "Norwegian Bokmål (Norway)",
+                      "Pashto (Afghanistan)",
+                      "Persian (Iran)",
+                      "Polish (Poland)",
+                      "Portuguese (Brazil)",
+                      "Portuguese (Portugal)",
+                      "Romanian (Romania)",
+                      "Russian (Russia)",
+                      "Serbian (Latin, Serbia)",
+                      "Sinhala (Sri Lanka)",
+                      "Slovak (Slovakia)",
+                      "Slovenian (Slovenia)",
+                      "Somali (Somalia)",
+                      "Spanish (Argentina)",
+                      "Spanish (Bolivia)",
+                      "Spanish (Chile)",
+                      "Spanish (Colombia)",
+                      "Spanish (Costa Rica)",
+                      "Spanish (Cuba)",
+                      "Spanish (Dominican Republic)",
+                      "Spanish (Ecuador)",
+                      "Spanish (El Salvador)",
+                      "Spanish (Equatorial Guinea)",
+                      "Spanish (Guatemala)",
+                      "Spanish (Honduras)",
+                      "Spanish (Mexico)",
+                      "Spanish (Nicaragua)",
+                      "Spanish (Panama)",
+                      "Spanish (Paraguay)",
+                      "Spanish (Peru)",
+                      "Spanish (Puerto Rico)",
+                      "Spanish (Spain)",
+                      "Spanish (United States)",
+                      "Spanish (Uruguay)",
+                      "Spanish (Venezuela)",
+                      "Sundanese (Indonesia)",
+                      "Swahili (Kenya)",
+                      "Swahili (Tanzania)",
+                      "Swedish (Sweden)",
+                      "Tamil (India)",
+                      "Tamil (Malaysia)",
+                      "Tamil (Singapore)",
+                      "Tamil (Sri Lanka)",
+                      "Telugu (India)",
+                      "Thai (Thailand)",
+                      "Turkish (Türkiye)",
+                      "Ukrainian (Ukraine)",
+                      "Urdu (India)",
+                      "Urdu (Pakistan)",
+                      "Uzbek (Latin, Uzbekistan)",
+                      "Vietnamese (Vietnam)",
+                      "Welsh (United Kingdom)",
+                      "Zulu (South Africa)",
+                      "English - Your Accent",
+                      "English - American Accent"
+                    ],
+                    "description": "Target language enum (178 values; see [Target languages](#target-languages-output_language)). Shorthand aliases such as `zh`, `en`, `ja`, `ko`, `es`, and `pt-br` are also normalized server-side."
                   },
                   "translate_audio_only": {
                     "type": "boolean",
-                    "description": "Translate the voice track only (no lip sync)"
+                    "description": "Translate the voice track only without altering lip movement."
                   },
                   "speaker_num": {
                     "type": "integer",
-                    "description": "Number of speakers (≥ 1)"
+                    "minimum": 1,
+                    "description": "Number of speakers (≥ 1)."
                   },
                   "enable_dynamic_duration": {
                     "type": "boolean",
-                    "description": "Stretch/shrink duration for speaking rate; default `true`"
+                    "default": true,
+                    "description": "Adjust output duration for the target speaking rate (default `true`)."
                   },
                   "srt_url": {
                     "type": "string",
-                    "description": "Public URL of a custom SRT file"
+                    "description": "Public HTTP/HTTPS URL of a custom SRT subtitle file."
                   },
                   "srt_role": {
                     "type": "string",
-                    "description": "`input` (source captions) or `output` (target captions)"
+                    "enum": [
+                      "input",
+                      "output"
+                    ],
+                    "description": "Role of `srt_url`: `input` (source captions) or `output` (target captions)."
                   },
                   "enable_caption": {
                     "type": "boolean",
-                    "description": "Generate an SRT; returned as `result.caption_url`"
+                    "description": "Generate a paired SRT file returned at `result.caption_url`."
                   },
                   "brand_glossary_id": {
                     "type": "string",
-                    "description": "Brand glossary ID for custom term translations"
+                    "description": "Brand glossary ID for custom term translations."
                   }
                 }
               },
               "examples": {
-                "midjourney_video": {
-                  "summary": "Midjourney image-to-video",
-                  "value": {
-                    "model": "midjourney-video-720p",
-                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": [
-                      "https://example.com/cat.png"
-                    ],
-                    "motion": "high",
-                    "batch_size": 1,
-                    "video_type": "vid_1.1_i2v_720"
-                  }
-                },
-                "default": {
-                  "summary": "Create digital human task",
-                  "value": {
-                    "model": "digitalHuman",
-                    "audio_url": "https://example.com/drive-audio.mp3",
-                    "video_url": "https://example.com/face-video.mp4",
-                    "model_version": 2
-                  }
-                },
-                "seedance20_sp_fast": {
-                  "summary": "Seedance 2.0 SP Fast without reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "A cloud drifts over a quiet harbor at dusk",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "seedance20_sp_fast_reference": {
-                  "summary": "Seedance 2.0 SP Fast with reference video",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "Follow the camera motion in the reference video with evening lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "flux3_default": {
-                  "summary": "Flux 3 draft T2V",
-                  "value": {
-                    "model": "flux-3",
-                    "prompt": "A red panda walks along a mossy log",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "enhance": {
-                  "summary": "Flux 3 Enhance",
-                  "value": {
-                    "model": "flux-3",
-                    "duration": 5,
-                    "draft_cache_url": "https://example.com/draft-cache.bin"
-                  }
-                },
-                "magi2": {
-                  "summary": "Create a MAGI-2 video",
-                  "value": {
-                    "model": "magi-2",
-                    "prompt": "A cinematic ocean wave at sunrise, highly detailed",
-                    "aspect_ratio": "16:9",
-                    "duration": 5,
-                    "generate_audio": true,
-                    "images": [
-                      "https://example.com/reference.jpg"
-                    ]
-                  }
-                },
-                "kling_default": {
-                  "summary": "Create Kling O3 task",
-                  "value": {
-                    "model": "kling-o3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 6,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "generate_audio": false
-                  }
-                },
-                "minimax_default": {
-                  "summary": "Create MiniMax H3 task",
-                  "value": {
-                    "model": "minimax-h3",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "size": "2560x1440",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "gz": {
-                  "summary": "Create MiniMax H3 Official task with reference video",
-                  "value": {
-                    "model": "minimax-h3-gz",
-                    "prompt": "A boy playing basketball on the beach at dusk, cinematic camera",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "resolution": "768P",
-                    "reference_images": [
-                      "https://example.com/char.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/ref_motion.mp4"
-                    ]
-                  }
-                },
-                "h3-768p": {
-                  "summary": "Create MiniMax H3 768P task",
-                  "value": {
-                    "model": "minimax-h3-768p",
-                    "prompt": "A cinematic product shot with natural lighting and a slow push-in",
-                    "duration": 6,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "/api/open-api/v1/muse/videos": {
-                  "summary": "/api/open-api/v1/muse/videos",
-                  "value": {
-                    "model": "muse-videos",
-                    "prompt": "Sunset waves on a beach, slow pan, keep natural ocean sound, no text",
-                    "aspect_ratio": "16:9",
-                    "duration": 10,
-                    "resolution": "720p"
-                  }
-                },
-                "remove-subtitle_default": {
-                  "summary": "Create remove-subtitle task",
-                  "value": {
-                    "model": "video_remove_subtitle",
-                    "video_url": "https://example.com/input.mp4"
-                  }
-                },
-                "seedance25_default": {
-                  "summary": "Create Seedance 2.5 task",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "omniEdit": {
-                  "summary": "Seedance 2.5 video edit (task type hint)",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "Add a flock of birds to the scene",
-                    "omni_reference_task_type": "edit",
-                    "aspect_ratio": "adaptive",
-                    "duration": -1,
-                    "resolution": "480p",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "super-resolution_default": {
-                  "summary": "Create super-resolution task",
-                  "value": {
-                    "model": "superResolution",
-                    "video_url": "https://example.com/input-low-resolution.mp4",
-                    "resolution": "1080p",
-                    "fps": "lowfps"
-                  }
-                },
-                "video-translate_default": {
-                  "summary": "Create video-translate task",
+                "precision": {
+                  "summary": "Precision translation",
                   "value": {
                     "model": "video-translate-precision",
                     "video_url": "https://example.com/input.mp4",
-                    "output_language": "zh",
+                    "output_language": "Chinese",
                     "enable_caption": true
                   }
                 },
-                "wan_default": {
-                  "summary": "Create Wan 3.0 task",
+                "speed": {
+                  "summary": "Speed translation",
                   "value": {
-                    "model": "wan3.0",
-                    "prompt": "A cinematic product shot with natural lighting",
-                    "duration": 4,
-                    "aspect_ratio": "9:16",
-                    "resolution": "480P",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "wan_gz": {
-                  "summary": "Create Wan 3.0 Official task",
-                  "value": {
-                    "model": "wan3.0-gz",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "gl": {
-                  "summary": "Create Wan 3.0 Official Channel task",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "glEdit": {
-                  "summary": "Wan 3.0 Official Channel video edit",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "edit",
-                    "prompt": "Edit the video: change daytime to rain",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "glExtend": {
-                  "summary": "Wan 3.0 Official Channel video extend",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "extend",
-                    "prompt": "Extend the video forward while keeping motion continuity",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "prime": {
-                  "summary": "Create a Wan 3.0 Prime task",
-                  "value": {
-                    "model": "wan3.0-prime",
-                    "prompt": "Morning sea, mist lifting, cinematic push-in",
-                    "duration": 8,
-                    "aspect_ratio": "21:9",
-                    "resolution": "1080P",
-                    "generate_audio": false,
-                    "prompt_extend": true,
-                    "watermark": false
-                  }
-                },
-                "primeGl": {
-                  "summary": "Create Wan 3.0 Prime Official Channel task",
-                  "value": {
-                    "model": "wan3.0-prime-gl",
-                    "prompt": "The person in 图1 runs along the beach, cinematic camera movement",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "happywan": {
-                  "summary": "Create a Happy Wan video",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "geminiOmni12": {
-                  "summary": "Create a Gemini Omni 1.2 video",
-                  "value": {
-                    "model": "gemini-omni-1.2",
-                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
-                    "duration": 10,
-                    "resolution": "1080p",
-                    "aspect_ratio": "9:16"
+                    "model": "video-translate-speed",
+                    "video_url": "https://example.com/input.mp4",
+                    "output_language": "English",
+                    "enable_dynamic_duration": true
                   }
                 }
               }
@@ -437,7 +327,7 @@
                     "summary": "Field validation failed",
                     "value": {
                       "code": 400,
-                      "msg": "seedance-2.5 的 prompt 不能为空"
+                      "msg": "output_language 不能为空"
                     }
                   },
                   "unsupported_model": {
@@ -519,7 +409,7 @@
                     "summary": "Model temporarily unavailable",
                     "value": {
                       "code": 503,
-                      "msg": "seedance-2.5 暂不可用"
+                      "msg": "视频翻译暂不可用"
                     }
                   },
                   "capacity_limit": {
@@ -537,13 +427,13 @@
         "x-codeSamples": [
           {
             "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+            "label": "Precision",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer sk_xxx\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"video-translate-precision\",\n    \"video_url\": \"https://example.com/input.mp4\",\n    \"output_language\": \"Chinese\",\n    \"enable_caption\": true\n  }'"
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+            "label": "Speed",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer sk_xxx\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"video-translate-speed\",\n    \"video_url\": \"https://example.com/input.mp4\",\n    \"output_language\": \"English\",\n    \"enable_dynamic_duration\": true\n  }'"
           }
         ]
       }
@@ -557,19 +447,6 @@
       }
     },
     "schemas": {
-      "PlatformError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 401
-          },
-          "msg": {
-            "type": "string",
-            "example": "缺少API密钥"
-          }
-        }
-      },
       "VideoGenerationResponse": {
         "type": "object",
         "properties": {
@@ -603,6 +480,19 @@
                 "description": "Billed amount for this task (JimiCoin). Uses per-user custom unit price when configured in the console."
               }
             }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
           }
         }
       }

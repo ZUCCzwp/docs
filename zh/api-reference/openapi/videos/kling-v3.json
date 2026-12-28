@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "创建 Kling V3 视频",
-        "description": "创建 Kling V3 视频",
+        "description": "支持文生视频、首尾帧图生视频、多镜头分镜（`multi_shot`）、主体一致性控制（`element_list`）以及原生音频生成。时长 3–15 秒，档位支持 `std`、`pro`、`4k`。",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -44,401 +44,233 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
                 ],
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "公开模型 ID。按 model 路由到对应视频产品。"
-                  },
-                  "multi_shot": {
-                    "type": "string",
-                    "description": "**prompt**：描述要生成的画面内容。单镜头模式必填；开启 `multi_shot` 且 `shot_type` 为 `customize` 时，由 `multi_prompt` 提供分镜描述。"
-                  },
-                  "shot_type": {
-                    "type": "string",
-                    "description": "**prompt**：描述要生成的画面内容。单镜头模式必填；开启 `multi_shot` 且 `shot_type` 为 `customize` 时，由 `multi_prompt` 提供分镜描述。"
-                  },
-                  "multi_prompt": {
-                    "type": "string",
-                    "description": "**prompt**：描述要生成的画面内容。单镜头模式必填；开启 `multi_shot` 且 `shot_type` 为 `customize` 时，由 `multi_prompt` 提供分镜描述。"
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "description": "**mode**：画质档位，支持 `std`（默认）、`pro`、`4k`。也兼容通过 `resolution` 传入 `720p`、`1080p`、`4k`。"
-                  },
-                  "ratio": {
-                    "type": "string",
-                    "description": "**aspect_ratio**：画面比例，支持 `16:9`（默认）、`9:16`、`1:1`（`ratio` 为别名）。"
-                  },
-                  "first_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**image_urls** / **images**：可选，最多 2 张图片（第 1 张为首帧，第 2 张为尾帧）；也支持使用 `first_frame_image` 与 `last_frame_image`。"
-                  },
-                  "last_frame_image": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**image_urls** / **images**：可选，最多 2 张图片（第 1 张为首帧，第 2 张为尾帧）；也支持使用 `first_frame_image` 与 `last_frame_image`。"
-                  },
-                  "generate_audio": {
-                    "type": "boolean",
-                    "description": "**audio**：布尔值，是否生成同步音频，默认 `false`（`generate_audio` 为别名）。"
+                    "description": "固定为 `kling-v3`；也支持直接传计费型号（如 `kling-v3-std`、`kling-v3-pro`、`kling-v3-4k` 及带 `-audio` 后缀变体）。"
                   },
                   "prompt": {
                     "type": "string",
-                    "description": "**multi_prompt**：自定义分镜数组，最多 6 个镜头。每项包含 `index`（从 1 开始连续递增）、`prompt`（镜头描述）和 `duration`（镜头秒数）；所有分镜 `duration` 之和须等于总 `duration`。"
+                    "description": "画面描述文本。单镜头模式必填；开启 `multi_shot` 且 `shot_type` 为 `customize` 时，可由 `multi_prompt` 提供分镜描述。"
+                  },
+                  "negative_prompt": {
+                    "type": "string",
+                    "description": "可选，不希望出现在视频中的元素或风格描述。"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "std",
+                      "pro",
+                      "4k"
+                    ],
+                    "default": "std",
+                    "description": "画质档位：`std`（默认，720p）、`pro`（1080p）或 `4k`（4K）。"
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "720p",
+                      "1080p",
+                      "4k"
+                    ],
+                    "description": "`mode` 为空时的分辨率别名：`720p` → `std`、`1080p` → `pro`、`4k` → `4k`。"
                   },
                   "duration": {
                     "type": "integer",
-                    "description": "**multi_prompt**：自定义分镜数组，最多 6 个镜头。每项包含 `index`（从 1 开始连续递增）、`prompt`（镜头描述）和 `duration`（镜头秒数）；所有分镜 `duration` 之和须等于总 `duration`。"
+                    "minimum": 3,
+                    "maximum": 15,
+                    "default": 5,
+                    "description": "输出视频时长（秒），范围 3–15，默认 5。"
                   },
-                  "element_input_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**element_list**：主体一致性列表，最多 3 个主体。每项包含 `name`、`description` 和 `element_input_urls`（2–4 张主体参考图）。使用 `element_list` 时须同时传入至少 1 张 `image_urls`。"
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ],
+                    "default": "16:9",
+                    "description": "输出画幅比例，支持 `16:9`（默认）、`9:16`、`1:1`。"
                   },
-                  "element_list": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "**element_list**：主体一致性列表，最多 3 个主体。每项包含 `name`、`description` 和 `element_input_urls`（2–4 张主体参考图）。使用 `element_list` 时须同时传入至少 1 张 `image_urls`。"
+                  "ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ],
+                    "description": "`aspect_ratio` 为空时的别名。"
                   },
                   "image_urls": {
                     "type": "array",
+                    "maxItems": 2,
                     "items": {
                       "type": "string"
                     },
-                    "description": "**element_list**：主体一致性列表，最多 3 个主体。每项包含 `name`、`description` 和 `element_input_urls`（2–4 张主体参考图）。使用 `element_list` 时须同时传入至少 1 张 `image_urls`。"
+                    "description": "首尾帧图片公网 URL，最多 2 张（第 1 张为首帧，第 2 张为尾帧）。"
+                  },
+                  "images": {
+                    "type": "array",
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "`image_urls` 的兼容别名，最多 2 张。"
+                  },
+                  "first_frame_url": {
+                    "type": "string",
+                    "description": "首帧图片公网 URL，在未传 `image_urls` / `images` 时生效（也兼容 `first_frame_image`）。"
+                  },
+                  "last_frame_url": {
+                    "type": "string",
+                    "description": "尾帧图片公网 URL，在未传 `image_urls` / `images` 时生效（也兼容 `last_frame_image`）。"
+                  },
+                  "audio": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否生成同步原生音频，默认 `false`。"
+                  },
+                  "generate_audio": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "`audio` 为空时的兼容别名。"
+                  },
+                  "multi_shot": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否开启多镜头分镜，默认 `false`。传入非空 `multi_prompt` 时自动启用。"
+                  },
+                  "shot_type": {
+                    "type": "string",
+                    "enum": [
+                      "customize",
+                      "intelligence"
+                    ],
+                    "description": "开启 `multi_shot` 时的分镜模式：`customize`（自定义分镜）或 `intelligence`（智能分镜）。"
+                  },
+                  "multi_prompt": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "description": "自定义分镜数组，1–6 个镜头。所有镜头 `duration` 之和必须等于总 `duration`。",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "index",
+                        "prompt",
+                        "duration"
+                      ],
+                      "properties": {
+                        "index": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "分镜序号，须从 1 开始连续递增。"
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "description": "该镜头的画面描述。"
+                        },
+                        "duration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 15,
+                          "description": "该镜头时长（秒），范围 1 至总 `duration`。"
+                        }
+                      }
+                    }
+                  },
+                  "element_list": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "description": "主体一致性列表，最多 3 个主体。使用时必须同时通过 `image_urls` / `images` 传入至少 1 张图片。",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "description",
+                        "element_input_urls"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "主体名称。"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "主体外观或特征描述。"
+                        },
+                        "element_input_urls": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "2–4 张主体参考图公网 URL。"
+                        }
+                      }
+                    }
+                  },
+                  "watermark": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否在输出视频中添加水印，默认 `false`。"
+                  },
+                  "nsfw_check": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "是否在提交前执行内容安全检查，默认 `false`。"
                   }
                 }
               },
               "examples": {
-                "midjourney_video": {
-                  "summary": "Midjourney 图生视频",
+                "t2v_audio": {
+                  "summary": "文生视频（含音频）",
                   "value": {
-                    "model": "midjourney-video-720p",
-                    "prompt": "the cat slowly turns its head to the camera, gentle breeze",
-                    "images": [
-                      "https://example.com/cat.png"
-                    ],
-                    "motion": "high",
-                    "batch_size": 1,
-                    "video_type": "vid_1.1_i2v_720"
-                  }
-                },
-                "default": {
-                  "summary": "创建数字人任务",
-                  "value": {
-                    "model": "digitalHuman",
-                    "audio_url": "https://example.com/drive-audio.mp3",
-                    "video_url": "https://example.com/face-video.mp4",
-                    "model_version": 2
-                  }
-                },
-                "seedance20_sp_fast": {
-                  "summary": "Seedance 2.0 SP Fast 无参考视频",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "一朵云缓缓飘过傍晚的港口",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "seedance20_sp_fast_reference": {
-                  "summary": "Seedance 2.0 SP Fast 有参考视频",
-                  "value": {
-                    "model": "sd2-sp-fast",
-                    "prompt": "沿用参考视频的运镜，改为傍晚光线",
+                    "model": "kling-v3",
+                    "prompt": "清晨阳光洒进复古咖啡馆，手冲咖啡冒出细腻热气，镜头缓慢横移",
+                    "mode": "pro",
                     "duration": 5,
                     "aspect_ratio": "16:9",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
+                    "audio": true
+                  }
+                },
+                "i2v_flf": {
+                  "summary": "首尾帧图生视频",
+                  "value": {
+                    "model": "kling-v3",
+                    "prompt": "镜头平滑推进，人物转身微笑",
+                    "mode": "std",
+                    "duration": 5,
+                    "image_urls": [
+                      "https://example.com/start.png",
+                      "https://example.com/end.png"
                     ]
                   }
                 },
-                "flux3_default": {
-                  "summary": "Flux 3 文生草稿",
+                "multi_shot": {
+                  "summary": "自定义多镜头分镜",
                   "value": {
-                    "model": "flux-3",
-                    "prompt": "一只小熊猫在苔藓圆木上行走",
-                    "duration": 5,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "enhance": {
-                  "summary": "Flux 3 草稿增强",
-                  "value": {
-                    "model": "flux-3",
-                    "duration": 5,
-                    "draft_cache_url": "https://example.com/draft-cache.bin"
-                  }
-                },
-                "magi2": {
-                  "summary": "创建 MAGI-2 视频",
-                  "value": {
-                    "model": "magi-2",
-                    "prompt": "日出时的电影感海浪，细节丰富",
-                    "aspect_ratio": "16:9",
-                    "duration": 5,
-                    "generate_audio": true,
-                    "images": [
-                      "https://example.com/reference.jpg"
-                    ]
-                  }
-                },
-                "kling_default": {
-                  "summary": "创建 Kling O3 任务",
-                  "value": {
-                    "model": "kling-o3",
-                    "prompt": "电影感产品展示，自然光",
-                    "duration": 6,
-                    "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "generate_audio": false
-                  }
-                },
-                "minimax_default": {
-                  "summary": "创建 MiniMax H3 任务",
-                  "value": {
-                    "model": "minimax-h3",
-                    "prompt": "电影感产品展示，自然光",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "size": "2560x1440",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "gz": {
-                  "summary": "创建 MiniMax H3官转任务（含参考视频）",
-                  "value": {
-                    "model": "minimax-h3-gz",
-                    "prompt": "一个男孩在海边打篮球，黄昏，海浪拍岸，电影感运镜",
-                    "duration": 5,
-                    "aspect_ratio": "16:9",
-                    "resolution": "768P",
-                    "reference_images": [
-                      "https://example.com/char.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/ref_motion.mp4"
-                    ]
-                  }
-                },
-                "h3-768p": {
-                  "summary": "创建 MiniMax H3 768P 任务",
-                  "value": {
-                    "model": "minimax-h3-768p",
-                    "prompt": "电影感产品展示，自然光，缓慢推镜",
-                    "duration": 6,
-                    "aspect_ratio": "16:9"
-                  }
-                },
-                "/api/open-api/v1/muse/videos": {
-                  "summary": "/api/open-api/v1/muse/videos",
-                  "value": {
-                    "model": "muse-videos",
-                    "prompt": "日落时海浪轻拍沙滩，镜头缓慢平移，保留自然海浪声，无文字",
-                    "aspect_ratio": "16:9",
+                    "model": "kling-v3",
+                    "mode": "pro",
                     "duration": 10,
-                    "resolution": "720p"
-                  }
-                },
-                "remove-subtitle_default": {
-                  "summary": "创建去字幕任务",
-                  "value": {
-                    "model": "video_remove_subtitle",
-                    "video_url": "https://example.com/input.mp4"
-                  }
-                },
-                "seedance25_default": {
-                  "summary": "创建 Seedance 2.5 任务",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "电影感产品展示，自然光",
-                    "duration": 4,
                     "aspect_ratio": "16:9",
-                    "resolution": "720p",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
+                    "multi_shot": true,
+                    "shot_type": "customize",
+                    "multi_prompt": [
+                      {
+                        "index": 1,
+                        "prompt": "远景：雪山脚下的木屋升起炊烟",
+                        "duration": 5
+                      },
+                      {
+                        "index": 2,
+                        "prompt": "特写：壁炉中木柴噼啪燃烧，火星升腾",
+                        "duration": 5
+                      }
                     ]
-                  }
-                },
-                "omniEdit": {
-                  "summary": "Seedance 2.5 视频编辑（任务类型引导）",
-                  "value": {
-                    "model": "seedance-2.5",
-                    "prompt": "给画面加一群飞鸟",
-                    "omni_reference_task_type": "edit",
-                    "aspect_ratio": "adaptive",
-                    "duration": -1,
-                    "resolution": "480p",
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ]
-                  }
-                },
-                "super-resolution_default": {
-                  "summary": "创建超分任务",
-                  "value": {
-                    "model": "superResolution",
-                    "video_url": "https://example.com/input-low-resolution.mp4",
-                    "resolution": "1080p",
-                    "fps": "lowfps"
-                  }
-                },
-                "video-translate_default": {
-                  "summary": "创建视频翻译任务",
-                  "value": {
-                    "model": "video-translate-precision",
-                    "video_url": "https://example.com/input.mp4",
-                    "output_language": "zh",
-                    "enable_caption": true
-                  }
-                },
-                "wan_default": {
-                  "summary": "创建 Wan 3.0 任务",
-                  "value": {
-                    "model": "wan3.0",
-                    "prompt": "电影感产品展示，自然光",
-                    "duration": 4,
-                    "aspect_ratio": "9:16",
-                    "resolution": "480P",
-                    "reference_images": [
-                      "https://example.com/reference.png"
-                    ],
-                    "reference_videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "reference_audios": [
-                      "https://example.com/reference.mp3"
-                    ]
-                  }
-                },
-                "wan_gz": {
-                  "summary": "创建 Wan 3.0官转任务",
-                  "value": {
-                    "model": "wan3.0-gz",
-                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "gl": {
-                  "summary": "创建 Wan 3.0官链任务",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "glEdit": {
-                  "summary": "Wan 3.0官链视频编辑",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "edit",
-                    "prompt": "编辑视频，把白天场景换成雨天",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "glExtend": {
-                  "summary": "Wan 3.0官链视频延长",
-                  "value": {
-                    "model": "wan3.0-gl",
-                    "task_type": "extend",
-                    "prompt": "向后延长视频，保持运镜与主体连贯",
-                    "duration": -1,
-                    "aspect_ratio": "adaptive",
-                    "resolution": "720P",
-                    "reference_videos": [
-                      "https://example.com/input.mp4"
-                    ]
-                  }
-                },
-                "prime": {
-                  "summary": "创建 Wan 3.0 Prime 任务",
-                  "value": {
-                    "model": "wan3.0-prime",
-                    "prompt": "清晨海面，薄雾缓缓散开，电影感推镜",
-                    "duration": 8,
-                    "aspect_ratio": "21:9",
-                    "resolution": "1080P",
-                    "generate_audio": false,
-                    "prompt_extend": true,
-                    "watermark": false
-                  }
-                },
-                "primeGl": {
-                  "summary": "创建 Wan 3.0 Prime官链任务",
-                  "value": {
-                    "model": "wan3.0-prime-gl",
-                    "prompt": "图1 中的人物在海边奔跑，电影感运镜",
-                    "duration": 5,
-                    "aspect_ratio": "9:16",
-                    "resolution": "720P",
-                    "reference_images": [
-                      "https://example.com/person.png"
-                    ]
-                  }
-                },
-                "happywan": {
-                  "summary": "创建 Happy Wan 视频",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "geminiOmni12": {
-                  "summary": "创建 Gemini Omni 1.2 视频",
-                  "value": {
-                    "model": "gemini-omni-1.2",
-                    "prompt": "Aerial shot over a misty mountain lake at sunrise.",
-                    "duration": 10,
-                    "resolution": "1080p",
-                    "aspect_ratio": "9:16"
                   }
                 }
               }
@@ -468,7 +300,7 @@
                     "summary": "字段校验失败",
                     "value": {
                       "code": 400,
-                      "msg": "seedance-2.5 的 prompt 不能为空"
+                      "msg": "kling-v3 的 prompt 不能为空"
                     }
                   },
                   "unsupported_model": {
@@ -550,14 +382,14 @@
                     "summary": "模型暂不可用",
                     "value": {
                       "code": 503,
-                      "msg": "seedance-2.5 暂不可用"
+                      "msg": "kling-v3 暂不可用"
                     }
                   },
                   "capacity_limit": {
-                    "summary": "渠道用量达到上限",
+                    "summary": "服务用量达到上限",
                     "value": {
                       "code": 503,
-                      "msg": "渠道用量达到上限"
+                      "msg": "服务用量达到上限"
                     }
                   }
                 }
@@ -568,13 +400,18 @@
         "x-codeSamples": [
           {
             "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"一只猫在阳光下走动\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
+            "label": "文生视频（含音频）",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"prompt\": \"清晨阳光洒进复古咖啡馆，手冲咖啡冒出细腻热气，镜头缓慢横移\",\n    \"mode\": \"pro\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"audio\": true\n  }'"
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"延续@视频1的运镜，逐渐拉远展示海岸线\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+            "label": "首尾帧图生视频",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"prompt\": \"镜头平滑推进，人物转身微笑\",\n    \"mode\": \"std\",\n    \"duration\": 5,\n    \"image_urls\": [\n      \"https://example.com/start.png\",\n      \"https://example.com/end.png\"\n    ]\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "自定义多镜头分镜",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"kling-v3\",\n    \"mode\": \"pro\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"multi_shot\": true,\n    \"shot_type\": \"customize\",\n    \"multi_prompt\": [\n      {\n        \"index\": 1,\n        \"prompt\": \"远景：雪山脚下的木屋升起炊烟\",\n        \"duration\": 5\n      },\n      {\n        \"index\": 2,\n        \"prompt\": \"特写：壁炉中木柴噼啪燃烧，火星升腾\",\n        \"duration\": 5\n      }\n    ]\n  }'"
           }
         ]
       }
@@ -588,19 +425,6 @@
       }
     },
     "schemas": {
-      "PlatformError": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 401
-          },
-          "msg": {
-            "type": "string",
-            "example": "缺少API密钥"
-          }
-        }
-      },
       "VideoGenerationResponse": {
         "type": "object",
         "properties": {
@@ -634,6 +458,19 @@
                 "description": "本次任务扣费金额（吉米币）。若控制台配置了用户定制单价，则按定制价计费。"
               }
             }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
           }
         }
       }

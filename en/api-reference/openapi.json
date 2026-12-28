@@ -2513,7 +2513,17 @@
                       "edit",
                       "extend"
                     ],
-                    "description": "Task type hint for seedance-2.5 and seedance2.5-dreamina when reference material is sent. Moves subtask validation to submission time. auto lets the model decide; reference generates a new video from references; edit requires a reference video plus aspect_ratio=adaptive and duration=-1; extend requires a reference video plus aspect_ratio=adaptive. Do not send it for first-frame or first-and-last-frame tasks."
+                    "description": "Task type hint supported by seedance-2.5 / seedance2.5-dreamina (with references) and happywan / happywan-prime. auto lets the model decide; reference generates from references; edit edits a reference video; extend extends a reference video (reference video required). For seedance-2.5 series, edit requires aspect_ratio=adaptive and duration=-1, extend requires aspect_ratio=adaptive, and do not send it for first-frame/first-and-last-frame tasks. For happywan / happywan-prime, duration in extend mode is the new segment length and the output is the new segment; alias task_type is also accepted on POST /api/v1/videos and takes precedence if both are set."
+                  },
+                  "task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "Alias of omni_reference_task_type (happywan / happywan-prime accept auto, reference, edit, extend; wan3.0-gl accepts edit, extend). Takes precedence over omni_reference_task_type if both are sent on POST /api/v1/videos."
                   }
                 },
                 "example": {
@@ -3145,7 +3155,7 @@
                   }
                 },
                 "happywan": {
-                  "summary": "Create a Happy Wan video",
+                  "summary": "Create a Happy Wan video extend task",
                   "value": {
                     "model": "happywan",
                     "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
@@ -3156,6 +3166,20 @@
                       "https://example.com/reference.mp4"
                     ],
                     "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "Create a Happy Wan video edit task",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
                   }
                 },
                 "geminiOmni12": {
@@ -3300,8 +3324,13 @@
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
+            "label": "Happy Wan Extend",
             "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan Edit",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }
@@ -9685,10 +9714,12 @@
           "task_type": {
             "type": "string",
             "enum": [
+              "auto",
+              "reference",
               "edit",
               "extend"
             ],
-            "description": "wan3.0-gl only: edit requires a reference video, aspect_ratio=adaptive, and duration=-1; extend requires a reference video and aspect_ratio=adaptive (duration=-1 or total length 2–30)."
+            "description": "wan3.0-gl accepts edit (requires reference video, aspect_ratio=adaptive, duration=-1) and extend (requires reference video, aspect_ratio=adaptive, duration=-1 or total length 2–30). happywan / happywan-prime accept auto, reference, edit, extend (extend requires a reference video; duration is the new segment length). The legacy endpoint only accepts this field; use POST /api/v1/videos to pass omni_reference_task_type."
           },
           "aspect_ratio": {
             "type": "string",

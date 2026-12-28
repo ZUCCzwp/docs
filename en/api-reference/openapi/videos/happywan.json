@@ -99,10 +99,22 @@
                   },
                   "omni_reference_task_type": {
                     "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
                     "description": "`auto` (default), `reference`, `edit` (video editing), or `extend` (video extension). Extend requires a reference video; `duration` is the new segment length and the output is the new segment. On `POST /api/v1/videos`, `task_type` is also accepted and takes precedence if both are set"
                   },
                   "task_type": {
                     "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
                     "description": "Alias of `omni_reference_task_type` (`auto`, `reference`, `edit`, `extend`). The legacy `POST /api/open-api/v1/wan/videos` endpoint only accepts this field"
                   },
                   "generate_audio": {
@@ -120,6 +132,34 @@
                 }
               },
               "examples": {
+                "happywan": {
+                  "summary": "Create a Happy Wan video extend task",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "Create a Happy Wan video edit task",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
+                  }
+                },
                 "midjourney_video": {
                   "summary": "Midjourney image-to-video",
                   "value": {
@@ -415,34 +455,6 @@
                     ]
                   }
                 },
-                "happywan": {
-                  "summary": "Create a Happy Wan video extend task",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "happywan_edit": {
-                  "summary": "Create a Happy Wan video edit task",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "edit"
-                  }
-                },
                 "geminiOmni12": {
                   "summary": "Create a Gemini Omni 1.2 video",
                   "value": {
@@ -578,11 +590,6 @@
           }
         },
         "x-codeSamples": [
-          {
-            "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"A cat walking in sunlight\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
-          },
           {
             "lang": "bash",
             "label": "Happy Wan Extend",

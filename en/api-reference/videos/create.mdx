@@ -46,6 +46,7 @@ See each model page for product-specific fields (Seedance, Kling, Wan, Veo, Grok
 | `first_frame_url` | string | No | First-frame image URL |
 | `last_frame_url` | string | No | Last-frame image URL |
 | `video_url` | string | No | Single video input (super-res, remove-subtitle, translate, …) |
+| `omni_reference_task_type` | string | No | Task mode (`auto` / `reference` / `edit` / `extend`, model-dependent); models such as `happywan` also accept `task_type` |
 | `generate_audio` | bool | No | Generate audio when supported |
 
 Legacy field aliases still accepted: `ratio` / `orientation` / `size` (→ `aspect_ratio`), `image_urls` / `reference_images` (→ `images`), `first_image` / `first_frame_image` (→ `first_frame_url`), etc.

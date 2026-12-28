@@ -2513,7 +2513,17 @@
                       "edit",
                       "extend"
                     ],
-                    "description": "任务类型引导。seedance-2.5 与 seedance2.5-dreamina 带参考素材时可用，把子任务校验提前到提交阶段。auto 由模型判定；reference 参考生视频；edit 视频编辑，须含参考视频且 aspect_ratio=adaptive、duration=-1；extend 视频延长，须含参考视频且 aspect_ratio=adaptive。首帧 / 首尾帧任务不要传。"
+                    "description": "任务类型引导。seedance-2.5 / seedance2.5-dreamina（带参考素材时）与 happywan / happywan-prime 支持：auto 由模型判定；reference 参考生视频；edit 视频编辑；extend 视频延长（须含参考视频）。seedance-2.5 系列 edit 须含参考视频且 aspect_ratio=adaptive、duration=-1，extend 须 aspect_ratio=adaptive，首帧/首尾帧任务不要传。happywan / happywan-prime 的 extend 模式下 duration 表示新增片段时长，成片为新增片段；也可传别名 task_type（同时传入时优先 task_type）。"
+                  },
+                  "task_type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
+                    "description": "omni_reference_task_type 的别名（happywan / happywan-prime 支持 auto、reference、edit、extend；wan3.0-gl 支持 edit、extend）。在 POST /api/v1/videos 中同时传入 task_type 与 omni_reference_task_type 时优先使用 task_type。"
                   }
                 },
                 "example": {
@@ -3258,7 +3268,7 @@
                   }
                 },
                 "happywan": {
-                  "summary": "创建 Happy Wan 视频",
+                  "summary": "创建 Happy Wan 视频延长任务",
                   "value": {
                     "model": "happywan",
                     "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
@@ -3269,6 +3279,20 @@
                       "https://example.com/reference.mp4"
                     ],
                     "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "创建 Happy Wan 视频编辑任务",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
                   }
                 },
                 "geminiOmni12": {
@@ -3413,8 +3437,13 @@
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
+            "label": "Happy Wan Extend",
             "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"延续@视频1的运镜，逐渐拉远展示海岸线\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan Edit",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }
@@ -9969,10 +9998,12 @@
           "task_type": {
             "type": "string",
             "enum": [
+              "auto",
+              "reference",
               "edit",
               "extend"
             ],
-            "description": "仅 wan3.0-gl：edit 视频编辑（须参考视频、aspect_ratio=adaptive、duration=-1）；extend 视频延长（须参考视频、aspect_ratio=adaptive；duration=-1 或总时长 2–30）。"
+            "description": "wan3.0-gl：支持 edit（须参考视频、aspect_ratio=adaptive、duration=-1）与 extend（须参考视频、aspect_ratio=adaptive；duration=-1 或总时长 2–30）。happywan / happywan-prime：支持 auto、reference、edit、extend（extend 须参考视频，duration 为新增片段时长）；兼容入口仅接收此字段，如需传 omni_reference_task_type 请使用 POST /api/v1/videos。"
           },
           "aspect_ratio": {
             "type": "string",

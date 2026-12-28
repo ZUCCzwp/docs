@@ -46,6 +46,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 | `first_frame_url` | string | 否 | 首帧图 URL |
 | `last_frame_url` | string | 否 | 尾帧图 URL |
 | `video_url` | string | 否 | 单视频输入（超分、去字幕、翻译等） |
+| `omni_reference_task_type` | string | 否 | 任务类型（`auto` / `reference` / `edit` / `extend`，视模型支持）；`happywan` 等也支持别名 `task_type` |
 | `generate_audio` | bool | 否 | 是否生成音频（视模型） |
 
 仍接受旧字段别名：`ratio` / `orientation` / `size`（→ `aspect_ratio`），`image_urls` / `reference_images`（→ `images`），`first_image` / `first_frame_image`（→ `first_frame_url`）等。

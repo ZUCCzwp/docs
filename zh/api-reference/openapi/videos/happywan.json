@@ -99,10 +99,22 @@
                   },
                   "omni_reference_task_type": {
                     "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
                     "description": "`auto`（默认）、`reference`、`edit`（视频编辑）、`extend`（视频延长）。延长须提供参考视频，`duration` 表示新增片段时长，成片为新增片段。`POST /api/v1/videos` 中也可传 `task_type`（同时传入时优先 `task_type`）"
                   },
                   "task_type": {
                     "type": "string",
+                    "enum": [
+                      "auto",
+                      "reference",
+                      "edit",
+                      "extend"
+                    ],
                     "description": "`omni_reference_task_type` 的别名，支持 `auto`、`reference`、`edit`、`extend`；兼容入口 `POST /api/open-api/v1/wan/videos` 仅接收此字段"
                   },
                   "generate_audio": {
@@ -120,6 +132,34 @@
                 }
               },
               "examples": {
+                "happywan": {
+                  "summary": "创建 Happy Wan 视频延长任务",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "创建 Happy Wan 视频编辑任务",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
+                  }
+                },
                 "midjourney_video": {
                   "summary": "Midjourney 图生视频",
                   "value": {
@@ -415,34 +455,6 @@
                     ]
                   }
                 },
-                "happywan": {
-                  "summary": "创建 Happy Wan 视频延长任务",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "extend"
-                  }
-                },
-                "happywan_edit": {
-                  "summary": "创建 Happy Wan 视频编辑任务",
-                  "value": {
-                    "model": "happywan",
-                    "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
-                    "resolution": "720p",
-                    "duration": 5,
-                    "aspect_ratio": "adaptive",
-                    "videos": [
-                      "https://example.com/reference.mp4"
-                    ],
-                    "omni_reference_task_type": "edit"
-                  }
-                },
                 "geminiOmni12": {
                   "summary": "创建 Gemini Omni 1.2 视频",
                   "value": {
@@ -578,11 +590,6 @@
           }
         },
         "x-codeSamples": [
-          {
-            "lang": "bash",
-            "label": "curl",
-            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/videos \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"seedance-2.5\",\n  \"prompt\": \"一只猫在阳光下走动\",\n  \"duration\": 5,\n  \"aspect_ratio\": \"16:9\"\n}'"
-          },
           {
             "lang": "bash",
             "label": "Happy Wan Extend",

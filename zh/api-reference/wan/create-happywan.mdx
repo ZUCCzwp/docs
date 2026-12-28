@@ -4,7 +4,7 @@ openapi: 'zh/api-reference/openapi/videos/happywan.json POST /api/v1/videos'
 ---
 
 <RequestExample>
-```bash 请求示例
+```bash 视频延长
 curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H "Authorization: Bearer $JIMMYAI_API_KEY" \
   -H 'Content-Type: application/json' \
@@ -18,9 +18,42 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
     "omni_reference_task_type": "extend"
   }'
 ```
+
+```bash 视频编辑
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "adaptive",
+    "videos": ["https://example.com/reference.mp4"],
+    "omni_reference_task_type": "edit"
+  }'
+```
 </RequestExample>
 
-将 `model` 设为 `happywan` 或 `happywan-prime`（优速版），可使用提示词、首尾帧或图像、视频、音频参考素材生成视频。提交后获取 `data.task_id`，并通过[查询视频任务](/zh/api-reference/common/query)轮询。任务完成后从 `data.result.video_url` 获取成片。
+将 `model` 设为 `happywan` 或 `happywan-prime`（优速版），可使用提示词、首尾帧或图像、视频、音频参考素材生成视频，也支持视频编辑与视频延长。提交后获取 `data.task_id`，并通过[查询视频任务](/zh/api-reference/common/query)轮询。任务完成后从 `data.result.video_url` 获取成片。
+
+<Note>
+**备注（兼容路径）**：旧接口 `POST /api/open-api/v1/wan/videos` 仍可调用，行为与 `POST /api/v1/videos` 相同；该兼容入口仅接收 `task_type`（不接收 `omni_reference_task_type`）。新接入请优先使用统一入口。
+</Note>
+
+## 生成模式
+
+可通过 `omni_reference_task_type`（在 `POST /api/v1/videos` 中也可传别名 `task_type`，同时传入时优先使用 `task_type`）指定参考任务类型：
+
+| 模式 | 传参 | 说明 |
+|------|------|------|
+| 文生视频 | 仅 `prompt` | 时长 4–45 秒（默认 5 秒），无参考视频时画幅默认 `16:9` |
+| 首帧 / 首尾帧生视频 | `first_frame_url`（可选加 `last_frame_url`） | 尾帧须搭配首帧，不可与参考图/视频/音频混用 |
+| 自动 / 参考生视频 | `omni_reference_task_type: "auto"`（默认）或 `"reference"` + 参考素材 | 最多 50 张参考图、10 段参考视频、10 段参考音频；参考音频须搭配参考图或参考视频 |
+| 视频编辑 | `omni_reference_task_type: "edit"` + `videos` + `prompt` | 基于参考视频与提示词描述的修改意图进行编辑 |
+| 视频延长 | `omni_reference_task_type: "extend"` + `videos` + `prompt` | 必须传入参考视频；`duration` 表示新增片段时长，成片为延长后的新增片段 |
+
+带参考视频时，`aspect_ratio` 可传 `adaptive`（省略时跟随参考视频）；无参考视频时不可传 `adaptive`。
 
 ## 计费
 

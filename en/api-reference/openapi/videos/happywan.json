@@ -99,7 +99,11 @@
                   },
                   "omni_reference_task_type": {
                     "type": "string",
-                    "description": "`auto` (default), `reference`, `edit`, or `extend`. Extend requires a reference video and returns the new segment"
+                    "description": "`auto` (default), `reference`, `edit` (video editing), or `extend` (video extension). Extend requires a reference video; `duration` is the new segment length and the output is the new segment. On `POST /api/v1/videos`, `task_type` is also accepted and takes precedence if both are set"
+                  },
+                  "task_type": {
+                    "type": "string",
+                    "description": "Alias of `omni_reference_task_type` (`auto`, `reference`, `edit`, `extend`). The legacy `POST /api/open-api/v1/wan/videos` endpoint only accepts this field"
                   },
                   "generate_audio": {
                     "type": "boolean",
@@ -412,7 +416,7 @@
                   }
                 },
                 "happywan": {
-                  "summary": "Create a Happy Wan video",
+                  "summary": "Create a Happy Wan video extend task",
                   "value": {
                     "model": "happywan",
                     "prompt": "Continue the camera motion from @视频1 and pull back to reveal the coastline",
@@ -423,6 +427,20 @@
                       "https://example.com/reference.mp4"
                     ],
                     "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "Create a Happy Wan video edit task",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
                   }
                 },
                 "geminiOmni12": {
@@ -567,8 +585,13 @@
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
+            "label": "Happy Wan Extend",
             "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Continue the camera motion from @视频1 and pull back to reveal the coastline\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan Edit",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }

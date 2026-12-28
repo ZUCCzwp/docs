@@ -99,7 +99,11 @@
                   },
                   "omni_reference_task_type": {
                     "type": "string",
-                    "description": "`auto`（默认）、`reference`、`edit`、`extend`。延长须提供参考视频，成片为新增片段"
+                    "description": "`auto`（默认）、`reference`、`edit`（视频编辑）、`extend`（视频延长）。延长须提供参考视频，`duration` 表示新增片段时长，成片为新增片段。`POST /api/v1/videos` 中也可传 `task_type`（同时传入时优先 `task_type`）"
+                  },
+                  "task_type": {
+                    "type": "string",
+                    "description": "`omni_reference_task_type` 的别名，支持 `auto`、`reference`、`edit`、`extend`；兼容入口 `POST /api/open-api/v1/wan/videos` 仅接收此字段"
                   },
                   "generate_audio": {
                     "type": "boolean",
@@ -412,7 +416,7 @@
                   }
                 },
                 "happywan": {
-                  "summary": "创建 Happy Wan 视频",
+                  "summary": "创建 Happy Wan 视频延长任务",
                   "value": {
                     "model": "happywan",
                     "prompt": "延续@视频1的运镜，逐渐拉远展示海岸线",
@@ -423,6 +427,20 @@
                       "https://example.com/reference.mp4"
                     ],
                     "omni_reference_task_type": "extend"
+                  }
+                },
+                "happywan_edit": {
+                  "summary": "创建 Happy Wan 视频编辑任务",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
+                    "resolution": "720p",
+                    "duration": 5,
+                    "aspect_ratio": "adaptive",
+                    "videos": [
+                      "https://example.com/reference.mp4"
+                    ],
+                    "omni_reference_task_type": "edit"
                   }
                 },
                 "geminiOmni12": {
@@ -567,8 +585,13 @@
           },
           {
             "lang": "bash",
-            "label": "Happy Wan",
+            "label": "Happy Wan Extend",
             "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"延续@视频1的运镜，逐渐拉远展示海岸线\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"extend\"\n  }'"
+          },
+          {
+            "lang": "bash",
+            "label": "Happy Wan Edit",
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }

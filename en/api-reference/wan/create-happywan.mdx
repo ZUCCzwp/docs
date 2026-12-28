@@ -4,7 +4,7 @@ openapi: 'en/api-reference/openapi/videos/happywan.json POST /api/v1/videos'
 ---
 
 <RequestExample>
-```bash Request example
+```bash Video extend
 curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
   -H "Authorization: Bearer $JIMMYAI_API_KEY" \
   -H 'Content-Type: application/json' \
@@ -18,9 +18,42 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
     "omni_reference_task_type": "extend"
   }'
 ```
+
+```bash Video edit
+curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
+  -H "Authorization: Bearer $JIMMYAI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "adaptive",
+    "videos": ["https://example.com/reference.mp4"],
+    "omni_reference_task_type": "edit"
+  }'
+```
 </RequestExample>
 
-Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video from a prompt, first and last frames, or image, video, and audio references. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
+Set `model` to `happywan` or `happywan-prime` (fast variant) to generate video from a prompt, first and last frames, or image, video, and audio references, as well as video editing and extension. Save `data.task_id` after submission and [poll the video task](/en/api-reference/common/query). When it completes, retrieve the video from `data.result.video_url`.
+
+<Note>
+**Note (compatibility)**: The legacy endpoint `POST /api/open-api/v1/wan/videos` still works and behaves like `POST /api/v1/videos`, except it only accepts `task_type` (not `omni_reference_task_type`). Prefer the unified endpoint for new integrations.
+</Note>
+
+## Generation modes
+
+Use `omni_reference_task_type` (on `POST /api/v1/videos`, the alias `task_type` is also accepted and takes precedence if both are set) to specify the reference task mode:
+
+| Mode | Parameters | Notes |
+|------|------------|-------|
+| Text-to-video | `prompt` only | Duration 4–45s (default 5s). Default `aspect_ratio` is `16:9` without reference video |
+| First / first-and-last frame | `first_frame_url` (optional `last_frame_url`) | `last_frame_url` requires `first_frame_url`. Cannot be mixed with reference images, videos, or audio |
+| Auto / reference | `omni_reference_task_type: "auto"` (default) or `"reference"` with references | Up to 50 images, 10 videos, and 10 audio clips. Audio references require an image or video reference |
+| Video edit | `omni_reference_task_type: "edit"` + `videos` + `prompt` | Edit the reference video according to your prompt instructions |
+| Video extend | `omni_reference_task_type: "extend"` + `videos` + `prompt` | Requires a reference video. `duration` is the length of the new segment, and the output is the newly extended segment |
+
+You can set `aspect_ratio` to `adaptive` only when a reference video is provided (omitting it also matches the reference video).
 
 ## Billing
 

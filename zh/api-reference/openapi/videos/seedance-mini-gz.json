@@ -573,6 +573,57 @@
         "type": "http",
         "scheme": "bearer"
       }
+    },
+    "schemas": {
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
+          }
+        }
+      },
+      "VideoGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "20000"
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "cost": {
+                "type": "number",
+                "format": "double",
+                "description": "本次任务扣费金额（吉米币）。若控制台配置了用户定制单价，则按定制价计费。"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

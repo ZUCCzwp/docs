@@ -27,7 +27,7 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
     "model": "happywan",
     "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
     "resolution": "720p",
-    "duration": 5,
+    "duration": -1,
     "aspect_ratio": "adaptive",
     "videos": ["https://example.com/reference.mp4"],
     "omni_reference_task_type": "edit"
@@ -50,15 +50,15 @@ Use `omni_reference_task_type` (on `POST /api/v1/videos`, the alias `task_type` 
 | Text-to-video | `prompt` only | Duration 4–45s (default 5s). Default `aspect_ratio` is `16:9` without reference video |
 | First / first-and-last frame | `first_frame_url` (optional `last_frame_url`) | `last_frame_url` requires `first_frame_url`. Cannot be mixed with reference images, videos, or audio |
 | Auto / reference | `omni_reference_task_type: "auto"` (default) or `"reference"` with references | Up to 50 images, 10 videos, and 10 audio clips. Audio references require an image or video reference |
-| Video edit | `omni_reference_task_type: "edit"` + `videos` + `prompt` | Edit the reference video according to your prompt instructions |
+| Video edit | `omni_reference_task_type: "edit"` + `videos` + `prompt` | Edit the reference video according to your prompt instructions; `duration: -1` auto-matches the first reference video |
 | Video extend | `omni_reference_task_type: "extend"` + `videos` + `prompt` | Requires a reference video. `duration` is the length of the new segment, and the output is the newly extended segment |
 
-You can set `aspect_ratio` to `adaptive` only when a reference video is provided (omitting it also matches the reference video).
+When a reference video is provided, you can set `aspect_ratio` to `adaptive` (omitting it also matches the reference video) and `duration` to `-1` to auto-match the first reference video's duration. Without a reference video, neither `adaptive` nor `duration: -1` is allowed.
 
 ## Billing
 
 The billing models are `happywan-480p`, `happywan-720p`, `happywan-1080p`, and `happywan-prime-480p`, `happywan-prime-720p`, `happywan-prime-1080p`. Check the console for each model's per-second rate.
 
-- **Prepayment:** Add the requested output duration to the sum of all reference video durations rounded to the nearest second, then multiply by the rate. Images and audio add no seconds. For example, a 5-second request with references of 2.25 and 2.42 seconds is prepaid for 10 seconds. If a public reference video's duration cannot be probed, it falls back to 45 seconds per video for prepayment.
+- **Prepayment:** Add the requested output duration to the sum of all reference video durations rounded to the nearest second, then multiply by the rate. Images and audio add no seconds. For example, a 5-second request with references of 2.25 and 2.42 seconds is prepaid for 10 seconds. When `duration` is `-1`, the prepaid output duration uses the first reference video's rounded probed duration (falling back to 45 seconds if probing fails), plus the sum of all reference video durations. If a public reference video's duration cannot be probed, it falls back to 45 seconds per video for prepayment.
 - **Success:** A refund or additional charge applies based on actual billed seconds. The query response shows total billed seconds including reference video in `data.usage.duration` and the final amount in `data.cost`.
 - **Failure:** A failed generation returns the entire prepaid amount. Submission is rejected if a reference video URL is not a public direct link or its probed duration falls outside 2–45 seconds.

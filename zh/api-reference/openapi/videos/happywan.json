@@ -58,7 +58,9 @@
                   },
                   "duration": {
                     "type": "integer",
-                    "description": "输出秒数，4–45，默认 5。延长模式下表示新增片段时长"
+                    "minimum": -1,
+                    "maximum": 45,
+                    "description": "输出秒数：4–45 的整数（默认 5），或传 `-1` 自动匹配首段参考视频时长（须提供参考视频；预扣按首段参考视频时长估算，完成后按实际计费秒数多退少补）。延长模式下表示新增片段时长"
                   },
                   "resolution": {
                     "type": "string",
@@ -152,7 +154,7 @@
                     "model": "happywan",
                     "prompt": "把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯",
                     "resolution": "720p",
-                    "duration": 5,
+                    "duration": -1,
                     "aspect_ratio": "adaptive",
                     "videos": [
                       "https://example.com/reference.mp4"
@@ -293,7 +295,7 @@
           {
             "lang": "bash",
             "label": "Happy Wan Edit",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"把@视频1的白天场景改成傍晚雨天，保持人物动作和运镜连贯\",\n    \"resolution\": \"720p\",\n    \"duration\": -1,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }

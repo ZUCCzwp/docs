@@ -2850,7 +2850,7 @@
                       "edit",
                       "extend"
                     ],
-                    "description": "Task mode (model-dependent). Supported by `happywan` / `happywan-prime` and `seedance-2.5` series: `auto` (default), `reference`, `edit` (video editing), `extend` (video extension; requires a reference video). For `happywan`, `duration` in `extend` mode is the new segment length and the output is the new segment; alias `task_type` is also accepted and takes precedence if both are set."
+                    "description": "Task mode (model-dependent). Supported by `happywan` / `happywan-prime` and `seedance-2.5` series: `auto` (default), `reference`, `edit` (video editing), `extend` (video extension; requires a reference video). For `happywan`, `duration: -1` auto-matches the first reference video when a reference video is provided, and `duration` in `extend` mode is the new segment length (output is the new segment); alias `task_type` is also accepted and takes precedence if both are set."
                   },
                   "task_type": {
                     "type": "string",
@@ -9718,8 +9718,8 @@
           "duration": {
             "type": "integer",
             "minimum": -1,
-            "maximum": 30,
-            "description": "Video duration in seconds. wan3.0 / wan3.0-prime: 4–30 (wan3.0 defaults to 4, wan3.0-prime defaults to 5). wan3.0-gz / wan3.0-gl / wan3.0-prime-gl: 2–30, default 5. For wan3.0-gl edit, duration must be -1; for extend, -1 (auto) or total length after extension."
+            "maximum": 45,
+            "description": "Video duration in seconds. wan3.0 / wan3.0-prime: 4–30 (wan3.0 defaults to 4, wan3.0-prime defaults to 5). wan3.0-gz / wan3.0-gl / wan3.0-prime-gl: 2–30, default 5. For wan3.0-gl edit, duration must be -1; for extend, -1 (auto) or total length after extension. happywan / happywan-prime: 4–45 (default 5), or -1 to auto-match the first reference video's duration (requires a reference video)."
           },
           "task_type": {
             "type": "string",

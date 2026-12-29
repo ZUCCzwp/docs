@@ -58,7 +58,9 @@
                   },
                   "duration": {
                     "type": "integer",
-                    "description": "Output duration in seconds, from 4 to 45. Default: 5. In extend mode, this is the duration of the new segment"
+                    "minimum": -1,
+                    "maximum": 45,
+                    "description": "Output duration in seconds: integer from 4 to 45 (default: 5), or `-1` to auto-match the first reference video's duration (requires a reference video; prepayment uses the first reference video's duration and settles on actual billed seconds). In extend mode, this is the duration of the new segment"
                   },
                   "resolution": {
                     "type": "string",
@@ -152,7 +154,7 @@
                     "model": "happywan",
                     "prompt": "Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent",
                     "resolution": "720p",
-                    "duration": 5,
+                    "duration": -1,
                     "aspect_ratio": "adaptive",
                     "videos": [
                       "https://example.com/reference.mp4"
@@ -293,7 +295,7 @@
           {
             "lang": "bash",
             "label": "Happy Wan Edit",
-            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent\",\n    \"resolution\": \"720p\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
+            "source": "curl -X POST 'https://api.viraltok.ai/api/v1/videos' \\\n  -H \"Authorization: Bearer $JIMMYAI_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Change the daytime scene in @视频1 to a rainy evening while keeping motion and camera movement consistent\",\n    \"resolution\": \"720p\",\n    \"duration\": -1,\n    \"aspect_ratio\": \"adaptive\",\n    \"videos\": [\"https://example.com/reference.mp4\"],\n    \"omni_reference_task_type\": \"edit\"\n  }'"
           }
         ]
       }

@@ -127,9 +127,11 @@
 - [图片理解](https://docs.viraltok.ai/zh/api-reference/images/understand.md): 基于 Gemini 的图片理解与分析。
 - [Midjourney text-to-image](https://docs.viraltok.ai/en/api-reference/images/midjourney/create.md): Create a Midjourney Imagine task with POST /api/v1/images; poll GET /api/v1/images/{taskId}.
 - [Midjourney follow-up actions](https://docs.viraltok.ai/en/api-reference/images/midjourney/actions.md): Upscale, variation, zoom, pan, inpaint, blend, describe, edits via POST /api/v1/images.
+- [Midjourney v9 text-to-image / image-to-image](https://docs.viraltok.ai/en/api-reference/images/midjourney/v9.md): Create a Midjourney v9 text-to-image or image-to-image task (1K/2K) with POST /api/v1/images; poll GET /api/v1/images/{taskId}.
 - [Create Midjourney image-to-video](https://docs.viraltok.ai/en/api-reference/images/midjourney/video.md): Create a Midjourney image-to-video task with POST /api/v1/videos; poll GET /api/v1/videos/{taskId}.
 - [Midjourney 文生图](https://docs.viraltok.ai/zh/api-reference/images/midjourney/create.md): 通过 POST /api/v1/images 创建 Midjourney Imagine 任务，轮询 GET /api/v1/images/{taskId}。
 - [Midjourney 二次操作](https://docs.viraltok.ai/zh/api-reference/images/midjourney/actions.md): 通过 POST /api/v1/images 做放大、变体、扩图、局部重绘、融合、识图、编辑。
+- [Midjourney v9 文生图 / 图生图](https://docs.viraltok.ai/zh/api-reference/images/midjourney/v9.md): 通过 POST /api/v1/images 创建 Midjourney v9 文生图或图生图任务（1K/2K），轮询 GET /api/v1/images/{taskId}。
 - [创建Midjourney 图生视频](https://docs.viraltok.ai/zh/api-reference/images/midjourney/video.md): 通过 POST /api/v1/videos 创建 Midjourney 图生视频任务，轮询 GET /api/v1/videos/{taskId}。
 
 ### VEO Video

@@ -1,0 +1,96 @@
+---
+title: 'Midjourney v9 text-to-image / image-to-image'
+openapi: 'en/api-reference/openapi/images/midjourney-v9.json POST /api/v1/images'
+description: 'Create an async Midjourney v9 image task (text-to-image and image-to-image only).'
+---
+
+<RequestExample>
+```bash Text-to-image (2K)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+    "aspect_ratio": "3:4",
+    "resolution": "2K"
+  }'
+```
+
+```bash Image-to-image (reference images)
+curl -X POST 'https://api.viraltok.ai/api/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "prompt": "Keep the product outline and logo placement, switch the material to frosted glass, soft studio light",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "images": [
+      "https://example.com/product.jpg",
+      "https://example.com/style-ref.jpg"
+    ]
+  }'
+```
+
+```bash Query task result
+curl 'https://api.viraltok.ai/api/v1/images/img_task_123' \
+  -H 'Authorization: Bearer sk_xxx'
+```
+</RequestExample>
+
+<Note>
+**Midjourney v9 currently supports text-to-image and image-to-image (reference images) only.** Follow-up actions such as `blend`, `describe`, `upscale`, `variation`, `reroll`, `remix`, `zoom`, `pan`, `inpaint`, `modal`, and `edits` are not supported. For follow-up actions, use [Midjourney text-to-image](/en/api-reference/images/midjourney/create) and [Midjourney follow-up actions](/en/api-reference/images/midjourney/actions).
+</Note>
+
+Create an async **Midjourney v9** image generation task. The response returns a `task_id`. Poll [Query image task](/en/api-reference/images/query) (`GET /api/v1/images/{taskId}`) until `status` is `completed`, then read `result.image_url` (first image) and `result.image_urls` (all candidates, usually up to 4).
+
+## Billing
+
+Tasks are billed per request (`per_task`) by resolution tier, and failed tasks are automatically refunded. Omitting `resolution` defaults to `1K`. You may also pass a billing model key directly as `model`. Check the console and the create response `cost` for live prices.
+
+| `model` | Notes | `resolution` | Billing model |
+| --- | --- | --- | --- |
+| `midjourney-v9` | Text-to-image / image-to-image (reference images); `n` is always `1` | `1K` / `2K` (`1k` / `2k` accepted; `4K` is not supported) | `midjourney-v9-1k` / `midjourney-v9-2k` |
+
+## Notes
+
+- Reference images must be public `http` / `https` URLs. `data:` base64 strings and local multipart uploads are not supported.
+- Pass up to **5** reference images via `images` (aliases: `image_urls`, `reference_images`). Single-image input via `image` is merged and deduplicated.
+- Supported `aspect_ratio` (aliases: `ratio`, `size`) values: `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`.
+- `prompt` supports up to **5000** characters. Do not include `--v 9` (version flags are stripped automatically).
+- Advanced style parameters (`stylize`, `chaos`, `weird`, `stop`, `seed`, `raw`, `hd`, `tile`, `no`, `negative_prompt`, `iw`, `sref`, `sw`, `dref`, `dw`, `personalize`) are currently ignored.
+- Do not submit `midjourney-v9` to `POST /api/v1/videos`.
+
+## Querying results
+
+Poll `GET /api/v1/images/{taskId}` every 3–5 seconds until `status` is `completed`. Download and archive generated images promptly.
+
+| Field | Description |
+| --- | --- |
+| `result.image_url` | First candidate image URL |
+| `result.image_urls` | All candidate image URLs (usually up to 4) |
+
+Example completed response:
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "task_id": "img_task_123",
+    "status": "completed",
+    "progress": 100,
+    "model": "midjourney-v9-2k",
+    "result": {
+      "image_url": "https://cdn.example.com/mjv9/1.png",
+      "image_urls": [
+        "https://cdn.example.com/mjv9/1.png",
+        "https://cdn.example.com/mjv9/2.png",
+        "https://cdn.example.com/mjv9/3.png",
+        "https://cdn.example.com/mjv9/4.png"
+      ]
+    }
+  }
+}
+```

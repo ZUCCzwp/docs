@@ -1,0 +1,348 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI image and video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/images": {
+      "post": {
+        "summary": "Midjourney v9 text-to-image / image-to-image",
+        "description": "Create an async Midjourney v9 image task. Currently supports text-to-image and image-to-image (reference images) only; follow-up actions are not supported.",
+        "operationId": "createMidjourneyV9ImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and request body within 24 hours under the same API key returns the original task without charging again."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Model ID. Use `midjourney-v9`, or pass a billing model key directly (`midjourney-v9-1k` / `midjourney-v9-2k`).",
+                    "enum": [
+                      "midjourney-v9",
+                      "midjourney-v9-1k",
+                      "midjourney-v9-2k"
+                    ],
+                    "example": "midjourney-v9"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Generation prompt, up to **5000** characters. Do not include `--v 9` (version flags are stripped automatically).",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "description": "Output resolution tier: `1K` or `2K` (`1k` / `2k` accepted). Defaults to `1K` (`midjourney-v9-1k`). `4K` is not supported.",
+                    "enum": [
+                      "1K",
+                      "2K",
+                      "1k",
+                      "2k"
+                    ],
+                    "default": "1K"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "description": "Aspect ratio (`ratio` and `size` are aliases).",
+                    "enum": [
+                      "auto",
+                      "1:1",
+                      "3:2",
+                      "2:3",
+                      "4:3",
+                      "3:4",
+                      "5:4",
+                      "4:5",
+                      "16:9",
+                      "9:16",
+                      "21:9"
+                    ]
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "Alias of `aspect_ratio`."
+                  },
+                  "size": {
+                    "type": "string",
+                    "description": "Alias of `aspect_ratio`."
+                  },
+                  "images": {
+                    "type": "array",
+                    "description": "Public `http` / `https` reference image URLs for image-to-image, up to **5** (`image_urls` and `reference_images` are also accepted). `data:` base64 and local file uploads are not supported.",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Single public `http` / `https` reference image URL (merged and deduplicated with `images`, max 5 total)."
+                  },
+                  "n": {
+                    "type": "integer",
+                    "description": "Always `1` (defaults to `1` when omitted). One submission usually returns up to 4 candidate images.",
+                    "minimum": 1,
+                    "maximum": 1,
+                    "default": 1
+                  }
+                }
+              },
+              "examples": {
+                "text_to_image_2k": {
+                  "summary": "Text-to-image (2K)",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+                    "aspect_ratio": "3:4",
+                    "resolution": "2K"
+                  }
+                },
+                "image_to_image": {
+                  "summary": "Image-to-image (reference images)",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "prompt": "Keep the product outline and logo placement, switch the material to frosted glass, soft studio light",
+                    "aspect_ratio": "1:1",
+                    "resolution": "2K",
+                    "images": [
+                      "https://example.com/product.jpg",
+                      "https://example.com/style-ref.jpg"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task created. Success returns code 20000.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "img_task_123",
+                    "status": "queued",
+                    "model": "midjourney-v9-2k",
+                    "created_at": 1710000000,
+                    "cost": 0.4
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error returns JSON with code 400.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "unsupported_resolution": {
+                    "summary": "Unsupported resolution",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 分辨率仅支持 1K、2K"
+                    }
+                  },
+                  "unsupported_action": {
+                    "summary": "Unsupported action",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 当前仅支持文生图与图生图，暂不支持 upscale 操作"
+                    }
+                  },
+                  "too_many_refs": {
+                    "summary": "Too many reference images",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 参考图最多 5 张"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, disabled, or expired API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Capacity limit or model temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 503,
+                  "msg": "服务暂不可用"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Images"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/images \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"midjourney-v9\",\n  \"prompt\": \"A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography\",\n  \"aspect_ratio\": \"3:4\",\n  \"resolution\": \"2K\"\n}'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ImageGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "cost": {
+                "type": "number",
+                "format": "double",
+                "description": "Charge in JimiCoin for this task. Custom per-user pricing in the console overrides the list price."
+              }
+            }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
+          }
+        }
+      }
+    }
+  }
+}

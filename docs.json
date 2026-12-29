@@ -170,7 +170,8 @@
                 "group": "Midjourney",
                 "pages": [
                   "en/api-reference/images/midjourney/create",
-                  "en/api-reference/images/midjourney/actions"
+                  "en/api-reference/images/midjourney/actions",
+                  "en/api-reference/images/midjourney/v9"
                 ]
               }
             ]
@@ -559,7 +560,8 @@
                 "group": "Midjourney",
                 "pages": [
                   "zh/api-reference/images/midjourney/create",
-                  "zh/api-reference/images/midjourney/actions"
+                  "zh/api-reference/images/midjourney/actions",
+                  "zh/api-reference/images/midjourney/v9"
                 ]
               }
             ]

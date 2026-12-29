@@ -1,0 +1,348 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jimmy AI OpenAPI",
+    "description": "API for Jimmy AI image and video generation services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.viraltok.ai",
+      "description": "Production server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/images": {
+      "post": {
+        "summary": "Midjourney v9 文生图 / 图生图",
+        "description": "创建 Midjourney v9 异步图片任务。当前仅支持文生图与图生图（参考图），暂不支持后续二次操作。",
+        "operationId": "createMidjourneyV9ImageV1",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内用相同 Key 和相同请求体重试时，返回第一次成功创建的任务，不会再次扣费。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型 ID。推荐传 `midjourney-v9`；也可直接传计费模型名 `midjourney-v9-1k` 或 `midjourney-v9-2k`。",
+                    "enum": [
+                      "midjourney-v9",
+                      "midjourney-v9-1k",
+                      "midjourney-v9-2k"
+                    ],
+                    "example": "midjourney-v9"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "画面描述，最多 **5000** 个字符。无需附加 `--v 9`（系统会自动移除）。",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "description": "输出清晰度，支持 `1K` / `2K`（也可用 `1k` / `2k`）。省略时默认为 `1K` 并按 `midjourney-v9-1k` 计费；暂不支持 `4K`。",
+                    "enum": [
+                      "1K",
+                      "2K",
+                      "1k",
+                      "2k"
+                    ],
+                    "default": "1K"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "description": "宽高比（`ratio`、`size` 为别名）。",
+                    "enum": [
+                      "auto",
+                      "1:1",
+                      "3:2",
+                      "2:3",
+                      "4:3",
+                      "3:4",
+                      "5:4",
+                      "4:5",
+                      "16:9",
+                      "9:16",
+                      "21:9"
+                    ]
+                  },
+                  "ratio": {
+                    "type": "string",
+                    "description": "`aspect_ratio` 的别名。"
+                  },
+                  "size": {
+                    "type": "string",
+                    "description": "`aspect_ratio` 的别名。"
+                  },
+                  "images": {
+                    "type": "array",
+                    "description": "图生图参考图公网 `http` / `https` URL 列表，最多 **5** 张（也可用 `image_urls` 或 `reference_images`）。不支持 `data:` base64 或本地文件上传。",
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "单张参考图公网 `http` / `https` URL（与 `images` 合并去重，合计最多 5 张）。"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "description": "固定为 `1`（省略时默认为 `1`）。单次提交通常返回最多 4 张候选图。",
+                    "minimum": 1,
+                    "maximum": 1,
+                    "default": 1
+                  }
+                }
+              },
+              "examples": {
+                "text_to_image_2k": {
+                  "summary": "文生图（2K）",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
+                    "aspect_ratio": "3:4",
+                    "resolution": "2K"
+                  }
+                },
+                "image_to_image": {
+                  "summary": "图生图（参考图）",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "prompt": "保留产品主体轮廓与商标位置，材质改成磨砂玻璃，摄影棚柔光",
+                    "aspect_ratio": "1:1",
+                    "resolution": "2K",
+                    "images": [
+                      "https://example.com/product.jpg",
+                      "https://example.com/style-ref.jpg"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "任务已创建。成功时 code 为 20000。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageGenerationResponse"
+                },
+                "example": {
+                  "code": 20000,
+                  "msg": "ok",
+                  "data": {
+                    "task_id": "img_task_123",
+                    "status": "queued",
+                    "model": "midjourney-v9-2k",
+                    "created_at": 1710000000,
+                    "cost": 0.4
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数校验失败时返回 JSON，code 为 400。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "unsupported_resolution": {
+                    "summary": "不支持的分辨率",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 分辨率仅支持 1K、2K"
+                    }
+                  },
+                  "unsupported_action": {
+                    "summary": "暂不支持的动作",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 当前仅支持文生图与图生图，暂不支持 upscale 操作"
+                    }
+                  },
+                  "too_many_refs": {
+                    "summary": "参考图超限",
+                    "value": {
+                      "code": 400,
+                      "msg": "Midjourney v9 参考图最多 5 张"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "缺少API密钥"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户余额不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 402,
+                  "msg": "平台余额不足，请充值后重试"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 403,
+                  "msg": "API密钥额度已用尽"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "容量不足，或模型 / 服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 503,
+                  "msg": "服务暂不可用"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Images"
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://api.viraltok.ai/api/v1/images \\\n  --header 'Authorization: Bearer YOUR_API_KEY' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"midjourney-v9\",\n  \"prompt\": \"一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影\",\n  \"aspect_ratio\": \"3:4\",\n  \"resolution\": \"2K\"\n}'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ImageGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "cost": {
+                "type": "number",
+                "format": "double",
+                "description": "本次任务扣费金额（吉米币）。若控制台配置了用户定制单价，则按定制价计费。"
+              }
+            }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "msg": {
+            "type": "string",
+            "example": "缺少API密钥"
+          }
+        }
+      }
+    }
+  }
+}

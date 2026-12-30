@@ -56,12 +56,12 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 | model | 支持分辨率 | 默认分辨率 | 说明 |
 |-------|------------|------------|------|
-| `seedance2.6-flash` | `720p`、`1080p` | `720p` | Seedance 2.6 Flash：支持文生视频、多模态参考（图 / 视频 / 音频）、首尾帧、视频编辑与延长 |
+| `seedance2.6-flash` | `480p`、`720p`、`1080p` | `720p` | Seedance 2.6 Flash：支持文生视频、多模态参考（图 / 视频 / 音频）、首尾帧、视频编辑与延长 |
 
-`seedance-2.6-flash`、`seedance-2-6-flash`、`doubao-seedance-2-6-flash`、`seedance26-flash` 会自动归一化为 `seedance2.6-flash`。也可直接传入带分辨率或参考视频档位的计费模型名（如 `seedance2.6-flash-1080p`、`seedance2.6-flash-video-720p`）；若同时传了 `resolution`，须与模型名中的分辨率一致。
+`seedance-2.6-flash`、`seedance-2-6-flash`、`doubao-seedance-2-6-flash`、`seedance26-flash` 会自动归一化为 `seedance2.6-flash`。也可直接传入带分辨率或参考视频档位的计费模型名（如 `seedance2.6-flash-480p`、`seedance2.6-flash-1080p`、`seedance2.6-flash-video-720p`）；若同时传了 `resolution`，须与模型名中的分辨率一致。
 
 <Warning>
-不支持 `480p`、`4k`、`2k` 等分辨率，也不支持样片模式（`draft` / `draft_task_id`）。
+不支持 `4k`、`2k` 等分辨率，也不支持样片模式（`draft` / `draft_task_id`）。
 </Warning>
 
 ## 计费说明
@@ -73,5 +73,6 @@ curl -X POST 'https://api.viraltok.ai/api/v1/videos' \
 
 | 分辨率 | 无参考视频预扣模型 | 携带参考视频预扣模型 | 无参考视频结算模型 | 携带参考视频结算模型 |
 |--------|--------------------|----------------------|--------------------|----------------------|
+| `480p` | `seedance2.6-flash-480p` | `seedance2.6-flash-video-480p` | `seedance2.6-flash-480p-token` | `seedance2.6-flash-video-480p-token` |
 | `720p` | `seedance2.6-flash-720p` | `seedance2.6-flash-video-720p` | `seedance2.6-flash-720p-token` | `seedance2.6-flash-video-720p-token` |
 | `1080p` | `seedance2.6-flash-1080p` | `seedance2.6-flash-video-1080p` | `seedance2.6-flash-1080p-token` | `seedance2.6-flash-video-1080p-token` |

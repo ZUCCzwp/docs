@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "Create Seedance 2.6 Flash Video",
-        "description": "Create a Seedance 2.6 Flash video task (`seedance2.6-flash`). Supports text-to-video, first/last frames, multimodal references (up to 10 images / 5 videos / 5 audios), video edit, and extend at `720p` or `1080p`. Precharged per second and settled by actual `completion_tokens`.",
+        "description": "Create a Seedance 2.6 Flash video task (`seedance2.6-flash`). Supports text-to-video, first/last frames, multimodal references (up to 10 images / 5 videos / 5 audios), video edit, and extend at `480p`, `720p`, or `1080p`. Precharged per second and settled by actual `completion_tokens`.",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -50,7 +50,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "Public model ID: `seedance2.6-flash` (aliases `seedance-2.6-flash`, `seedance-2-6-flash`, `doubao-seedance-2-6-flash`, `seedance26-flash` normalize automatically; billing IDs `seedance2.6-flash-720p`/`1080p` and `-video-` variants are also accepted)"
+                    "description": "Public model ID: `seedance2.6-flash` (aliases `seedance-2.6-flash`, `seedance-2-6-flash`, `doubao-seedance-2-6-flash`, `seedance26-flash` normalize automatically; billing IDs `seedance2.6-flash-480p`/`720p`/`1080p` and `-video-` variants are also accepted)"
                   },
                   "prompt": {
                     "type": "string",
@@ -65,8 +65,9 @@
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "Output resolution tier: `720p` (default) or `1080p`. `480p`, `2k`, and `4k` are not supported; must match if encoded in `model`",
+                    "description": "Output resolution tier: `480p`, `720p` (default), or `1080p`. `2k` and `4k` are not supported; must match if encoded in `model`",
                     "enum": [
+                      "480p",
                       "720p",
                       "1080p"
                     ],

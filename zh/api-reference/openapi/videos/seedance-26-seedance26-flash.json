@@ -20,7 +20,7 @@
     "/api/v1/videos": {
       "post": {
         "summary": "创建 Seedance 2.6 Flash 视频",
-        "description": "创建 Seedance 2.6 Flash 视频任务（`seedance2.6-flash`）。支持文生视频、首尾帧、多模态参考（最多 10 图 / 5 视频 / 5 音频）、视频编辑与延长；仅支持 `720p` / `1080p`。提交按秒预扣，完成后按 `completion_tokens` 多退少补。",
+        "description": "创建 Seedance 2.6 Flash 视频任务（`seedance2.6-flash`）。支持文生视频、首尾帧、多模态参考（最多 10 图 / 5 视频 / 5 音频）、视频编辑与延长；支持 `480p` / `720p` / `1080p`。提交按秒预扣，完成后按 `completion_tokens` 多退少补。",
         "operationId": "createVideoV1",
         "tags": [
           "Videos"
@@ -50,7 +50,7 @@
                 "properties": {
                   "model": {
                     "type": "string",
-                    "description": "公开模型 ID：`seedance2.6-flash`（`seedance-2.6-flash`、`seedance-2-6-flash`、`doubao-seedance-2-6-flash`、`seedance26-flash` 自动归一化；也可传 `seedance2.6-flash-720p` / `1080p` 及 `-video-` 档位）"
+                    "description": "公开模型 ID：`seedance2.6-flash`（`seedance-2.6-flash`、`seedance-2-6-flash`、`doubao-seedance-2-6-flash`、`seedance26-flash` 自动归一化；也可传 `seedance2.6-flash-480p` / `720p` / `1080p` 及 `-video-` 档位）"
                   },
                   "prompt": {
                     "type": "string",
@@ -65,8 +65,9 @@
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "输出分辨率：`720p`（默认）或 `1080p`。不支持 `480p`、`2k`、`4k`；若模型名含分辨率须一致",
+                    "description": "输出分辨率：`480p`、`720p`（默认）或 `1080p`。不支持 `2k`、`4k`；若模型名含分辨率须一致",
                     "enum": [
+                      "480p",
                       "720p",
                       "1080p"
                     ],
